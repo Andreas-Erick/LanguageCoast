@@ -1,10 +1,12 @@
 # Store listings
 
-Texts, images and form answers for Google Play and the App Store, ready to paste into the Play Console and App Store Connect. Written for version 3.1.0 on November 15, 2026.
+Texts, images and form answers for Google Play and the App Store, ready to paste into the Play Console and App Store Connect. Written for version 3.1.0 on November 15, 2026, and moved to the name Polyglot Studio on November 29, 2026.
 
 The texts describe 3.1.0: the permission dialog for cloud AI providers, "Report this answer", the links under Settings > About, reminders that ask after the first session, and practice sheets with word help. Do not publish them with an older build.
 
-> **Checked against 3.5.0 on November 22, 2026.** The data safety and privacy answers cover location since 3.4.0; the store descriptions were not rewritten after 3.1.0 and don't mention what came later. What changed since 3.1.0 that a listing could show: the default look is now *Follow the sun* (five time-of-day palettes; Classic, Dark and Light remain), which can use the phone's location (see the location answers below), and every cloud provider streams its answers. The screenshots and the "What's new" text are from 3.1.0; write new ones before the next store upload.
+> **Checked against 3.5.0 on November 22, 2026.** The data safety and privacy answers cover location since 3.4.0; the store descriptions were not rewritten after 3.1.0 and don't mention what came later. What changed since 3.1.0 that a listing could show: the default look is now *Follow the sun* (five time-of-day palettes; Classic, Dark and Light remain), which can use the phone's location (see the location answers below), and every cloud provider streams its answers. The "What's new" text for 3.1.0 is kept below; a draft for the rename follows it.
+
+> **Renamed on November 29, 2026.** The app is now Polyglot Studio: each language has its own page, and cards sit in topics (the app used to say coasts and islands). It always shows the new dark look, so Follow the sun and the other looks are not offered for now. The listing texts, the review notes and the screenshots below follow the new name and look. The descriptions still don't mention what came after 3.1.0.
 
 Two placeholders appear in this file:
 
@@ -26,19 +28,19 @@ Character counts include line breaks. The two full descriptions share most of th
 
 | Field | Store | Limit | This text |
 |---|---|---|---|
-| App name | both | 30 | 14 |
+| App name | both | 30 | 15 |
 | Short description | Google Play | 80 | 77 |
 | Subtitle | App Store | 30 | 30 |
-| Promotional text | App Store | 170 | 160 |
+| Promotional text | App Store | 170 | 159 |
 | Keywords | App Store | 100 bytes | 96 |
-| Full description | Google Play | 4000 | 3962 |
-| Full description | App Store | 4000 | 3362 |
+| Full description | Google Play | 4000 | 3930 |
+| Full description | App Store | 4000 | 3331 |
 | What's new in 3.1.0 | Google Play | 500 | 469 |
 
-**App name** (both stores, 14 of 30 characters):
+**App name** (both stores, 15 of 30 characters):
 
 ```text
-Language Coast
+Polyglot Studio
 ```
 
 **Category:** Education (both stores).
@@ -55,10 +57,10 @@ Your own sentences as flashcards, one short session a day. No account needed.
 Flashcards from your sentences
 ```
 
-**Promotional text** (App Store, 160 of 170 characters):
+**Promotional text** (App Store, 159 of 170 characters):
 
 ```text
-One short session a day: a few cards to review, then new sentences picked for your goal. Follow a route from A1 to B1, with islands written about your own life.
+One short session a day: a few cards to review, then new sentences picked for your goal. Follow a route from A1 to B1, with topics written about your own life.
 ```
 
 **Keywords** (App Store, 96 of 100 bytes). No word from the name or the subtitle is repeated, every keyword is longer than two characters, and no other app is named:
@@ -67,12 +69,12 @@ One short session a day: a few cards to review, then new sentences picked for yo
 vocabulary,learn,study,translate,phrases,srs,fsrs,spaced repetition,cefr,memorize,german,spanish
 ```
 
-**Full description, Google Play** (3962 of 4000 characters). The last paragraph is the Languages line. Google Translate is named because Google's attribution rules ask the description to say that it powers the translation:
+**Full description, Google Play** (3930 of 4000 characters). The last paragraph is the Languages line. Google Translate is named because Google's attribution rules ask the description to say that it powers the translation:
 
 ```text
-Language Coast is a flashcard app for the sentences you actually want to say. It brings each card back just before you would forget it.
+Polyglot Studio is a flashcard app for the sentences you actually want to say. It brings each card back just before you would forget it.
 
-Every language you learn gets its own coast. On a coast, your cards sit on islands by topic, like Travel, Restaurant or My Family.
+Every language you learn gets its own page, where your cards sit in topics like Travel, Restaurant or My Family.
 
 One short session a day
 • Today shows one button. The session reviews a limited number of due cards, never the whole pile, then offers new sentences to keep or skip.
@@ -80,13 +82,13 @@ One short session a day
 • Pick a pace: Steady, Fast or Sprint (3, 10 or 20 new cards a day). After a few days away the session shrinks instead of piling up.
 
 A route from A1 to B1
-• Every coast shows the level you are on, how far you are, and the next island to take.
-• About 900 starter sentences and words in 37 topics, from greetings to paperwork. One tap adds a topic as an island.
-• Islands about you: answer a few optional questions about your family, home, work and free time, and an AI model writes sentences about your own life. You look them over and keep what is true.
+• Every language shows the level you are on, how far you are, and the next topic to take.
+• About 900 starter sentences and words in 37 topics, from greetings to paperwork. One tap adds a topic.
+• Topics about you: answer a few optional questions about your family, home, work and free time, and an AI model writes sentences about your own life. You look them over and keep what is true.
 • At B1: opinions with reasons, telling a story, complaints, what-ifs.
 
 Your own sentences
-• Type a sentence in your language. It is translated and filed on an island.
+• Type a sentence in your language. It is translated and filed under a topic.
 • Or write it in the language you are learning and have an AI provider correct it.
 • Paste a paragraph, or read the text off a photo (Latin letters only), and tick the sentences you want as cards.
 • With an AI provider, longer sentences come with other ways to say them.
@@ -102,7 +104,7 @@ On the back of every card
 • Tap a word and your AI provider explains it, with a dict.cc link alongside.
 • Check translation: your AI provider reads the card as a native speaker would and suggests a fix.
 • Ask about this card: why this form, when would I say this?
-• Rehearse an island as a one-minute talk.
+• Rehearse a topic as a one-minute talk.
 
 Stay on track
 • A streak with a weekly goal, and a daily reminder you can switch off.
@@ -115,21 +117,21 @@ There is no account, and the app has no server of its own: your cards are stored
 
 Translate on your phone, free and offline once a language is downloaded. The built-in translator is powered by Google Translate. It sends Google usage diagnostics, not your text, and it only translates.
 
-Islands about you, the B1 islands, practice sheets, word explanations, checks and questions need an AI model: a local one that runs on your phone (a download of 0.6 GB or more, on recent phones), or a cloud AI provider with your own API key (Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek or OpenRouter). Before the app sends a cloud provider anything, it shows what is sent and asks your permission. Your text then goes straight from your phone to it.
+Topics about you, the B1 topics, practice sheets, word explanations, checks and questions need an AI model: a local one that runs on your phone (a download of 0.6 GB or more, on recent phones), or a cloud AI provider with your own API key (Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek or OpenRouter). Before the app sends a cloud provider anything, it shows what is sent and asks your permission. Your text then goes straight from your phone to it.
 
 AI can make mistakes. Every card can be checked and edited, and answers to your questions have a "Report this answer" link.
 
 30 languages: Albanian, Bosnian, Bulgarian, Croatian, Czech, Danish, Dutch, English, Esperanto, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Japanese, Korean, Latin, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Spanish, Swedish, Turkish and Ukrainian. No Chinese, Arabic or Hindi yet. The built-in translator covers all but Bosnian, Latin and Serbian. The app's own texts are in English.
 ```
 
-**Full description, App Store** (3362 of 4000 characters). No Android-only feature is named, and the second paragraph says up front that a key is needed:
+**Full description, App Store** (3331 of 4000 characters). No Android-only feature is named, and the second paragraph says up front that a key is needed:
 
 ```text
-Language Coast is a flashcard app for the sentences you actually want to say. It brings each card back just before you would forget it.
+Polyglot Studio is a flashcard app for the sentences you actually want to say. It brings each card back just before you would forget it.
 
 On iPhone, translation and the AI features need your own API key from an AI provider: Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek or OpenRouter. Without a key you can still add cards by typing both sides, and study them.
 
-Every language you learn gets its own coast. On a coast, your cards sit on islands by topic, like Travel, Restaurant or My Family.
+Every language you learn gets its own page, where your cards sit in topics like Travel, Restaurant or My Family.
 
 One short session a day
 • Today shows one button. The session reviews a limited number of due cards, never the whole pile, then offers new sentences to keep or skip.
@@ -137,13 +139,13 @@ One short session a day
 • Pick a pace: Steady, Fast or Sprint (3, 10 or 20 new cards a day). After a few days away the session shrinks instead of piling up.
 
 A route from A1 to B1
-• Every coast shows the level you are on, how far you are, and the next island to take.
-• About 900 starter sentences and words in 37 topics, from greetings to paperwork. One tap adds a topic as an island.
-• Islands about you: answer a few optional questions about your family, home, work and free time, and your AI provider writes sentences about your own life. You look them over and keep what is true.
+• Every language shows the level you are on, how far you are, and the next topic to take.
+• About 900 starter sentences and words in 37 topics, from greetings to paperwork. One tap adds a topic.
+• Topics about you: answer a few optional questions about your family, home, work and free time, and your AI provider writes sentences about your own life. You look them over and keep what is true.
 • At B1: opinions with reasons, telling a story, complaints, what-ifs.
 
 Your own sentences
-• Type a sentence in your language. It is translated and filed on an island.
+• Type a sentence in your language. It is translated and filed under a topic.
 • Or write it in the language you are learning and have it corrected.
 • Paste a paragraph and tick the sentences you want as cards.
 • Longer sentences come with other ways to say them.
@@ -158,12 +160,12 @@ On the back of every card
 • Tap a word and your AI provider explains it, with a dict.cc link alongside.
 • Check translation: your AI provider reads the card as a native speaker would and suggests a fix.
 • Ask about this card: why this form, when would I say this?
-• Rehearse an island as a one-minute talk.
+• Rehearse a topic as a one-minute talk.
 
 Stay on track
 • A streak with a weekly goal, and a daily reminder you can switch off.
 • A recap of your month.
-• Search all your cards, edit them, and move them between islands.
+• Search all your cards, edit them, and move them between topics.
 
 No account, no ads
 There is no account, and the app has no server of its own: your cards are stored on your iPhone.
@@ -186,10 +188,19 @@ AI can make mistakes. Every card can be checked and edited, and answers to your 
 • Settings > About: feedback, licences, privacy policy.
 ```
 
+**What's new in the Polyglot Studio release** (draft for the Google Play release notes and the GitHub Release; 274 of 500 characters; put in the version number when it is tagged):
+
+```text
+• Language Coast is now Polyglot Studio, with a new icon.
+• A new look: dark, with rose and amber, frosted cards and a new typeface.
+• Each language has its own page, and your cards sit in topics.
+• Today's title says how many cards are waiting and about how long they take.
+```
+
 **Version 3.0 in one paragraph** (for anyone who asks what the 3.x line added):
 
 ```text
-Version 3.0 gave every coast a route through the levels A1, A2 and B1, showing the level you are on and the next island to take. It added islands about you: answer a few questions and your AI provider writes sentences about your family, work and free time. It also added a pace for new cards (Steady, Fast or Sprint), talks that turn an island into about a minute of speech to rehearse, and ten more starter topics.
+Version 3.0 gave every language a route through the levels A1, A2 and B1, showing the level you are on and the next topic to take. It added topics about you: answer a few questions and your AI provider writes sentences about your family, work and free time. It also added a pace for new cards (Steady, Fast or Sprint), talks that turn a topic into about a minute of speech to rehearse, and ten more starter topics.
 ```
 
 **Contact fields:**
@@ -204,7 +215,7 @@ Version 3.0 gave every coast a route through the levels A1, A2 and B1, showing t
 
 ## Screenshots
 
-**Status:** the eight files in `screenshots/android/` were taken from the 3.1.0 code on November 15, 2026, in the dark theme, then the app's default (since 3.4.0 the default is Follow the sun, whose look changes with the time of day). They are 1080 × 1920 px, 24-bit PNG without alpha. There are no iPhone screenshots yet.
+**Status:** the eight files in `screenshots/android/` were taken on November 29, 2026, after the rename to Polyglot Studio, in the app's dark look (the only one it offers for now). They are 1080 × 1920 px, 24-bit PNG without alpha. There are no iPhone screenshots yet.
 
 **How the Android ones are made:** run `python docs/store/make_demo_backup.py --today <the emulator's date> --utc-offset <the emulator's time zone>`, restore the `demo-backup.json` it writes under Settings > Backup on an emulator with a 1080 × 1920 screen (the "pixel" device profile), and turn on the emulator's demo mode for a tidy status bar. The data is made for one day: the streak ends the day before and the session is ready, so make it again on the day the screenshots are taken.
 
@@ -212,13 +223,13 @@ Version 3.0 gave every coast a route through the levels A1, A2 and B1, showing t
 
 | File | Screen |
 |---|---|
-| `1-today.png` | Today: the German coast with its goal and level, today's session ready, and the pace |
-| `2-my-coasts.png` | My Coasts: the streak and weekly goal, leaky words, and the coasts with their levels |
-| `3-coast.png` | A coast: its level and route, the next island to add, and its islands |
-| `4-route.png` | The route: the islands of level A1, each with how far it is |
+| `1-today.png` | Today: German with its goal and level, today's session ready, and the pace |
+| `2-languages.png` | Languages: the streak and weekly goal, leaky words, and the languages with their levels |
+| `3-language.png` | A language: its level and route, the next topic to add, and its topics |
+| `4-route.png` | The route: the topics of level A1, each with how far it is |
 | `5-flip.png` | Flip mode: a flipped card with its grade buttons |
 | `6-type.png` | Type mode: a typed translation that was right |
-| `7-cards.png` | The cards of an island about the user |
+| `7-cards.png` | The cards of a topic about the user (My Family) |
 | `8-recap.png` | This month's recap |
 
 **Format rules:**
@@ -257,9 +268,9 @@ Data types. "Collected" in this form means sent off the phone, to anyone. Nothin
 |---|---|---|---|---|---|---|
 | Personal info > Name | The name under About you, and names the user writes in answers | Yes | Yes, with the cloud AI provider the user picked | No | Optional | App functionality |
 | Personal info > Other info | Age, birthday, relationship status, where the user lives and comes from, job, the wording choice (as a woman, as a man) | Yes | Yes, same | No | Optional | App functionality |
-| Health and fitness > Health info | What the user types for the My Health island: allergies, conditions, medication | Yes | Yes, same | No | Optional | App functionality |
+| Health and fitness > Health info | What the user types for the My Health topic: allergies, conditions, medication | Yes | Yes, same | No | Optional | App functionality |
 | Health and fitness > Fitness info | What the user types about sports and exercise | Yes | Yes, same | No | Optional | App functionality |
-| App activity > Other user-generated content | Sentences and cards, island names, a coast's goal and region, questions about a card, the other About you answers | Yes | Yes, same | No | Optional | App functionality |
+| App activity > Other user-generated content | Sentences and cards, topic names, a language's goal and region, questions about a card, the other About you answers | Yes | Yes, same | No | Optional | App functionality |
 | App info and performance > Diagnostics | ML Kit: performance metrics, error codes, device and app information | Yes | No | No | Required | Analytics |
 | App info and performance > Other app performance data | ML Kit: the languages set up for translation, feature events | Yes | No | No | Required | Analytics |
 | Device or other IDs > Device or other IDs | ML Kit: a per-installation identifier | Yes | No | No | Required | Analytics |
@@ -314,7 +325,7 @@ There is no account and no sign-in. Every screen opens without credentials.
 
 Without any key the app translates on the phone with its built-in translator. The first use of a language downloads about 30 MB. Adding cards, starter topics, the daily session on Today, the study modes Flip, Type and Fill gap, search, the streak, the monthly recap, the widget, and backup, import and export all work this way.
 
-These features need an AI model: islands about you, the B1 islands, practice sheets, word explanations, Check translation, Ask about this card, and talks. They work with a cloud AI provider and the user's own API key. A key for review:
+These features need an AI model: topics about you, the B1 topics, practice sheets, word explanations, Check translation, Ask about this card, and talks. They work with a cloud AI provider and the user's own API key. A key for review:
 
 <review API key>
 
@@ -327,7 +338,7 @@ The same features also work without a key: Settings > Translation > Local AI dow
 
 Answer: **My app doesn't provide any health features.**
 
-The app reads no health data from the phone: no Health Connect, no sensors, no health permission. The My Health island is language practice. The user may type an allergy or a medication so the sentences fit, and that text is declared under Data safety. If Google reads the form's "access health data to support non-health features" as covering typed text, this answer has to be revisited.
+The app reads no health data from the phone: no Health Connect, no sensors, no health permission. The My Health topic is language practice. The user may type an allergy or a medication so the sentences fit, and that text is declared under Data safety. If Google reads the form's "access health data to support non-health features" as covering typed text, this answer has to be revisited.
 
 ### AI-generated content
 
@@ -400,10 +411,10 @@ Already answered in the build: `ITSAppUsesNonExemptEncryption` is `false` in the
 |---|---|
 | Sign-in required | No |
 | Contact name, phone, e-mail | The owner's own. Phone in international format, starting with + and the country code. E-mail: `<support e-mail>`. |
-| Notes | The text below (2142 of 4000 bytes) |
+| Notes | The text below (2136 of 4000 bytes) |
 
 ```text
-Language Coast is a free flashcard app for learning languages. It has no account, no sign-in, no purchases, no subscription and no ads. The app has no server of its own: cards are stored on the iPhone.
+Polyglot Studio is a free flashcard app for learning languages. It has no account, no sign-in, no purchases, no subscription and no ads. The app has no server of its own: cards are stored on the iPhone.
 
 Translation and the AI features use an AI provider that the user picks, with the user's own API key. Here is a key for review:
 
@@ -419,10 +430,10 @@ How to enter the key
 4. A dialog shows what is sent to Google and asks for permission. Tap "Allow and save". Nothing is sent to a provider before this.
 
 What to try with the key
-- Today > Add your own: type an English sentence and save it. It is translated and filed on an island.
+- Today > Add your own: type an English sentence and save it. It is translated and filed under a topic.
 - Today: start the daily session. It reviews due cards and offers new sentences to keep or skip.
-- My Coasts > open the coast: the route through the levels A1, A2 and B1. Add a starter topic as an island.
-- Settings > About you: answer one question, then have that island written from the coast's route.
+- Languages > open the language: the route through the levels A1, A2 and B1. Add a starter topic.
+- Settings > About you: answer one question, then have that topic written from the language's route.
 - While studying a card: tap a word for an explanation. The menu has Check translation and Ask about this card. AI answers have a "Report this answer" link.
 
 Without a key
@@ -452,7 +463,7 @@ Other notes
 | Support URL | See [Contact fields](#listing-text) |
 | Privacy Policy URL | `https://github.com/Andreas-Erick/LanguageCoast/blob/main/docs/privacy-policy.md` |
 | Copyright | `2026 Andreas Erick` (Apple adds the © sign) |
-| Content rights | Yes, the app shows third-party content and has the rights to it. The content is text written by the AI provider the user picked, under that provider's terms and the user's own key. The Nunito font and the open-source libraries are used under their licences, listed in Settings > About. dict.cc opens in Safari. |
+| Content rights | Yes, the app shows third-party content and has the rights to it. The content is text written by the AI provider the user picked, under that provider's terms and the user's own key. The Onest and Nunito fonts and the open-source libraries are used under their licences, listed in Settings > About. dict.cc opens in Safari. |
 | Primary language | English |
 
 ## What only you can do

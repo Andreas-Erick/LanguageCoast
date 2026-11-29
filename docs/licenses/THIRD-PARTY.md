@@ -1,6 +1,6 @@
 # Third-party software
 
-Language Coast is built with the open-source software below. The same list is shown in the app under Settings > About > Open-source licences (`shared/.../ui/settings/LicencesSheet.kt`); keep the two in step with `gradle/libs.versions.toml`.
+Polyglot Studio is built with the open-source software below. The same list is shown in the app under Settings > About > Open-source licences (`shared/.../ui/settings/LicencesSheet.kt`); keep the two in step with `gradle/libs.versions.toml`.
 
 | Software | Licence | Project | In |
 |---|---|---|---|
