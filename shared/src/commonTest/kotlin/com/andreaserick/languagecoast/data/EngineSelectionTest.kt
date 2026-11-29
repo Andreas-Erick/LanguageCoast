@@ -35,7 +35,7 @@ class EngineSelectionTest {
             settings.saveKey(provider, "key")
 
             assertEquals(
-                EngineChoice.Missing("Allow Language Coast to send text to ${provider.label} first. You can do that under Settings."),
+                EngineChoice.Missing("Allow Polyglot Studio to send text to ${provider.label} first. You can do that under Settings."),
                 settings.currentEngine(provider),
                 provider.name
             )
@@ -140,7 +140,7 @@ class EngineSelectionTest {
         // A key saved again later has to be allowed again.
         settings.setKey(TranslationProvider.Claude, "sk-new")
         assertEquals(
-            EngineChoice.Missing("Allow Language Coast to send text to Claude first. You can do that under Settings."),
+            EngineChoice.Missing("Allow Polyglot Studio to send text to Claude first. You can do that under Settings."),
             settings.currentEngine(TranslationProvider.Claude)
         )
     }
@@ -159,7 +159,7 @@ class EngineSelectionTest {
         assertEquals("Claude needs an API key. Add one in Settings.", settings.withdrawn(engine))
         // A key saved again is not the permission, so the job's engine still may not send.
         settings.setKey(TranslationProvider.Claude, "sk-new")
-        assertEquals("Allow Language Coast to send text to Claude first. You can do that under Settings.", settings.withdrawn(engine))
+        assertEquals("Allow Polyglot Studio to send text to Claude first. You can do that under Settings.", settings.withdrawn(engine))
         // What runs on the phone sends nothing anywhere, so there is nothing to take back.
         assertNull(settings.withdrawn(TranslationEngine.OnDevice))
         assertNull(settings.withdrawn(TranslationEngine.LocalAi()))

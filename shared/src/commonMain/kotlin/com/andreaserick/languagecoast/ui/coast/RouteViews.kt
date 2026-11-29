@@ -1,5 +1,7 @@
 package com.andreaserick.languagecoast.ui.coast
 
+import androidx.compose.ui.unit.Dp
+import com.andreaserick.languagecoast.ui.components.CombProgress
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -85,16 +87,8 @@ private fun percent(share: Float): String = "${(share * 100).roundToInt()}%"
 
 /** A thin bar for how much of something is done. */
 @Composable
-private fun ProgressBar(share: Float, modifier: Modifier = Modifier, color: Color = Sunlit) {
-    LinearProgressIndicator(
-        progress = { share.coerceIn(0f, 1f) },
-        color = color,
-        trackColor = SurfaceRaised,
-        strokeCap = StrokeCap.Round,
-        gapSize = 0.dp,
-        drawStopIndicator = {},
-        modifier = modifier.fillMaxWidth().height(6.dp)
-    )
+private fun ProgressBar(share: Float, modifier: Modifier = Modifier, bars: Int = 24, height: Dp = 6.dp) {
+    CombProgress(progress = share, bars = bars, height = height, modifier = modifier)
 }
 
 /**
@@ -134,7 +128,7 @@ internal fun RouteCard(
         LevelStepper(route = route, modifier = Modifier.padding(top = 16.dp))
         if (waiting > 0) {
             Text(
-                text = "${plural(waiting, "new card")} waiting on your islands: ${roughDuration(daysToLearn(waiting, pace))} at the ${pace.label.lowercase()} pace.",
+                text = "${plural(waiting, "new card")} waiting in your topics: ${roughDuration(daysToLearn(waiting, pace))} at the ${pace.label.lowercase()} pace.",
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary,
                 modifier = Modifier.padding(top = 12.dp)
@@ -143,7 +137,7 @@ internal fun RouteCard(
         // With on-device translation the level stops growing once its starter topics are learned: say why, and what helps.
         if (!canWrite && next != null && next.kind != RouteStop.Kind.Topic) {
             Text(
-                text = "The next islands are written by an AI model, which on-device translation can't do. Pick an AI provider under Settings › Translation to go on.",
+                text = "The next topics are written by an AI model, which on-device translation can't do. Pick an AI provider under Settings › Translation to go on.",
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary,
                 modifier = Modifier.padding(top = 12.dp)
@@ -152,7 +146,7 @@ internal fun RouteCard(
         // A run on another coast greys the button below, and its progress card is over there: say why this one waits.
         if (busyElsewhere && next != null) {
             Text(
-                text = "Islands are being added on another coast. Take the next one when that is done.",
+                text = "Topics are being added to another language. Take the next one when that is done.",
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary,
                 modifier = Modifier.padding(top = 12.dp)
@@ -174,7 +168,7 @@ internal fun RouteCard(
                 // 8dp at least between two things to tap, so the one next to it isn't hit by mistake.
                 Spacer(modifier = Modifier.width(8.dp))
             } else {
-                Text("Every island of ${current.level.label} is on your coast.", style = MaterialTheme.typography.bodySmall, color = TextSecondary, modifier = Modifier.weight(1f))
+                Text("Every ${current.level.label} topic is added.", style = MaterialTheme.typography.bodySmall, color = TextSecondary, modifier = Modifier.weight(1f))
             }
             TextButton(onClick = onOpen) { Text("Route", style = MaterialTheme.typography.labelMedium, color = SunlitText) }
         }
@@ -195,7 +189,7 @@ internal fun LevelStepper(route: Route, modifier: Modifier = Modifier) {
                 LevelMarker(level = level.level, reached = level.isComplete, current = level.level == current)
                 ProgressBar(
                     share = level.progress,
-                    color = if (level.isComplete) Seafoam else Sunlit,
+                    bars = 8,
                     modifier = Modifier.weight(1f).padding(horizontal = 6.dp)
                 )
             }
@@ -209,7 +203,7 @@ internal fun LevelStepper(route: Route, modifier: Modifier = Modifier) {
         Row(modifier = Modifier.fillMaxWidth().padding(top = 6.dp, end = 20.dp)) {
             route.levels.forEach { level ->
                 Text(
-                    text = if (level.isComplete) "Reached" else "${level.onCoast} of ${level.stops.size} islands",
+                    text = if (level.isComplete) "Reached" else "${level.onCoast} of ${level.stops.size} topics",
                     style = MaterialTheme.typography.labelSmall,
                     color = if (level.level == current) TextPrimary else TextSecondary,
                     maxLines = 1,
@@ -259,7 +253,7 @@ internal fun LevelReachedCard(level: Level, next: Level?, onDismiss: () -> Unit,
             Spacer(modifier = Modifier.width(14.dp))
             // Read out by a screen reader when the card appears: nothing was tapped to bring it up.
             Column(modifier = Modifier.weight(1f).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
-                Text("You've learned the ${level.label} islands 🎉", style = MaterialTheme.typography.titleLarge)
+                Text("You've learned the ${level.label} topics 🎉", style = MaterialTheme.typography.titleLarge)
                 Text(
                     text = "${level.title}. You now have the sentences to ${level.can.replaceFirstChar { it.lowercase() }}",
                     style = MaterialTheme.typography.bodyMedium,
@@ -269,7 +263,7 @@ internal fun LevelReachedCard(level: Level, next: Level?, onDismiss: () -> Unit,
         }
         Text(
             text = if (next != null) "Next is ${next.label}, ${next.title.lowercase()}: ${next.can.replaceFirstChar { it.lowercase() }}"
-            else "That is every level on the route. Keep the islands alive with your daily session, and add your own.",
+            else "That is every level on the route. Keep the topics alive with your daily session, and add your own.",
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 12.dp, end = 8.dp)
         )
@@ -287,7 +281,7 @@ private fun stopStatus(stop: RouteStop, canWrite: Boolean): String =
     if (!canWrite && stop.kind != RouteStop.Kind.Topic && stop.state != RouteStop.State.Added) "Needs an AI provider"
     else when (stop.state) {
         RouteStop.State.Added -> when {
-            stop.cards == 0 -> "On your coast"
+            stop.cards == 0 -> "Added"
             stop.learned >= stop.cards -> "${plural(stop.cards, "card")}, all learned"
             else -> "${stop.learned} of ${plural(stop.cards, "card")} learned"
         }
@@ -298,7 +292,7 @@ private fun stopStatus(stop: RouteStop, canWrite: Boolean): String =
             RouteStop.Kind.Written -> "Written by your AI provider"
             RouteStop.Kind.LevelUp -> "The same answers, with more to say"
         }
-        RouteStop.State.Locked -> if (stop.kind == RouteStop.Kind.LevelUp) "Comes after the island itself" else "Answer its questions first"
+        RouteStop.State.Locked -> if (stop.kind == RouteStop.Kind.LevelUp) "Comes after the topic itself" else "Answer its questions first"
     }
 
 /**
@@ -327,14 +321,14 @@ internal fun RouteSheet(
             item(key = "title") {
                 Text("Your route", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                 Text(
-                    text = "Each level is a set of islands. Add them, learn their cards, and the next level opens up. Nothing stops you from taking an island early.",
+                    text = "Each level is a set of topics. Add them, learn their cards, and the next level opens up. Nothing stops you from taking a topic early.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextSecondary,
                     modifier = Modifier.padding(top = 8.dp)
                 )
                 if (!canWrite) {
                     Text(
-                        text = "Islands about you and all of ${Level.B1.label} are written by an AI model. On-device translation takes you through the starter topics; " +
+                        text = "Topics about you and all of ${Level.B1.label} are written by an AI model. On-device translation takes you through the starter topics; " +
                             "for the rest, pick an AI provider under Settings › Translation.",
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(top = 8.dp)
@@ -372,7 +366,7 @@ private fun LevelHeader(level: RouteLevel, busy: Boolean, onAddTopics: () -> Uni
                 Text(level.level.can, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
             }
         }
-        ProgressBar(level.progress, color = if (level.isComplete) Seafoam else Sunlit, modifier = Modifier.padding(top = 10.dp))
+        ProgressBar(level.progress, bars = 30, height = 12.dp, modifier = Modifier.padding(top = 10.dp))
         if (topics > 1 || writable > 1) {
             Row(modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
                 if (topics > 1) {
@@ -383,7 +377,7 @@ private fun LevelHeader(level: RouteLevel, busy: Boolean, onAddTopics: () -> Uni
                 }
                 if (writable > 1) {
                     TextButton(onClick = onWriteAll, enabled = !busy, contentPadding = PaddingValues(horizontal = 4.dp)) {
-                        Text("Write ${plural(writable, "island")}", style = MaterialTheme.typography.labelMedium, color = if (busy) TextSecondary else SunlitText)
+                        Text("Write ${plural(writable, "topic")}", style = MaterialTheme.typography.labelMedium, color = if (busy) TextSecondary else SunlitText)
                     }
                 }
             }
@@ -420,7 +414,7 @@ private fun StopRow(stop: RouteStop, status: String, enabled: Boolean, onClick: 
         }
         Spacer(modifier = Modifier.width(8.dp))
         when (stop.state) {
-            RouteStop.State.Added -> Icon(Icons.Default.Check, contentDescription = "On your coast", tint = Seafoam, modifier = Modifier.size(20.dp))
+            RouteStop.State.Added -> Icon(Icons.Default.Check, contentDescription = "Added", tint = Seafoam, modifier = Modifier.size(20.dp))
             RouteStop.State.Changed -> Icon(Icons.Default.Refresh, contentDescription = "Write again", tint = SunlitText, modifier = Modifier.size(20.dp))
             RouteStop.State.Ready -> Icon(Icons.Default.Add, contentDescription = "Add", tint = if (enabled) SunlitText else TextSecondary, modifier = Modifier.size(22.dp))
             RouteStop.State.Locked -> Icon(
@@ -466,7 +460,7 @@ internal fun TalkSheet(state: TalkUiState, coastLanguage: String, onSpeak: () ->
                 }
                 else -> {
                     Text(
-                        text = "Your own sentences from this island, joined into about a minute of speech. Read it aloud a few times, then say it without looking.",
+                        text = "Your own sentences from this topic, joined into about a minute of speech. Read it aloud a few times, then say it without looking.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextSecondary,
                         modifier = arrival

@@ -57,9 +57,9 @@ fun reminderMessage(dueCount: Int, streak: Int, studiedToday: Boolean, teaser: R
 
     if (dueCount == 0) {
         val variants = listOf(
-            "All caught up" to "Nothing is due today. Your islands are explored.",
+            "All caught up" to "Nothing is due today. Every topic is up to date.",
             "Smooth sailing" to "No cards due. Add a sentence you'd like to say?",
-            "Quiet coast today" to "Nothing to review. Come back tomorrow, or practice an island anyway."
+            "A quiet day" to "Nothing to review. Come back tomorrow, or practice a topic anyway."
         )
         val (title, text) = variants[seed % variants.size]
         return ReminderMessage(ReminderKind.CaughtUp, title, text, "🏝️")
@@ -106,7 +106,7 @@ fun reminderMessage(dueCount: Int, streak: Int, studiedToday: Boolean, teaser: R
             )
         }
         else -> {
-            val titles = listOf("$cards due", "Time for a quick review", "Your coasts miss you", "Five minutes is all it takes")
+            val titles = listOf("$cards due", "Time for a quick review", "Your languages miss you", "Five minutes is all it takes")
             val texts = listOf(
                 "$cards due for review today.",
                 "Review $cards and they'll stick a little longer.",
@@ -123,11 +123,11 @@ fun reminderMessage(dueCount: Int, streak: Int, studiedToday: Boolean, teaser: R
  */
 fun scheduledReminderMessage(dayIndex: Int): ReminderMessage {
     val variants = listOf(
-        "Time to study" to "A few minutes on your coast keeps the words from drifting away.",
-        "Your coasts miss you" to "Review today's cards before they're forgotten.",
+        "Time to study" to "A few minutes a day keeps the words from drifting away.",
+        "Your languages miss you" to "Review today's cards before they're forgotten.",
         "Quick review?" to "Flip through what's due and keep your streak alive.",
         "Five minutes is all it takes" to "Finish today's session.",
-        "Still remember yesterday's cards?" to "Find out: open Language Coast and review.",
+        "Still remember yesterday's cards?" to "Find out: open Polyglot Studio and review.",
         "Keep the chain going" to "Study today and your streak grows by one.",
         "Words fade, reviews fix that" to "Your due cards are waiting."
     )

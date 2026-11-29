@@ -886,8 +886,8 @@ internal fun reportDetails(questions: CardQuestions): String = buildString {
 
 /** The headline of the session-complete screen for [scope]. */
 internal fun completionTitle(scope: StudyScope): String = when (scope) {
-    StudyScope.Island -> "Island explored"
-    StudyScope.Coast -> "Coast explored"
+    StudyScope.Island -> "Topic done"
+    StudyScope.Coast -> "All caught up"
     StudyScope.Today -> "Today's review done"
     StudyScope.Leaky -> "Leaks plugged"
     StudyScope.Daily -> "Done for today"
@@ -904,8 +904,8 @@ internal fun caughtUpBody(scope: StudyScope, nextDueInDays: Int?): String = when
 
 /** The label of the button that leaves a session for [scope]. */
 internal fun backLabel(scope: StudyScope): String = when (scope) {
-    StudyScope.Island -> "Back to islands"
-    StudyScope.Coast -> "Back to coast"
-    StudyScope.Today, StudyScope.Leaky -> "Back to coasts"
+    StudyScope.Island -> "Back to topics"
+    StudyScope.Coast -> "Back to topics"
+    StudyScope.Today, StudyScope.Leaky -> "Back to languages"
     StudyScope.Daily -> "Back to Today"
 }

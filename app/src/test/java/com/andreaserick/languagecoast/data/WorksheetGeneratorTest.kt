@@ -67,7 +67,7 @@ class WorksheetGeneratorTest {
         val result = generator.generate(1, WorksheetOptions(count = 3, difficulty = WorksheetDifficulty.Easy, direction = WorksheetDirection.ToNative))
 
         val sheet = (result as WorksheetResult.Ready).worksheet
-        assertEquals("German Coast", sheet.coastName)
+        assertEquals("German", sheet.coastName)
         assertEquals("German" to "English", sheet.targetLanguage to sheet.nativeLanguage)
         assertEquals(3, sheet.sentences.size)
         assertEquals(LocalDate(2026, 10, 9), sheet.date)
@@ -263,7 +263,7 @@ class WorksheetGeneratorTest {
     fun pickedIslandsWithTooFewCardsSayToPickMore() = runTest {
         val result = generator.generate(1, WorksheetOptions(count = 3, islandIds = setOf(1)))
 
-        assertEquals("A practice sheet needs at least 5 cards to make new sentences from. Pick more islands.", (result as WorksheetResult.Failed).message)
+        assertEquals("A practice sheet needs at least 5 cards to make new sentences from. Pick more topics.", (result as WorksheetResult.Failed).message)
         assertTrue(translator.prompts.isEmpty())
     }
 

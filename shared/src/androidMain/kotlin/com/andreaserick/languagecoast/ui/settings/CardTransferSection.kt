@@ -170,7 +170,7 @@ actual fun CardTransferSection() {
     ) {
         Text(if (isWorking && !importStarted) "Exporting…" else "Export cards")
     }
-    if (uiState.coasts.isEmpty()) Hint("Start a coast first: there are no cards to export yet.")
+    if (uiState.coasts.isEmpty()) Hint("Add a language first: there are no cards to export yet.")
 
     Spacer(modifier = Modifier.height(20.dp))
 
@@ -248,8 +248,8 @@ private fun ExportDialog(
     onExport: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    // A null coast ID stands for "All coasts".
-    val coastOptions = listOf(CoastOption(null, "All coasts")) + coasts.map { CoastOption(it.coastId, it.displayName) }
+    // A null coast ID stands for "All languages".
+    val coastOptions = listOf(CoastOption(null, "All languages")) + coasts.map { CoastOption(it.coastId, it.displayName) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Export cards") },
@@ -280,9 +280,9 @@ private fun ExportDialog(
                 }
                 Hint(
                     when (format) {
-                        ExportFormat.Anki -> "In Anki, use File › Import. Each island becomes a subdeck."
-                        ExportFormat.Csv -> "For Excel, Google Sheets or Numbers: one row per card, with its island, alternatives and note."
-                        ExportFormat.Markdown -> "One table per island, readable in any notes app."
+                        ExportFormat.Anki -> "In Anki, use File › Import. Each topic becomes a subdeck."
+                        ExportFormat.Csv -> "For Excel, Google Sheets or Numbers: one row per card, with its topic, alternatives and note."
+                        ExportFormat.Markdown -> "One table per topic, readable in any notes app."
                     }
                 )
             }

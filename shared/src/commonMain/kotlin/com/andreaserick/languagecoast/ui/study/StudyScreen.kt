@@ -1,5 +1,10 @@
 package com.andreaserick.languagecoast.ui.study
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
+import com.andreaserick.languagecoast.ui.theme.CardEdge
+import com.andreaserick.languagecoast.ui.components.coastButtonColors
+import com.andreaserick.languagecoast.ui.components.CombProgress
 import com.andreaserick.languagecoast.data.answerMatches
 import com.andreaserick.languagecoast.data.isLookupWord
 import com.andreaserick.languagecoast.data.matchAnswer
@@ -146,7 +151,6 @@ import com.andreaserick.languagecoast.ui.theme.Seafoam
 import com.andreaserick.languagecoast.ui.theme.SurfBlue
 import com.andreaserick.languagecoast.ui.theme.SurfaceCard
 import com.andreaserick.languagecoast.ui.theme.SurfaceRaised
-import com.andreaserick.languagecoast.ui.theme.SurfaceSelected
 import com.andreaserick.languagecoast.ui.theme.Sunlit
 import com.andreaserick.languagecoast.ui.theme.SunlitText
 import com.andreaserick.languagecoast.ui.theme.TextPrimary
@@ -452,16 +456,11 @@ private fun SessionTopBar(
         IconButton(onClick = onClose) {
             Icon(Icons.Default.Close, contentDescription = "Close session", tint = TextPrimary)
         }
-        LinearProgressIndicator(
-            progress = { progress },
-            color = Sunlit,
-            trackColor = SurfaceRaised,
-            strokeCap = StrokeCap.Round,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
-            modifier = Modifier
-                .weight(1f)
-                .height(6.dp)
+        CombProgress(
+            progress = progress,
+            bars = 16,
+            height = 5.dp,
+            modifier = Modifier.weight(1f)
         )
         Text(
             text = when {
@@ -721,7 +720,7 @@ fun FlipStudyView(
                         scaleY = scaleX
                     },
                 shape = MaterialTheme.shapes.extraLarge,
-                border = BorderStroke(1.dp, SurfaceSelected),
+                border = BorderStroke(1.dp, CardEdge),
                 colors = CardDefaults.cardColors(containerColor = SurfaceCard, contentColor = TextPrimary)
             ) {
                 // Keep content upright regardless of the card's rotation
@@ -767,7 +766,7 @@ fun FlipStudyView(
                         ) {
                             if (isFlipped) {
                                 Text(inLanguage(question, questionLang), style = MaterialTheme.typography.titleMedium, color = TextSecondary)
-                                HorizontalDivider(color = SurfaceSelected, modifier = Modifier.padding(vertical = 16.dp))
+                                HorizontalDivider(color = CardEdge, modifier = Modifier.padding(vertical = 16.dp))
                                 Box(modifier = Modifier.bringIntoViewRequester(answerInView)) {
                                     CardSideText(text = answer, language = answerLang, onWordClick = onExplain.takeIf { hasDictionary })
                                 }
@@ -875,14 +874,18 @@ private fun SwipeLabel(offset: Float, thresholdPx: Float) {
  * The four grading buttons shared by both study modes, each showing when the card would come back
  * ("Soon" for Again, which repeats it later in the session).
  * "Good" is the usual choice, so it alone gets the accent; "Again" is told apart by its label's colour.
+ * The four sit together in one pill-shaped strip of glass, the way a One UI segmented control does.
  */
 @Composable
 internal fun GradeButtons(intervals: Map<Grade, Int>, onGrade: (Grade) -> Unit) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
+            .background(SurfaceCard, RoundedCornerShape(percent = 50))
+            .border(1.dp, CardEdge, RoundedCornerShape(percent = 50))
+            .padding(4.dp)
     ) {
         Grade.entries.forEach { grade ->
             val isGood = grade == Grade.Good
@@ -896,9 +899,9 @@ internal fun GradeButtons(intervals: Map<Grade, Int>, onGrade: (Grade) -> Unit) 
                     .fillMaxHeight()
                     .heightIn(min = GradeRowHeight),
                 contentPadding = PaddingValues(horizontal = 4.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isGood) Sunlit else SurfaceCard,
-                    contentColor = if (isGood) OnSunlit else TextPrimary
+                colors = if (isGood) coastButtonColors() else ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = TextPrimary
                 )
             ) {
                 Column(
@@ -920,7 +923,7 @@ internal fun GradeButtons(intervals: Map<Grade, Int>, onGrade: (Grade) -> Unit) 
                         Text(
                             it,
                             style = labelStyle,
-                            color = if (isGood) OnSunlit else TextSecondary,
+                            color = TextSecondary,
                             maxLines = 1,
                             // Shrinks with a large font size too, so the row stays as high as "Show answer".
                             autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = labelStyle.fontSize)

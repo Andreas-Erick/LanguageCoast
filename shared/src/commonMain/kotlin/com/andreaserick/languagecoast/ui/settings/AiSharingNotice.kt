@@ -58,11 +58,11 @@ internal const val FREE_GEMINI_KEY_WARNING =
 /** What a cloud provider is sent, one line each. */
 private val SENT = listOf(
     "The sentences you add, check or ask about, and the words you tap to have them explained.",
-    "Your coast's language, goal and region, and the names of its islands.",
+    "The language you're learning, your goal and region, and the names of its topics.",
     "Cards you already have, so that new sentences fit them and don't repeat them.",
     "Whether sentences about you are worded as a woman, as a man or neutrally.",
     "Your name and job, and where you live and come from, in starter sentences that have a blank for them.",
-    "Your About you answers for an island, when you have that island written. They can include family and health details."
+    "Your About you answers for a topic, when you have that topic written. They can include family and health details."
 )
 
 /**
@@ -113,7 +113,7 @@ private fun SharingDialog(provider: TranslationProvider, allowLabel: String, onA
             // The whole text scrolls: it is longer than a small phone's dialog.
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    "To translate and to write new sentences, Language Coast sends text straight from this phone to $company, " +
+                    "To translate and to write new sentences, Polyglot Studio sends text straight from this phone to $company, " +
                         "under your own API key. The app has no server, and its developer never sees what you send. " +
                         "While the app is open it also has new sentences for Today written without a tap. " +
                         "Each request counts towards your quota or credit with $company."
@@ -157,9 +157,9 @@ private fun SharingDialog(provider: TranslationProvider, allowLabel: String, onA
 internal fun AiSharingSummary(provider: TranslationProvider) {
     Hint(
         "${provider.company} receives what you translate, check or ask about. To suggest new sentences it also gets cards you " +
-            "already have, with the coast's goal, region and island names, and how sentences about you are worded. Your name, job, " +
+            "already have, with the language's goal, region and topic names, and how sentences about you are worded. Your name, job, " +
             "and where you live and come from are sent in starter sentences that have a blank for them. Your other About you " +
-            "answers are sent only when you have an island written. Everything goes straight from this phone, under your own key."
+            "answers are sent only when you have a topic written. Everything goes straight from this phone, under your own key."
     )
     PrivacyPolicyLink(provider)
 }

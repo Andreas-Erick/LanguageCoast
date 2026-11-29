@@ -223,7 +223,7 @@ class PersonalIslandBuilderTest {
         builder.run(1, orders("pets"))
 
         // The answers about the user stay on the phone until the user has allowed sending text to the provider.
-        assertEquals("Allow Language Coast to send text to Gemini first. You can do that under Settings.", builder.progress.value?.error)
+        assertEquals("Allow Polyglot Studio to send text to Gemini first. You can do that under Settings.", builder.progress.value?.error)
         assertTrue(translator.prompts.isEmpty())
         assertTrue(flashcards.cards.value.isEmpty())
     }

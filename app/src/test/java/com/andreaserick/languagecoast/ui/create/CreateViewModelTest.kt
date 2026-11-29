@@ -371,7 +371,7 @@ class CreateViewModelTest {
 
         viewModel.save()
 
-        assertEquals(SaveResult.Error("Start a coast first."), viewModel.uiState.result)
+        assertEquals(SaveResult.Error("Add a language first."), viewModel.uiState.result)
         assertTrue(flashcards.cards.value.isEmpty())
     }
 

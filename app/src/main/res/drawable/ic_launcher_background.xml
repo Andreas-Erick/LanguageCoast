@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon's tile: near-black, lit rose from the top right. Hand-kept; the mark's generator is make_tree.py (outside the repo). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0 H108 V108 H0 Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="92" android:centerY="-5" android:gradientRadius="135"><item android:offset="0" android:color="#FF4A1B2D"/><item android:offset="0.5" android:color="#FF1A1018"/><item android:offset="1" android:color="#FF0A080C"/></gradient></aapt:attr>
+    </path>
+</vector>

@@ -51,8 +51,8 @@ class CardTransferViewModelTest {
         val all = viewModel.buildExport(coastId = null, format = ExportFormat.Anki)
 
         assertEquals(1, one.cardCount)
-        assertTrue("Icelandic Coast::Island 2" in one.text)
-        assertTrue("Spanish Coast" !in one.text)
+        assertTrue("Icelandic::Island 2" in one.text)
+        assertTrue("Spanish::" !in one.text)
         assertEquals(3, all.cardCount)
     }
 
@@ -61,9 +61,9 @@ class CardTransferViewModelTest {
         flashcards.seedCoast(coastId = 1, language = "Haitian Creole")
         val viewModel = createViewModel()
 
-        assertEquals("language-coast-haitian-creole.txt", viewModel.exportFileName(1, ExportFormat.Anki))
-        assertEquals("language-coast-haitian-creole.csv", viewModel.exportFileName(1, ExportFormat.Csv))
-        assertEquals("language-coast.md", viewModel.exportFileName(null, ExportFormat.Markdown))
+        assertEquals("polyglot-studio-haitian-creole.txt", viewModel.exportFileName(1, ExportFormat.Anki))
+        assertEquals("polyglot-studio-haitian-creole.csv", viewModel.exportFileName(1, ExportFormat.Csv))
+        assertEquals("polyglot-studio.md", viewModel.exportFileName(null, ExportFormat.Markdown))
     }
 
     @Test
@@ -270,7 +270,7 @@ class CardTransferViewModelTest {
         viewModel.onImportFileRead("Hello,Hallo\n")
 
         assertNull(viewModel.preview)
-        assertEquals("Start a coast first, then import cards into it.", viewModel.uiState.value.message)
+        assertEquals("Add a language first, then import cards into it.", viewModel.uiState.value.message)
     }
 
     @Test

@@ -20,6 +20,7 @@ Language Coast is built with the open-source software below. The same list is sh
 | ICU | Unicode License | https://github.com/unicode-org/icu | iPhone |
 | HarfBuzz | Old MIT License | https://github.com/harfbuzz/harfbuzz | iPhone |
 | Nunito typeface | SIL Open Font License 1.1 ([Nunito-OFL.txt](Nunito-OFL.txt)) | https://github.com/googlefonts/nunito | Android, iPhone |
+| Onest typeface | SIL Open Font License 1.1 ([Onest-OFL.txt](Onest-OFL.txt)) | https://github.com/googlefonts/onest | Android, iPhone |
 
 Licence texts: [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/).
 

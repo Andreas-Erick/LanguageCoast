@@ -1,5 +1,8 @@
 package com.andreaserick.languagecoast
 
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.filled.Language
+import com.andreaserick.languagecoast.ui.theme.Sunlit
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.AnimatedVisibility
@@ -24,10 +27,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Sailing
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.outlined.Sailing
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.HorizontalDivider
@@ -126,12 +127,12 @@ private val topLevelDestinations = listOf(
         selectedIcon = Icons.Filled.WbSunny,
         unselectedIcon = Icons.Outlined.WbSunny
     ) { it.hasRoute<CreateScreenRoute>() },
-    // A coast is only opened from My Coasts, so it keeps that tab selected.
+    // A coast is only opened from Languages, so it keeps that tab selected.
     TopLevelDestination(
         route = MyCoastScreenRoute,
-        label = "My Coasts",
-        selectedIcon = Icons.Filled.Sailing,
-        unselectedIcon = Icons.Outlined.Sailing
+        label = "Languages",
+        selectedIcon = Icons.Filled.Language,
+        unselectedIcon = Icons.Outlined.Language
     ) { it.hasRoute<MyCoastScreenRoute>() || it.hasRoute<CoastScreenRoute>() || it.hasRoute<RecapScreenRoute>() },
     TopLevelDestination(
         route = SettingsScreenRoute(),
@@ -273,7 +274,6 @@ private fun AppContent() {
                         exit = if (reducedMotion) ExitTransition.None else shrinkVertically(tween(TRANSITION_MILLIS))
                     ) {
                         Column {
-                            HorizontalDivider(color = CardEdge, thickness = 1.dp)
                             NavigationBar(containerColor = NavGround, tonalElevation = 0.dp) {
                                 // A screen on top of a study session belongs to the tab the session was opened from
                                 // (My Coasts or Today's session button), so select the tab of the newest screen that has one.
@@ -294,7 +294,7 @@ private fun AppContent() {
                                             Text(
                                                 text = destination.label,
                                                 style = MaterialTheme.typography.labelSmall,
-                                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold
+                                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
                                             )
                                         },
                                         selected = selected,
@@ -305,12 +305,13 @@ private fun AppContent() {
                                                 restoreState = true
                                             }
                                         },
+                                        // Aurora's bar: the open tab gets a rose pill behind its icon and a white label.
                                         colors = NavigationBarItemDefaults.colors(
-                                            selectedIconColor = SunlitText,
-                                            indicatorColor = Color.Transparent,
-                                            selectedTextColor = SunlitText,
-                                            unselectedIconColor = TextSecondary,
-                                            unselectedTextColor = TextSecondary
+                                            selectedIconColor = TextPrimary,
+                                            indicatorColor = Sunlit.copy(alpha = 0.28f),
+                                            selectedTextColor = TextPrimary,
+                                            unselectedIconColor = TextPrimary.copy(alpha = 0.55f),
+                                            unselectedTextColor = TextPrimary.copy(alpha = 0.55f)
                                         )
                                     )
                                 }

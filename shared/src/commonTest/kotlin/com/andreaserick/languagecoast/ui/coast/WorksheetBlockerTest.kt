@@ -29,13 +29,13 @@ class WorksheetBlockerTest {
     @Test
     fun whatCantBeChangedHereIsSaidBeforeTheMissingBrief() {
         // Islands, cards and the provider come first: naming a brief wouldn't help with those.
-        assertEquals("Pick at least one island to make the sheet from.", blocker(picked = 0, allPicked = false, cards = 0, brief = ""))
+        assertEquals("Pick at least one topic to make the sheet from.", blocker(picked = 0, allPicked = false, cards = 0, brief = ""))
         assertEquals(
             "On-device translation can't write exercises. Pick an AI provider in Settings to make a practice sheet.",
             blocker(provider = TranslationProvider.OnDevice, brief = "")
         )
         assertEquals(
-            "A practice sheet is made from the coast's cards, and this coast has 3 cards. Add at least 5 first.",
+            "A practice sheet is made from this language's cards, and it has 3 cards. Add at least 5 first.",
             blocker(cards = 3, brief = "")
         )
     }

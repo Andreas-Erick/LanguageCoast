@@ -100,7 +100,7 @@ class StarterImporterTest {
         importer.run(1, listOf("Greetings"), emptyMap())
 
         assertEquals(
-            "Allow Language Coast to send text to Gemini first. You can do that under Settings.",
+            "Allow Polyglot Studio to send text to Gemini first. You can do that under Settings.",
             importer.progress.value!!.error
         )
         assertTrue(translator.prompts.isEmpty())

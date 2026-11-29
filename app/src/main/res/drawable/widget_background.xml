@@ -5,5 +5,5 @@
     <gradient
         android:angle="270"
         android:endColor="@color/nav_ground"
-        android:startColor="@color/ocean_ground" />
+        android:startColor="@color/aurora_ground" />
 </shape>

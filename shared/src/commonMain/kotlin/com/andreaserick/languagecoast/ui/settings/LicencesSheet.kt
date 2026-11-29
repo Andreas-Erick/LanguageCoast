@@ -67,6 +67,11 @@ private val LIBRARIES: List<Library> = listOfNotNull(
         "Nunito typeface",
         "SIL Open Font License 1.1. Copyright 2014 The Nunito Project Authors",
         "https://github.com/googlefonts/nunito"
+    ),
+    Library(
+        "Onest typeface",
+        "SIL Open Font License 1.1. Copyright 2021 The Onest Project Authors",
+        "https://github.com/googlefonts/onest"
     )
 )
 
@@ -145,7 +150,7 @@ internal fun LicencesSheet(onDismiss: () -> Unit) {
             Text("Open-source licences", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                "Language Coast is built with the software below. Tap a name to open its project.",
+                "Polyglot Studio is built with the software below. Tap a name to open its project.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextSecondary
             )

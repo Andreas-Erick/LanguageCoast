@@ -91,7 +91,7 @@ val CLOUD_PROVIDERS: Map<TranslationProvider, CloudProvider> = listOf(
         keyUrl = "https://aistudio.google.com/apikey",
         privacyPolicyUrl = "https://policies.google.com/privacy",
         keyCopy = KeyCopy("Google Gemini API key", "Google AI Studio gives you a key that is free to start with.", "AIzaSy...", "Google AI Studio"),
-        modelHint = "The default model answers in under a second and is plenty for translating, sorting cards onto islands and " +
+        modelHint = "The default model answers in under a second and is plenty for translating, sorting cards into topics and " +
             "suggesting alternatives. The larger models think before they answer, so they take a few seconds longer."
     ),
     CloudProvider(

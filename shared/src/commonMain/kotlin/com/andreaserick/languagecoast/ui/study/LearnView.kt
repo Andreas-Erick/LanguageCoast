@@ -67,7 +67,7 @@ internal fun LearnView(
     category = "${sentence.emoji ?: emojiForCategory(sentence.category)} ${sentence.category}",
     targetText = sentence.targetText,
     nativeText = sentence.nativeText,
-    hint = "Keep it and it goes on your coast; you practice it at the end of today's session.",
+    hint = "Keep it and it joins your cards; you practice it at the end of today's session.",
     primary = "Keep it",
     secondary = "Skip",
     onPrimary = onKeep,

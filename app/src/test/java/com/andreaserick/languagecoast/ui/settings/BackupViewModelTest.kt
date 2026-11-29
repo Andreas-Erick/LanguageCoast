@@ -175,6 +175,6 @@ class BackupViewModelTest {
 
     @Test
     fun theFileNameHasTodaysDate() = runTest {
-        assertEquals("language-coast-backup-2026-10-09.json", createViewModel(newCards, newSettings).backupFileName())
+        assertEquals("polyglot-studio-backup-2026-10-09.json", createViewModel(newCards, newSettings).backupFileName())
     }
 }

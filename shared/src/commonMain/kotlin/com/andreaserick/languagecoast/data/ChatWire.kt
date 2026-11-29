@@ -72,7 +72,7 @@ internal class ChatWire(
             ChatWire(
                 "OpenRouter", endpoint, apiKey, model, ::openRouterAnswer,
                 // Optional attribution, shown on openrouter.ai.
-                extraHeaders = mapOf("HTTP-Referer" to "https://github.com/Andreas-Erick/LanguageCoast", "X-Title" to "Language Coast")
+                extraHeaders = mapOf("HTTP-Referer" to "https://github.com/Andreas-Erick/LanguageCoast", "X-Title" to "Polyglot Studio")
             )
     }
 }

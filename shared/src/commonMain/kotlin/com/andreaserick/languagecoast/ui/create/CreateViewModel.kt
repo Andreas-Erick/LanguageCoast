@@ -825,7 +825,7 @@ class CreateViewModel(
      */
     private suspend fun createCard(state: CreateUiState, engineOverride: TranslationEngine?): SaveResult {
         val typed = state.nativeSentence.trim()
-        val coast = state.selectedCoast ?: return SaveResult.Error("Start a coast first.")
+        val coast = state.selectedCoast ?: return SaveResult.Error("Add a language first.")
         if (state.isSameLanguage) return SaveResult.Error(sameLanguageMessage(coast.language))
 
         if (state.inputMode == InputMode.Manual) {
@@ -959,4 +959,4 @@ private class CoastIndex(cards: List<PlacedCard>) {
 
 /** Explains why cards can't be added when a coast's language is the user's native language. */
 fun sameLanguageMessage(language: String) =
-    "$language is your native language, so there's nothing to translate. Pick another coast or change your native language in Settings."
+    "$language is your native language, so there's nothing to translate. Pick another language or change your native language in Settings."
