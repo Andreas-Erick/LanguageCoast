@@ -345,7 +345,7 @@ class CoastViewModel(
         talkJob = viewModelScope.launch {
             val coast = flashcards.observeCoast(coastId).first()
             if (coast == null) {
-                talk.value = TalkUiState(island, error = "This coast is no longer available.")
+                talk.value = TalkUiState(island, error = "This language is no longer available.")
                 return@launch
             }
             val canSpeak = speaker.canSpeak(coast.language).first()

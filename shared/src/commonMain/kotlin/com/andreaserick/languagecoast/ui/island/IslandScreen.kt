@@ -66,8 +66,8 @@ fun IslandScreen(onNavigateBack: () -> Unit, viewModel: IslandViewModel = koinVi
             // An island is left empty when its last card is deleted or moved: say how cards get onto it.
             uiState.cards.isEmpty() -> EmptyState(
                 icon = Icons.Default.Waves,
-                title = "No cards on this island yet",
-                body = "Create a card on Today, or move one here from another island when you edit it."
+                title = "No cards in this topic yet",
+                body = "Create a card on Today, or move one here from another topic when you edit it."
             )
             else -> LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(12.dp),

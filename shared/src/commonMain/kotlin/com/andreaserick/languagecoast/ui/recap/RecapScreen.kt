@@ -73,13 +73,13 @@ fun RecapScreen(onNavigateBack: () -> Unit, viewModel: RecapViewModel = koinView
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                 StatTile("${uiState.cardsSettled}", "cards that stuck", Modifier.weight(1f).fillMaxHeight())
-                StatTile("${uiState.newIslands}", "new islands", Modifier.weight(1f).fillMaxHeight())
+                StatTile("${uiState.newIslands}", "new topics", Modifier.weight(1f).fillMaxHeight())
                 StatTile("${uiState.leakyCount}", "leaky words", Modifier.weight(1f).fillMaxHeight())
             }
 
             if (uiState.coasts.isNotEmpty()) {
                 ContentCard {
-                    Text("By coast", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                    Text("By language", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                     uiState.coasts.forEachIndexed { index, coast ->
                         if (index > 0) HorizontalDivider(color = SurfaceRaised, modifier = Modifier.padding(vertical = 10.dp)) else Spacer(Modifier.height(10.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -129,9 +129,9 @@ fun RecapScreen(onNavigateBack: () -> Unit, viewModel: RecapViewModel = koinView
 
 /** One line that sums the month up. */
 internal fun recapHeadline(state: RecapUiState): String = when {
-    state.cardsReviewed == 0 -> "Nothing reviewed yet this month. The coast is waiting."
+    state.cardsReviewed == 0 -> "Nothing reviewed yet this month. Your languages are waiting."
     state.daysStudied >= state.dayOfMonth -> "Every single day so far. Remarkable."
-    state.daysStudied >= state.dayOfMonth * 2 / 3 -> "Most days on the coast. The words are sticking."
+    state.daysStudied >= state.dayOfMonth * 2 / 3 -> "You studied most days. The words are sticking."
     state.daysStudied >= 3 -> "${plural(state.daysStudied, "study day")} and ${plural(state.cardsReviewed, "card")} so far."
     else -> "A quiet month so far. A session a day turns the tide."
 }

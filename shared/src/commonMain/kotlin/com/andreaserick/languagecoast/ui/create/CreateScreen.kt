@@ -1,5 +1,8 @@
 package com.andreaserick.languagecoast.ui.create
 
+import kotlinx.datetime.todayIn
+import com.andreaserick.languagecoast.ui.components.dayOfWeekName
+import com.andreaserick.languagecoast.ui.components.CombProgress
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -353,7 +356,7 @@ private fun CreateContent(
 
     if (showNewCoastDialog) {
         LanguagePickerDialog(
-            title = "New coast",
+            title = "Add a language",
             subtitle = "Which language do you want to study?",
             languages = uiState.availableLanguages,
             onPick = { language ->
@@ -397,20 +400,26 @@ private fun CreateContent(
     Column(modifier = Modifier.fillMaxSize()) {
         // The tab is called Today; only the welcome before the first coast carries the app's name.
         val welcoming = !uiState.isLoadingCoasts && uiState.selectedCoast == null
+        val plan = uiState.plan
+        val sessionReady = uiState.selectedCoast != null && plan != null && !plan.isEmpty && !uiState.doneToday
         ScreenHeader(
-            title = if (welcoming) "Language Coast" else "Today",
+            // On a day with a session, the title is the session itself: "11 cards today." then how long it takes.
+            title = when {
+                welcoming -> "Polyglot Studio"
+                sessionReady -> "${plural(plan!!.reviewCount + plan.newCount, "card")} today."
+                else -> "Today"
+            },
+            continuation = if (sessionReady) "About ${plural(plan!!.minutes, "minute")}." else null,
+            overline = if (welcoming) null else todayOverline(uiState.streakCount),
             leading = {
-                // The mark sits in the middle of its canvas, so it's drawn larger than it looks and pulled left.
+                // The mark spans its canvas from side to side, so its left edge lines up with the text below.
                 Image(
                     painter = painterResource(if (isDarkPalette) Res.drawable.logo_mark else Res.drawable.logo_mark_light),
                     contentDescription = null,
-                    modifier = Modifier
-                        .size(52.dp)
-                        .offset(x = (-8).dp)
+                    modifier = Modifier.size(56.dp)
                 )
             },
             actions = {
-                if (uiState.streakCount > 0) StreakBadge(uiState.streakCount)
                 // Finding a card is a job of every day, so it is here as well as on My Coasts.
                 if (uiState.selectedCoast != null) TooltipIconButton(icon = Icons.Default.Search, label = "Search cards", onClick = onSearch)
             }
@@ -551,20 +560,6 @@ private const val SETTINGS_BACKUP = SETTINGS_FOCUS_BACKUP
 /** Long enough for the save preview's expand animation to finish before scrolling to it. */
 private const val RESULT_SCROLL_DELAY_MILLIS = 350L
 
-/** The streak shown in the header, e.g. "4 days". */
-@Composable
-private fun StreakBadge(streak: Int) {
-    Text(
-        text = plural(streak, "day"),
-        style = MaterialTheme.typography.labelMedium.tabular,
-        color = SunlitText,
-        maxLines = 1,
-        modifier = Modifier
-            .padding(start = 8.dp, end = 12.dp)
-            .semantics(mergeDescendants = true) { contentDescription = "${plural(streak, "day")} streak" }
-    )
-}
-
 /**
  * The heart of the Today screen: the focus coast, why the user learns it, and one button that starts
  * today's session. The due pile is deliberately not the headline; what the session leaves over waits
@@ -628,20 +623,14 @@ private fun DailyCard(
             HorizontalDivider(color = SurfaceRaised, modifier = Modifier.padding(vertical = 14.dp))
         } else {
             // The line under the coast is the level's progress: where today's session is taking the user.
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp)) {
-                Pill(level.level.shortLabel, container = Sunlit, content = OnSunlit)
-                Spacer(modifier = Modifier.width(10.dp))
-                LinearProgressIndicator(
-                    progress = { level.progress },
-                    color = Sunlit,
-                    trackColor = SurfaceRaised,
-                    strokeCap = StrokeCap.Round,
-                    gapSize = 0.dp,
-                    drawStopIndicator = {},
-                    modifier = Modifier.weight(1f).height(6.dp)
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Text("${(level.progress * 100).roundToInt()}%", style = MaterialTheme.typography.labelMedium.tabular, color = TextSecondary)
+            Column(modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Pill(level.level.shortLabel)
+                    Spacer(modifier = Modifier.weight(1f))
+                    Text("${(level.progress * 100).roundToInt()}%", style = MaterialTheme.typography.headlineSmall.tabular, color = TextPrimary)
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                CombProgress(progress = level.progress, bars = 30, height = 16.dp)
             }
         }
 
@@ -781,7 +770,7 @@ private fun DailyCard(
             // It usually sits under another action (a button or a tappable line), so it keeps the same gap from it.
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(onClick = onReviewAll, contentPadding = PaddingValues(horizontal = 0.dp)) {
-                Text("${plural(dueEverywhere, "card")} due across all coasts", style = MaterialTheme.typography.labelMedium, color = TextSecondary)
+                Text("${plural(dueEverywhere, "card")} due across all languages", style = MaterialTheme.typography.labelMedium, color = TextSecondary)
             }
         }
     }
@@ -793,14 +782,14 @@ private fun DailyCard(
  */
 private fun setUpText(provider: TranslationProvider, awaitingPermission: TranslationProvider?): String = when {
     awaitingPermission != null ->
-        "Language Coast needs your permission before it sends text to ${awaitingPermission.label}. It takes one tap."
+        "Polyglot Studio needs your permission before it sends text to ${awaitingPermission.label}. It takes one tap."
     // Only where the phone can translate by itself is that a way out worth naming.
     onDeviceTranslationAvailable ->
         "${provider.label} needs a key before it can translate. Setting one up takes about 2 minutes, " +
             "or switch to ${TranslationProvider.OnDevice.label}, which translates on this phone for free."
     provider == TranslationProvider.Gemini ->
-        "Language Coast translates with Google Gemini. It's free with your own Gemini key, and getting one takes about 2 minutes."
-    else -> "Language Coast translates with ${provider.label}, using your own key. Setting it up takes about 2 minutes."
+        "Polyglot Studio translates with Google Gemini. It's free with your own Gemini key, and getting one takes about 2 minutes."
+    else -> "Polyglot Studio translates with ${provider.label}, using your own key. Setting it up takes about 2 minutes."
 }
 
 /** The label of the button that opens Settings at Translation. */
@@ -891,7 +880,7 @@ private fun AboutYouInvite(onOpen: () -> Unit, onDismiss: () -> Unit) {
             Column(modifier = Modifier.weight(1f)) {
                 Text("Make it about you", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = "Most of what you'll say is about your own life. Answer a few questions and your coast gets islands about your family, your work and your free time.",
+                    text = "Most of what you'll say is about your own life. Answer a few questions and you get topics about your family, your work and your free time.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextSecondary
                 )
@@ -1022,7 +1011,7 @@ private fun GoalSheet(
         AlertDialog(
             onDismissRequest = { confirmDiscard = false },
             title = { Text("Discard changes?") },
-            text = { Text("Your changes to this coast's goal haven't been saved yet.", color = TextSecondary) },
+            text = { Text("Your changes to this goal haven't been saved yet.", color = TextSecondary) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDiscard = false
@@ -1136,7 +1125,7 @@ private fun NewCardForm(
         Text(
             text = when {
                 needsSetUp && awaitingPermission != null ->
-                    "Language Coast needs your permission to send text to ${awaitingPermission.label} first, or switch to Type both."
+                    "Polyglot Studio needs your permission to send text to ${awaitingPermission.label} first, or switch to Type both."
                 needsSetUp -> "${uiState.translationProvider.label} isn't set up yet. Set it up first, or switch to Type both."
                 mode == InputMode.Translate -> "${uiState.translationProvider.label} translates it: ${uiState.nativeLanguage} → ${selectedCoast.language}"
                 mode == InputMode.WriteInTarget -> "Write in ${selectedCoast.language}. ${uiState.translationProvider.label} fills in the ${uiState.nativeLanguage} and corrects slips."
@@ -1191,8 +1180,8 @@ private fun NewCardForm(
             placeholder = { Text("e.g. Travel") },
             supportingText = {
                 Text(
-                    text = if (mode == InputMode.Manual) "Cards are grouped by topic, the islands of your coast. Left empty, it goes on $DEFAULT_MANUAL_CATEGORY."
-                    else "Cards are grouped by topic, the islands of your coast. Left empty, one is picked for you.",
+                    text = if (mode == InputMode.Manual) "Cards are grouped by topic. Left empty, it goes under $DEFAULT_MANUAL_CATEGORY."
+                    else "Cards are grouped by topic. Left empty, one is picked for you.",
                     color = TextSecondary
                 )
             },
@@ -1207,7 +1196,7 @@ private fun NewCardForm(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
-                    .clickable(onClickLabel = "use this island", role = Role.Button) { onCategoryChange(suggested) }
+                    .clickable(onClickLabel = "use this topic", role = Role.Button) { onCategoryChange(suggested) }
                     .semantics(mergeDescendants = true) { contentDescription = "Looks like $suggested" }
                     .padding(vertical = 8.dp)
             ) {
@@ -1299,7 +1288,7 @@ private fun CoastPicker(coasts: List<Coast>, selected: Coast, onSelected: (Coast
         TextButton(
             onClick = { expanded = true },
             contentPadding = PaddingValues(start = 12.dp, end = 4.dp),
-            modifier = Modifier.semantics { contentDescription = "${selected.displayName} is the focus. Change coast" }
+            modifier = Modifier.semantics { contentDescription = "${selected.displayName} is the focus. Change language" }
         ) {
             Text("Change", color = SunlitText, style = MaterialTheme.typography.labelMedium, maxLines = 1)
             Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = SunlitText)
@@ -1481,7 +1470,7 @@ private fun Onboarding(
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                "Each language is a coast. Its cards are grouped on islands, one for each topic. " +
+                "Each language gets its own page, with its cards grouped by topic. " +
                     "Next you'll be asked why you're learning it, so that new sentences fit.",
                 color = TextSecondary,
                 textAlign = TextAlign.Center
@@ -1493,7 +1482,7 @@ private fun Onboarding(
                 modifier = Modifier.fillMaxWidth().heightIn(min = ButtonHeight)
             ) {
                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
-                Text("Start a coast")
+                Text("Add a language")
             }
             Spacer(modifier = Modifier.height(10.dp))
             CoastSecondaryButton(onClick = { step = 1 }, modifier = Modifier.fillMaxWidth().heightIn(min = ButtonHeight)) {
@@ -1847,7 +1836,7 @@ private fun BatchSheet(
         AlertDialog(
             onDismissRequest = { confirmStopBatch = false },
             title = { Text("Stop adding cards?") },
-            text = { Text("Cards already translated stay on your coast; remaining sentences won't be added.", color = TextSecondary) },
+            text = { Text("Cards already translated are kept; remaining sentences won't be added.", color = TextSecondary) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmStopBatch = false
@@ -1861,4 +1850,14 @@ private fun BatchSheet(
             }
         )
     }
+}
+
+
+/** The small line above Today's title: the date, and the streak once there is one ("Sunday 29 November · 12-day streak"). */
+@Composable
+private fun todayOverline(streak: Int): String {
+    val today = remember { kotlin.time.Clock.System.todayIn(kotlinx.datetime.TimeZone.currentSystemDefault()) }
+    val month = today.month.name.lowercase().replaceFirstChar { it.uppercase() }
+    val date = "${dayOfWeekName(today.dayOfWeek, narrow = false)} ${today.day} $month"
+    return if (streak > 0) "$date · $streak-day streak" else date
 }

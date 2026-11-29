@@ -184,17 +184,17 @@ internal fun isJsonNestingSafe(text: String, maxDepth: Int = MAX_JSON_NESTING_DE
  */
 fun decodeBackup(text: String): Backup {
     val clean = text.removePrefix("\uFEFF")
-    if (!isJsonNestingSafe(clean)) throw BackupException("That file isn't a Language Coast backup.")
+    if (!isJsonNestingSafe(clean)) throw BackupException("That file isn't a Polyglot Studio backup.")
     val backup = try {
         backupJson.decodeFromString(Backup.serializer(), clean)
     } catch (e: SerializationException) {
-        throw BackupException("That file isn't a Language Coast backup.")
+        throw BackupException("That file isn't a Polyglot Studio backup.")
     } catch (e: IllegalArgumentException) {
-        throw BackupException("That file isn't a Language Coast backup.")
+        throw BackupException("That file isn't a Polyglot Studio backup.")
     }
-    if (backup.format != BACKUP_FORMAT) throw BackupException("That file isn't a Language Coast backup.")
-    if (backup.version < 1) throw BackupException("That file isn't a Language Coast backup.")
-    if (backup.version > BACKUP_VERSION) throw BackupException("This backup is from a newer version of Language Coast. Update the app first.")
+    if (backup.format != BACKUP_FORMAT) throw BackupException("That file isn't a Polyglot Studio backup.")
+    if (backup.version < 1) throw BackupException("That file isn't a Polyglot Studio backup.")
+    if (backup.version > BACKUP_VERSION) throw BackupException("This backup is from a newer version of Polyglot Studio. Update the app first.")
 
     val coastIds = backup.coasts.mapTo(HashSet()) { it.coastId }
     val islandIds = backup.islands.mapTo(HashSet()) { it.islandId }

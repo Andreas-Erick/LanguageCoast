@@ -145,21 +145,21 @@ fun AboutYouScreen(
 @Composable
 private fun Introduction(provider: TranslationProvider, engineProblem: String?) {
     val where = when {
-        provider.isCloud -> "When you have an island written, the answers for that island are sent to ${provider.label}, your AI provider."
+        provider.isCloud -> "When you have a topic written, the answers for that topic are sent to ${provider.label}, your AI provider."
         provider == TranslationProvider.LocalAi -> "Your AI model runs on this device, so they are not sent to an AI provider. A backup of your phone includes them."
-        else -> "If you pick a cloud provider, the answers for an island are sent to it when you have that island written."
+        else -> "If you pick a cloud provider, the answers for a topic are sent to it when you have that topic written."
     }
     // On-device translation only exists where Local AI may too, so both can be named here.
     val cannotWrite = when {
         provider == TranslationProvider.OnDevice ->
-            "Islands about you are written by an AI model, and on-device translation can't write them. " +
+            "Topics about you are written by an AI model, and on-device translation can't write them. " +
                 (if (localAiAvailable) "Set up Local AI, which is free and runs on this device, or a cloud provider" else "Set up a cloud provider") +
                 " under Settings › Translation. The basics below still fill in your starter sentences."
         else -> engineProblem
     }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
-            "Most of what you say in a new language is about you. Answer in a few words, in any language, and on each coast your AI provider writes up to $PERSONAL_ISLAND_SENTENCES sentences for each island: your family, your work, your weekends, in your words.",
+            "Most of what you say in a new language is about you. Answer in a few words, in any language, and for each language you learn, your AI provider writes up to $PERSONAL_ISLAND_SENTENCES sentences for each topic: your family, your work, your weekends, in your words.",
             style = MaterialTheme.typography.bodyMedium
         )
         if (cannotWrite != null) {
@@ -168,7 +168,7 @@ private fun Introduction(provider: TranslationProvider, engineProblem: String?) 
                     IconTile { Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = TextSecondary) }
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Before islands can be written", style = MaterialTheme.typography.titleSmall)
+                        Text("Before topics can be written", style = MaterialTheme.typography.titleSmall)
                         Text(cannotWrite, style = MaterialTheme.typography.bodyMedium, color = TextSecondary, modifier = Modifier.padding(top = 2.dp))
                     }
                 }

@@ -7,8 +7,9 @@ The dates in a backup go stale (the streak, what is due, this month's recap), so
 
 Restore the file under Settings > Backup on an emulator set to the same date and time zone.
 
-What it holds: three coasts (German is the one in focus), 16 islands named after starter topics and islands
-about you so the route shows levels, about 100 cards (most learned, a few due today, some still new), a
+What it holds: three languages (German is the one in focus; the code calls them coasts), topics named after
+starter topics and topics about you (islands in the code) so the route shows levels, two cards with other ways
+to say them, about 100 cards (most learned, a few due today, some still new), a
 12-day streak that ends yesterday so Today offers a session, and About you answers for "Anna".
 """
 import argparse
@@ -21,6 +22,12 @@ DAY = 24 * 60 * 60 * 1000
 # (island name, emoji, level-relevant kind, cards). Island names must match the app's starter topics
 # (data/PhraseBank.kt) and islands about you (data/PersonalIslands.kt), or the route won't count them.
 # Each card: (native, translation, state) with state "learned", "due", "leaky" (due, forgotten three times) or "new".
+# Other ways to say a card, keyed by its translation: the "Other ways to say it" sheet shows them.
+ALTERNATIVES = {
+    "Könnten wir bitte die Speisekarte sehen?": ["Können wir bitte die Karte haben?"],
+    "Könnten Sie das bitte langsamer wiederholen?": ["Können Sie das bitte noch einmal langsam sagen?"],
+}
+
 GERMAN = [
     ("Greetings", "👋", [
         ("Good morning!", "Guten Morgen!", "learned"),
@@ -282,7 +289,8 @@ def main():
                 topics_added.append("%d:%s" % (coast_id, name))
             for index, (native, target, state) in enumerate(island_cards):
                 card_id += 1
-                card = {"id": card_id, "islandId": island_id, "nativeText": native, "targetText": target, "alternatives": []}
+                card = {"id": card_id, "islandId": island_id, "nativeText": native, "targetText": target,
+                        "alternatives": ALTERNATIVES.get(target, [])}
                 if state == "learned":
                     # Reviewed in the last two weeks, back between next week and next month.
                     reviewed = days_ago(1 + (card_id * 3) % 12)

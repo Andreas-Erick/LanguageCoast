@@ -18,9 +18,9 @@ targets:
     info:
       path: iosApp/Info.plist
       properties:
-        CFBundleDisplayName: Language Coast
+        CFBundleDisplayName: Polyglot Studio
         # The name in crash logs and system lists; without it, it would be the target's name, iosApp.
-        CFBundleName: Language Coast
+        CFBundleName: Polyglot Studio
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true

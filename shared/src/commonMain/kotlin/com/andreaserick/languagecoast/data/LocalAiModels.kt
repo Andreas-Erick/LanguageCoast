@@ -158,8 +158,8 @@ object LocalAiCatalog {
             recommendedRamMb = 6_000L,
             supportsGpu = true,
             badge = "Reliable",
-            summary = "A step up in accuracy and in sorting cards onto islands, and it still fits most phones.",
-            strengths = listOf("Keeps to the format", "Good at sorting onto islands", "Many languages")
+            summary = "A step up in accuracy and in sorting cards into topics, and it still fits most phones.",
+            strengths = listOf("Keeps to the format", "Good at sorting into topics", "Many languages")
         ),
         LocalAiModel(
             id = "gemma3-1b-it",
@@ -174,7 +174,7 @@ object LocalAiCatalog {
             supportsGpu = true,
             badge = "Needs a token",
             summary = "A small model from Google. Hugging Face asks you to accept its licence first: do that there, then add a token below.",
-            strengths = listOf("Good at sorting onto islands", "Natural phrasing", "Balanced size"),
+            strengths = listOf("Good at sorting into topics", "Natural phrasing", "Balanced size"),
             gated = true
         ),
         LocalAiModel(

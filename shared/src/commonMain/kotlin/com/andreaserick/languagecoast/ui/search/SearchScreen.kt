@@ -124,7 +124,7 @@ fun SearchScreen(onNavigateBack: () -> Unit, viewModel: SearchViewModel = koinVi
         val message = when {
             uiState.isLoading -> null
             !uiState.hasCards -> "No cards yet. Add some on Today, and you can find them here."
-            !uiState.hasQuery -> "Find a card on any coast by its native text, translation or alternatives."
+            !uiState.hasQuery -> "Find a card in any language by its native text, translation or alternatives."
             // Every word has to appear, but may be part of a longer one, and both sides of a card are searched.
             uiState.results.isEmpty() -> "No cards match \"${query.trim()}\". Try fewer letters or words, or the other language."
             else -> null

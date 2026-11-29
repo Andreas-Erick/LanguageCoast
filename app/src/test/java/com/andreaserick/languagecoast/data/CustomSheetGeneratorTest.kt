@@ -65,7 +65,7 @@ class CustomSheetGeneratorTest {
         assertTrue(sheet.sentences.isEmpty())
         assertEquals(3, sheet.exerciseCount)
         assertEquals(6 to 2, sheet.cardCount to sheet.islandCount)
-        assertEquals("german-coast-custom-practice-2026-10-09.pdf", sheet.fileName)
+        assertEquals("german-custom-practice-2026-10-09.pdf", sheet.fileName)
 
         // One request, for a few to spare, with the brief, the coast's cards as words, the region and the wording.
         val prompt = translator.prompts.single()

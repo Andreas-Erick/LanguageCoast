@@ -34,7 +34,11 @@ data class Coast(
     @ColumnInfo(defaultValue = "0") val bankOffered: Int = 0,
     val region: String? = null
 ) {
-    val displayName: String get() = "$language Coast"
+    /**
+     * The name the app shows for this language: just the language, "German". (It was "German Coast" before
+     * the app became Polyglot Studio; nothing stores it, so no data changes with it.)
+     */
+    val displayName: String get() = language
 }
 
 /**

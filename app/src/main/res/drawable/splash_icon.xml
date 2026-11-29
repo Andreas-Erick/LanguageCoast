@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The mark fills its 108dp canvas, so shrink it to fit inside the splash screen's circular mask. -->
+<!-- The splash screen's circular mask is a little tighter than the launcher's, so the mark is inset just enough to keep the outer ring clear of it. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/ic_launcher_foreground"
-    android:inset="18%" />
+    android:inset="6%" />

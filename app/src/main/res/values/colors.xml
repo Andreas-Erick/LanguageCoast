@@ -2,16 +2,18 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <!-- Matches OceanGround in ui/theme/Color.kt: the launcher icon's background and the window behind the first frame. -->
-    <color name="ocean_ground">#FF171A2E</color>
-    <!-- OceanGround of the midday palette in ui/theme/Color.kt: the splash of the light theme. -->
-    <color name="daylight_ground">#FFDAE4EA</color>
-    <!-- The splash of the theme that follows the phone: daylight here, the dark ocean in values-night. -->
-    <color name="system_ground">#FFDAE4EA</color>
-    <!-- Widget colours, matching NavGround, Sunlit, TextSecondary and WaveLineColor in ui/theme/Color.kt -->
-    <color name="nav_ground">#FF12142A</color>
-    <color name="sunlit">#FFFFB27A</color>
-    <color name="text_primary">#FFF6F1EC</color>
-    <color name="text_secondary">#FFB9B6CF</color>
-    <color name="widget_wave">#FF3C4070</color>
+    <!-- Aurora's ground (OceanGround of AuroraPalette in ui/theme/Color.kt): the window behind the first frame and every splash. -->
+    <color name="aurora_ground">#FF050507</color>
+    <!-- The middle tone of the launcher icon's tile (ic_launcher_background), for places that take one colour: the splash icon's disc. -->
+    <color name="ocean_ground">#FF1A1018</color>
+    <!-- The splash of the light theme: Aurora too, as every theme setting shows Aurora for now. -->
+    <color name="daylight_ground">#FF050507</color>
+    <!-- The splash of the theme that follows the phone: Aurora too, for now. -->
+    <color name="system_ground">#FF050507</color>
+    <!-- Widget colours, matching AuroraPalette's NavGround, SunlitText, TextPrimary, TextSecondary and CardEdge in ui/theme/Color.kt -->
+    <color name="nav_ground">#FF050507</color>
+    <color name="sunlit">#FFFD8E9D</color>
+    <color name="text_primary">#FFF5F5F7</color>
+    <color name="text_secondary">#FFA3A3AB</color>
+    <color name="widget_wave">#FF2A2A30</color>
 </resources>

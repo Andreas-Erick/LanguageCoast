@@ -125,7 +125,7 @@ class PersonalIslandBuilder(
                 if (written is Written.Failed) {
                     _progress.value = progress.copy(
                         isFinished = true,
-                        error = "${written.message} ${if (progress.done == 0) "Nothing was changed." else "${progress.done} of ${progress.total} islands were written; try again for the rest."}"
+                        error = "${written.message} ${if (progress.done == 0) "Nothing was changed." else "${progress.done} of ${progress.total} topics were written; try again for the rest."}"
                     )
                     return
                 }
@@ -157,7 +157,7 @@ class PersonalIslandBuilder(
             throw e
         } catch (e: Exception) {
             logError(TAG, "Writing islands on coast $coastId failed", e)
-            _progress.value = progress.copy(isFinished = true, error = "Something went wrong while writing. ${progress.done} of ${progress.total} islands were written; try again for the rest.")
+            _progress.value = progress.copy(isFinished = true, error = "Something went wrong while writing. ${progress.done} of ${progress.total} topics were written; try again for the rest.")
         }
     }
 
@@ -213,6 +213,6 @@ class PersonalIslandBuilder(
         private const val TAG = "PersonalIslandBuilder"
         /** How many sentences the island already has are listed in a prompt at most. */
         private const val AVOID_LIMIT = 60
-        const val NEEDS_MODEL_MESSAGE = "These islands are written by an AI model. Pick an AI provider under Settings › Translation first."
+        const val NEEDS_MODEL_MESSAGE = "These topics are written by an AI model. Pick an AI provider under Settings › Translation first."
     }
 }

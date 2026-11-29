@@ -40,34 +40,34 @@ private val GUIDE = listOf(
     GuideSection(
         "Today",
         listOf(
-            "Today is the whole routine: one short session a day on the coast you focus on. It reviews a few due cards (never the whole pile), then offers a few new sentences to keep or skip.",
+            "Today is the whole routine: one short session a day on the language you focus on. It reviews a few due cards (never the whole pile), then offers a few new sentences to keep or skip.",
             "Tap the flag line to say why you're learning the language: a trip, a person, a job, a show. The new sentences are picked for that reason.",
             "Say where you'll use the language too (Mexico, Brazil, Switzerland): every translation then uses that place's words and forms.",
             "A kept sentence becomes a card and you practice it at the end of the session. A skipped one isn't offered again.",
             "After a few days away the session shrinks to a welcome-back size. Whatever a session leaves over waits for another day; the \"review all\" link under the Start button takes the whole pile.",
-            "\"Change\" next to the coast switches the focus coast.",
+            "\"Change\" next to the language switches the focus language.",
             "The basics come first: the first 120 new sentences come from the starter bank, translated by your provider. That is about six weeks at the Steady pace. After that your AI provider suggests sentences for your goal."
         )
     ),
     GuideSection(
-        "Coasts and islands",
+        "Languages and topics",
         listOfNotNull(
-            "Each language you learn gets its own coast. Start one from My Coasts with \"New coast\".",
-            "On a coast, your cards are grouped into islands by topic, like Travel or Restaurant.",
-            "Every coast has a route through the levels A1, A2 and B1. The card at the top of a coast shows your level, how far you are and the next island to take; \"Route\" lists every island of every level.",
-            "An island counts as you learn its cards, and a level is reached once 90% of its cards have been studied. The levels follow what A1, A2 and B1 cover; the app doesn't test you.",
-            "A starter topic on the route (Greetings, Numbers, Weather, ...) is added as an island in one tap and translated while the app stays open. A level's \"Add … topics\" button adds all it has left, but a few topics at a time is the better pace.",
+            "Each language you learn gets its own page. Add one under Languages with \"Add a language\".",
+            "Inside a language, your cards are grouped into topics, like Travel or Restaurant.",
+            "Every language has a route through the levels A1, A2 and B1. The card at the top of its page shows your level, how far you are and the next topic to take; \"Route\" lists every topic of every level.",
+            "A topic counts as you learn its cards, and a level is reached once 90% of its cards have been studied. The levels follow what A1, A2 and B1 cover; the app doesn't test you.",
+            "A starter topic on the route (Greetings, Numbers, Weather, ...) is added in one tap and translated while the app stays open. A level's \"Add … topics\" button adds all it has left, but a few topics at a time is the better pace.",
             "With an AI provider, a native-speaker check then rewrites anything in a starter topic that people wouldn't really say. The first version stays as an alternative and the note says why.",
             "Blanks like your name, city or job are filled in from About you, or asked for if you left them empty.",
-            "The islands about you are the topics no bank can hold: your family, home, work, routine, hobbies, health, past and plans. Open About you from Settings, answer a topic's questions in a few words, and your AI provider writes up to 25 sentences about it, using only what you told it.",
-            if (localAiAvailable) "Islands about you need an AI provider, cloud or local." else "Islands about you need an AI provider.",
-            "\"Look them over\" afterwards lists what was written; untick anything that isn't true. Change an answer later and the island offers to be written again; cards you have already studied stay.",
+            "The topics about you are the ones no bank can hold: your family, home, work, routine, hobbies, health, past and plans. Open About you from Settings, answer a topic's questions in a few words, and your AI provider writes up to 25 sentences about it, using only what you told it.",
+            if (localAiAvailable) "Topics about you need an AI provider, cloud or local." else "Topics about you need an AI provider.",
+            "\"Look them over\" afterwards lists what was written; untick anything that isn't true. Change an answer later and the topic offers to be written again; cards you have already studied stay.",
             "Under About you, say whether sentences about you are worded as a woman, as a man or neutrally: many languages say \"I'm tired\" differently for each.",
-            "At B1 your AI provider writes islands on what that level asks for (opinions with reasons, telling a story, complaints, what-ifs), and each island about you can be taken up a level.",
-            "\"Rehearse as a talk\" in an island's ⋮ menu joins the island's sentences into about a minute of speech to read aloud, listen to, and then say without looking.",
-            ("The PDF icon at the top of a coast makes a practice sheet: your AI provider writes new sentences to translate, each built from one of that coast's cards. " +
-                "Islands whose cards you are forgetting get more of them, and an online AI provider explains words your cards don't have under the sentence. " +
-                "Pick the islands, the direction, the difficulty and how many sentences; the answers come on a page of their own, each with the card it was built from. " +
+            "At B1 your AI provider writes topics on what that level asks for (opinions with reasons, telling a story, complaints, what-ifs), and each topic about you can be taken up a level.",
+            "\"Rehearse as a talk\" in a topic's ⋮ menu joins the topic's sentences into about a minute of speech to read aloud, listen to, and then say without looking.",
+            ("The PDF icon at the top of a language's page makes a practice sheet: your AI provider writes new sentences to translate, each built from one of that language's cards. " +
+                "Topics whose cards you are forgetting get more of them, and an online AI provider explains words your cards don't have under the sentence. " +
+                "Pick the topics, the direction, the difficulty and how many sentences; the answers come on a page of their own, each with the card it was built from. " +
                 "Switch to Custom to say in your own words what to practise, such as \"the plural of nouns\", and get exercises on just that.")
                 .takeIf { fileTransferAvailable }
         )
@@ -76,7 +76,7 @@ private val GUIDE = listOf(
         "Creating cards",
         listOf(
             "On Today, open \"Add your own\", keep \"Translate\" picked, type what you want to say in your own language and tap \"Translate and save\".",
-            "The card goes to the focus coast shown at the top of Today.",
+            "The card goes to the focus language shown at the top of Today.",
             "Set your native language under Languages in Settings, so translations go the right way.",
             "Choose \"Correct mine\" to write in the language you're learning: the AI fills in your language and corrects slips. \"Type both\" saves exactly what you type, with no AI.",
             "\"Starter sentences\" is a bank of about 900 sentences and words everyone needs, in 37 topics: from greetings, small talk and getting around to renting, paperwork, numbers and the words a phone's settings use. Tick what you'd say, fill in blanks like [city] or [name], and they become cards.",
@@ -86,8 +86,8 @@ private val GUIDE = listOf(
             } else {
                 "\"From text\" turns a pasted paragraph into sentences to tick, one card each."
             },
-            "Under \"Topic\", tap a chip or type a name to choose the island yourself. Leave it empty and your AI provider picks one. While you type, a likely topic is suggested.",
-            "If the coast already has that sentence, a line under the text box says which island it is on.",
+            "Under \"Topic\", tap a chip or type a name to choose the topic yourself. Leave it empty and your AI provider picks one. While you type, a likely topic is suggested.",
+            "If the language already has that sentence, a line under the text box says which topic it is in.",
             "Made a mistake? Tap \"Undo\" right after saving."
         )
     ),
@@ -99,7 +99,7 @@ private val GUIDE = listOf(
             ("Local AI is an AI model that runs on your phone, free and offline. Settings checks what your phone can run, suggests models that fit " +
                 "and downloads the one you pick. One of them, Gemma 3, needs a free access code from Hugging Face.")
                 .takeIf { localAiAvailable },
-            "Online AI providers (Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek and OpenRouter) translate with more feel for the language, sort cards onto islands, suggest alternatives and explain words.",
+            "Online AI providers (Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek and OpenRouter) translate with more feel for the language, sort cards into topics, suggest alternatives and explain words.",
             "What is an API key? A long code you create in your own account with an online provider. Paste it under Translation in Settings; \"Get a key\" there opens the provider's page, and \"Walk me through it\" takes you through it step by step. Gemini is free to start; other providers bill you for what you use.",
             "Before anything goes to an online provider, the app says what it sends and asks you to allow it. Removing the key in Settings takes that back.",
             "Providers bring out new models and retire old ones. Under Translation in Settings, open \"Advanced: choose model\" to pick another one; \"Refresh model list\" there asks the provider what it offers now.",
@@ -115,18 +115,18 @@ private val GUIDE = listOf(
     GuideSection(
         "Studying",
         listOf(
-            "Today's session is the daily routine: the cards that are due, then a few new ones. Open a coast or an island from My Coasts to study just that. Spaced repetition decides when each card comes back.",
-            "New cards don't pile up. An island you add or have written waits with its cards marked \"new\", and each day's session introduces a few of them.",
+            "Today's session is the daily routine: the cards that are due, then a few new ones. Open a language or a topic under Languages to study just that. Spaced repetition decides when each card comes back.",
+            "New cards don't pile up. A topic you add or have written waits with its cards marked \"new\", and each day's session introduces a few of them.",
             "For a new card, \"Learn it\" lets you practice it at the end of the session, and \"I know this\" sends it days ahead.",
-            "The pace sets how many new cards a day: Steady is 3, Fast 10, Sprint 20. Change it under the Start button on Today or in Settings. Opening an island studies all of it at once, if you'd rather.",
+            "The pace sets how many new cards a day: Steady is 3, Fast 10, Sprint 20. Change it under the Start button on Today or in Settings. Opening a topic studies all of it at once, if you'd rather.",
             "Flip: tap \"Show answer\", then grade yourself with Again, Hard, Good or Easy. " +
                 "You can also swipe left for Again and right for Good.",
             "Type: type the translation and tap \"Check answer\". Capitals and punctuation don't matter, accents do. A slip of a letter counts as Hard.",
             "Fill gap: the translation has its key word blanked out. Type the missing word. Languages written without spaces, such as Japanese, have no Fill gap.",
-            "Words you keep forgetting, on My Coasts, gathers the cards you keep forgetting into one short session.",
+            "Words you keep forgetting, under Languages, gathers the cards you keep forgetting into one short session.",
             "Tap the languages under the switch (e.g. \"English → German\") to study the other way round: you see the translation and answer in your own language.",
-            "The ⋮ menu during a session has Previous card, Skip card and all of the island's cards.",
-            "Nothing due? You can still practice all cards of the island."
+            "The ⋮ menu during a session has Previous card, Skip card and all of the topic's cards.",
+            "Nothing due? You can still practice all cards of the topic."
         )
     ),
     GuideSection(
@@ -141,11 +141,11 @@ private val GUIDE = listOf(
         "Streaks and reminders",
         listOfNotNull(
             "Finish a session each day to keep your streak going. One missed day a week is covered by a streak freeze.",
-            "Pick a weekly island goal in Settings; My Coasts shows how far along you are. The recap icon there sums up your month.",
+            "Pick a weekly topic goal in Settings; Languages shows how far along you are. The recap icon there sums up your month.",
             "The daily reminder comes at a fixed time or a surprise time; set it under Study reminders in Settings. It can only appear once you allow the app to show notifications.",
             "A reminder can quote a card, which you can reveal and grade from the notification."
                 .takeIf { runsOnAndroid },
-            "Add the Language Coast widget to your home screen to see your streak and the cards due today."
+            "Add the Polyglot Studio widget to your home screen to see your streak and the cards due today."
                 .takeIf { homeScreenWidgetAvailable }
         )
     ),
@@ -159,19 +159,19 @@ private val GUIDE = listOf(
             } else {
                 "Your cards are saved on this phone only: there is no account and no copy online, so removing the app removes them too."
             },
-            "Tap the search icon on My Coasts to find a card on any coast by its native text, translation or alternatives.",
-            "Tap ⋮ on an island and \"See cards\" to list its cards with when each is due next.",
-            "Tap a card there, or \"Edit card\" in the ⋮ menu while studying, to fix its translation and alternatives or move it to another island.",
+            "Tap the search icon on Languages to find a card in any language by its native text, translation or alternatives.",
+            "Tap ⋮ on a topic and \"See cards\" to list its cards with when each is due next.",
+            "Tap a card there, or \"Edit card\" in the ⋮ menu while studying, to fix its translation and alternatives or move it to another topic.",
             "Not sure a card is right? \"Check translation\" in the ⋮ menu while studying has your AI provider read it as a native speaker would. Nothing changes unless you tap \"Use this\".",
             "Would you say it differently? In the same sheet, type your own translation under \"Correct as well?\". If your AI provider agrees, save it as an alternative: it then counts as correct when you type it.",
             "Something about a card you don't get? \"Ask about this card\" in the ⋮ menu while studying lets you ask your AI provider anything about it, and follow up on its answer.",
-            "Export a coast to Anki, to a CSV file for a spreadsheet or to Markdown, or import cards from an Anki deck (.apkg) or a CSV file, under \"Your cards\" in Settings."
+            "Export a language to Anki, to a CSV file for a spreadsheet or to Markdown, or import cards from an Anki deck (.apkg) or a CSV file, under \"Your cards\" in Settings."
                 .takeIf { fileTransferAvailable },
-            "An imported Anki deck's notes become cards on islands named after its decks. If the deck has the foreign language on the front, turn on \"Swap sides\" in the preview."
+            "An imported Anki deck's notes become cards in topics named after its decks. If the deck has the foreign language on the front, turn on \"Swap sides\" in the preview."
                 .takeIf { fileTransferAvailable },
             "Changing phones? \"Back up\" under Backup in Settings saves everything in one file, including your progress, your streak and your About you answers. \"Restore\" it on the new phone."
                 .takeIf { fileTransferAvailable },
-            "Deleted an island or a card by accident? Tap \"Undo\" in the message at the bottom. Deleting a whole coast, or an island with more than 10 cards, asks first."
+            "Deleted a topic or a card by accident? Tap \"Undo\" in the message at the bottom. Deleting a whole language, or a topic with more than 10 cards, asks first."
         )
     )
 )
@@ -190,9 +190,9 @@ fun HowToUseSheet(onDismiss: () -> Unit) {
         ) {
             item {
                 Column {
-                    Text("How to use Language Coast", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                    Text("How to use Polyglot Studio", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text("Build your coast, one word at a time.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+                    Text("Build your languages, one word at a time.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                 }
             }
             GUIDE.forEach { section ->

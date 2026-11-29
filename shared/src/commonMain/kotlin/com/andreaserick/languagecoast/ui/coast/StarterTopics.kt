@@ -123,9 +123,9 @@ internal fun StarterTopicSheet(
             )
             Text(
                 text = if (single != null) {
-                    "${plural(single.sentenceCount, "sentence")} translated into $coastLanguage by $translatorName and filed on an island named ${single.theme.category}. They start as new cards, so today's session takes them a few at a time."
+                    "${plural(single.sentenceCount, "sentence")} translated into $coastLanguage by $translatorName and filed under the topic ${single.theme.category}. They start as new cards, so today's session takes them a few at a time."
                 } else {
-                    "${options.size} topics, ${plural(options.sumOf { it.sentenceCount }, "sentence")}, translated into $coastLanguage by $translatorName, each topic on its own island. That is a lot of new cards at once; today's session still takes them a few at a time, so the rest will wait their turn."
+                    "${options.size} topics, ${plural(options.sumOf { it.sentenceCount }, "sentence")}, translated into $coastLanguage by $translatorName, each filed under its own topic. That is a lot of new cards at once; today's session still takes them a few at a time, so the rest will wait their turn."
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextSecondary
@@ -243,7 +243,7 @@ internal fun ImportProgressCard(progress: ImportProgress, onStop: () -> Unit, on
                                 progress.failed > 0 ->
                                     "${plural(progress.failed, "sentence")} couldn't be translated. Check your connection and Settings › Translation, then add the ${if (several) "topics" else "topic"} again."
                                 stoppedEarly -> "Nothing was added yet."
-                                else -> "Every sentence of ${if (several) "these topics" else "this topic"} is on your coast already."
+                                else -> "Every sentence of ${if (several) "these topics" else "this topic"} is in your cards already."
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextSecondary,
@@ -262,8 +262,8 @@ internal fun ImportProgressCard(progress: ImportProgress, onStop: () -> Unit, on
                         Text(
                             text = when {
                                 stoppedEarly -> "${plural(progress.added, "card")} added before you stopped. Add the ${if (several) "topics" else "topic"} again for the rest."
-                                several -> "${plural(progress.added, "card")}, each topic on its own island."
-                                else -> "${plural(progress.added, "card")} on the ${progress.topic} island, ready for today's session."
+                                several -> "${plural(progress.added, "card")}, each filed under its own topic."
+                                else -> "${plural(progress.added, "card")} in ${progress.topic}, ready for today's session."
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextSecondary,

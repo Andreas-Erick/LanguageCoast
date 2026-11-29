@@ -109,7 +109,7 @@ actual fun BackupSection() {
     }
 
     Hint(
-        "One file with all your coasts, cards and review progress, your streak, your settings and what you told the app " +
+        "One file with all your languages, cards and review progress, your streak, your settings and what you told the app " +
             "under About you, in readable form. Keep it somewhere safe to move to a new phone. API keys aren't included."
     )
     Spacer(modifier = Modifier.height(12.dp))
@@ -133,7 +133,7 @@ actual fun BackupSection() {
             Text(if (isWorking && restoreStarted) "Reading…" else "Restore")
         }
     }
-    if (!uiState.hasCoasts) Hint("Start a coast first: there's nothing to back up yet.")
+    if (!uiState.hasCoasts) Hint("Add a language first: there's nothing to back up yet.")
 
     uiState.restoreSummary?.let { summary ->
         RestoreDialog(
@@ -163,14 +163,14 @@ private fun RestoreDialog(summary: BackupSummary, isRestoring: Boolean, onRestor
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text("Backup from $date")
                 Text(
-                    "${plural(summary.coastCount, "coast")} · ${plural(summary.islandCount, "island")} · " +
+                    "${plural(summary.coastCount, "language")} · ${plural(summary.islandCount, "topic")} · " +
                         plural(summary.cardCount, "card"),
                     color = TextSecondary
                 )
                 if (summary.streakCount > 0) Text("${summary.streakCount} day streak", color = TextSecondary)
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    "This replaces all coasts, cards and settings in the app. Your API keys stay as they are.",
+                    "This replaces all languages, cards and settings in the app. Your API keys stay as they are.",
                     color = CoralText
                 )
             }

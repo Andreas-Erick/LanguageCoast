@@ -398,7 +398,7 @@ class SettingsAndMyCoastViewModelTest {
 
         val state = viewModel.uiState.value
         assertEquals(1, settings.streakRefreshes)
-        assertEquals(listOf("German Coast", "Icelandic Coast"), state.coasts.map { it.coast.displayName })
+        assertEquals(listOf("German", "Icelandic"), state.coasts.map { it.coast.displayName })
         assertEquals(listOf(2, 0), state.coasts.map { it.islandCount })
         assertEquals(listOf(5, 0), state.coasts.map { it.cardCount })
         assertEquals(3, state.streakCount)
@@ -500,7 +500,7 @@ class SettingsAndMyCoastViewModelTest {
         val viewModel = coastViewModel(coastId = 2)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
-        assertEquals("Icelandic Coast", viewModel.uiState.value.coastName)
+        assertEquals("Icelandic", viewModel.uiState.value.coastName)
         assertEquals(listOf("Island 2"), viewModel.uiState.value.islands.map { it.island.name })
         assertEquals(2, settings.activeCoastId.value)
     }
@@ -643,10 +643,10 @@ class SettingsAndMyCoastViewModelTest {
 
         val worksheet = viewModel.uiState.value.worksheet
         assertFalse(worksheet.isCreating)
-        assertEquals("german-coast-practice-2026-10-09.pdf", worksheet.pdf?.fileName)
+        assertEquals("german-practice-2026-10-09.pdf", worksheet.pdf?.fileName)
         assertEquals(3, worksheet.sentenceCount)
         val sheet = printer.printed.single()
-        assertEquals("German Coast", sheet.coastName)
+        assertEquals("German", sheet.coastName)
         assertEquals("German" to "English", sheet.fromLanguage to sheet.toLanguage)
         assertEquals(listOf("t1 t2", "t3 t4", "t5 t6"), sheet.sentences.map { it.targetText })
         assertEquals(6 to 1, sheet.cardCount to sheet.islandCount)
@@ -670,7 +670,7 @@ class SettingsAndMyCoastViewModelTest {
         viewModel.createWorksheet()
 
         val worksheet = viewModel.uiState.value.worksheet
-        assertEquals("german-coast-custom-practice-2026-10-09.pdf", worksheet.pdf?.fileName)
+        assertEquals("german-custom-practice-2026-10-09.pdf", worksheet.pdf?.fileName)
         // Two of the three asked for came back: the ready sheet says so.
         assertEquals(2, worksheet.sentenceCount)
         assertEquals(listOf("der Hund", "die Maus"), printer.printed.single().exercises.map { it.task })

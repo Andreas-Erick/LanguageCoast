@@ -351,7 +351,7 @@ fun CoastScreen(
                 if (uiState.islands.isEmpty()) {
                     item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                         Text(
-                            text = "No islands yet. Take the first one on your route above, or create a card on Today, and it appears here.",
+                            text = "No topics yet. Take the first one on your route above, or create a card on Today, and it appears here.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextSecondary,
                             modifier = Modifier.padding(top = 8.dp)
@@ -369,7 +369,7 @@ fun CoastScreen(
                                 .heightIn(min = ButtonHeight)
                                 .animateItem()
                         ) {
-                            ButtonCountLabel("Review the coast", due, "$due due")
+                            ButtonCountLabel("Review ${uiState.coastName}", due, "$due due")
                         }
                     }
                 }
@@ -510,7 +510,7 @@ private fun IslandMenu(islandName: String, onShowCards: () -> Unit, onTalk: (() 
                 )
             }
             DropdownMenuItem(
-                text = { Text("Delete island") },
+                text = { Text("Delete topic") },
                 leadingIcon = { Icon(Icons.Default.Delete, contentDescription = null) },
                 onClick = {
                     expanded = false

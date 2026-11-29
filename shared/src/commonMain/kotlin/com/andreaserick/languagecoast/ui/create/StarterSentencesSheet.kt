@@ -127,7 +127,7 @@ internal fun StarterSentencesSheet(
             Column(modifier = Modifier.padding(horizontal = 24.dp)) {
                 Text("Starter sentences", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                 Text(
-                    text = "Sentences everyone needs. Tick what you'd say, fill in the blanks, and they're translated into $coastLanguage and filed on islands.",
+                    text = "Sentences everyone needs. Tick what you'd say, fill in the blanks, and they're translated into $coastLanguage and filed by topic.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextSecondary,
                     modifier = Modifier.padding(top = 4.dp, bottom = 12.dp)
@@ -184,7 +184,7 @@ internal fun StarterSentencesSheet(
                             if (onCoast) {
                                 Icon(
                                     Icons.Default.Check,
-                                    contentDescription = "Already on the coast",
+                                    contentDescription = "Already in your cards",
                                     tint = Seafoam,
                                     modifier = Modifier.padding(horizontal = 14.dp).width(20.dp)
                                 )

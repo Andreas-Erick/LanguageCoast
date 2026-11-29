@@ -122,7 +122,7 @@ fun EditCardSheet(
                     selected = islands.firstOrNull { it.islandId == islandId },
                     onSelected = { islandId = it.islandId },
                     optionLabel = { "${islandEmoji(it)} ${it.name}" },
-                    label = "Island",
+                    label = "Topic",
                     modifier = Modifier.fillMaxWidth()
                 )
             }

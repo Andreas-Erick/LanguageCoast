@@ -1,15 +1,15 @@
 # Privacy policy
 
-*Language Coast · Last updated November 21, 2026*
+*Polyglot Studio · Last updated November 29, 2026*
 
-Language Coast is a flashcard app for learning languages, made by Andreas Erick. This policy explains what happens to your data when you use it on Android or iPhone.
+Polyglot Studio is a flashcard app for learning languages, made by Andreas Erick. This policy explains what happens to your data when you use it on Android or iPhone.
 
 **In short:** there is no account and no advertising, and the app has no server of its own, so the developer receives nothing from it. Your cards are stored on your phone. If you choose a cloud AI provider (Google Gemini, OpenAI, Anthropic, Groq, DeepSeek or OpenRouter), the app sends that provider the text a feature needs, straight from your phone and under your own API key. It asks your permission first, once for each provider. Not every request starts with a tap: while the app is open, it has new sentences prepared for Today. On Android, the built-in translator and the photo text reader (Google ML Kit) send Google diagnostic data but not your text, and Local AI downloads its model from Hugging Face.
 
 ## What the app stores on your phone
 
-- Your coasts, islands and cards, with their review history, your streak and the days you studied.
-- Each coast's goal and region, and your settings, such as your native language, your pace, your translation provider and your reminder time.
+- Your languages, topics and cards, with their review history, your streak and the days you studied.
+- Each language's goal and region, and your settings, such as your native language, your pace, your translation provider and your reminder time.
 - What you choose to tell the app under "About you": your name, where you live and come from, your job, and your answers to its optional questions about yourself (such as your age and birthday), your family, home, work, free time, health, past and plans. Also how you want sentences about you worded: as a woman, as a man or neutral.
 - The API keys you enter for cloud providers, which providers you have allowed, and a Hugging Face token if you add one for gated local models.
 - On Android, any Local AI model you download.
@@ -29,16 +29,16 @@ The providers are:
 - DeepSeek ([privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html))
 - OpenRouter ([privacy policy](https://openrouter.ai/privacy)), which passes the request on to the company behind the model you chose
 
-**What a provider receives.** Every request carries your API key, and most name the two languages of the coast. The rest depends on the feature:
+**What a provider receives.** Every request carries your API key, and most name the two languages involved. The rest depends on the feature:
 
-- **Adding a card:** the sentence, the coast's region, the island you chose if you chose one, and the names of the coast's islands, so a fitting one can be picked.
-- **Sentence suggestions on Today:** prepared automatically while the app is open, whenever Today runs low on new sentences, and never while the app is closed. The app sends the language, the region, the coast's goal, the island names and your wording choice. Later on it also sends sentences you already have, so they are not repeated. Each request counts towards your quota or credit with the provider.
-- **Starter topics:** the app's built-in sentences, with the coast's region and your wording choice. Blanks in them are filled in from About you (your name, where you live and come from, your job) before they are sent for translation.
-- **Islands about you:** your answers for that island, which can include family and health details. With them go the About you basics the island uses, your wording choice, the coast's goal and region, and the sentences already on that island. Answers for other islands are not sent.
-- **Islands of level B1 that are not about you:** the coast's goal and region, your wording choice, the sentences already on that island and, for Work & Meetings, your job.
-- **Checking a translation or asking about a card:** the card with its alternatives and note, the coast's region, what you type, and the earlier questions and answers in that sheet.
+- **Adding a card:** the sentence, the language's region, the topic you chose if you chose one, and the names of that language's topics, so a fitting one can be picked.
+- **Sentence suggestions on Today:** prepared automatically while the app is open, whenever Today runs low on new sentences, and never while the app is closed. The app sends the language, the region, the language's goal, the topic names and your wording choice. Later on it also sends sentences you already have, so they are not repeated. Each request counts towards your quota or credit with the provider.
+- **Starter topics:** the app's built-in sentences, with the language's region and your wording choice. Blanks in them are filled in from About you (your name, where you live and come from, your job) before they are sent for translation.
+- **Topics about you:** your answers for that topic, which can include family and health details. With them go the About you basics the topic uses, your wording choice, the language's goal and region, and the sentences already in that topic. Answers for other topics are not sent.
+- **Topics of level B1 that are not about you:** the language's goal and region, your wording choice, the sentences already in that topic and, for Work & Meetings, your job.
+- **Checking a translation or asking about a card:** the card with its alternatives and note, the language's region, what you type, and the earlier questions and answers in that sheet.
 - **Tapping a word in a sentence:** the word and its sentence, for an explanation.
-- **Practice sheets (Android) and talks:** the cards of that coast or island, with the coast's region and your wording choice. A practice sheet also carries the level you have reached on that coast's route.
+- **Practice sheets (Android) and talks:** the cards of that language or topic, with the language's region and your wording choice. A practice sheet also carries the level you have reached on that language's route.
 - **Check for new models:** only your API key. The same request is made when you save a key, to check that it works. Both are made only for a provider you have allowed.
 
 Everything under About you is optional, so leave out anything you would rather not share with your provider. Cards written from your answers are ordinary cards afterwards. They are sent with later requests like any other card.
@@ -69,7 +69,7 @@ The key is your own, so every request is made under your account with that provi
 
 ## Notifications
 
-Study reminders are scheduled on your phone. No push service is involved, and nothing is sent to anyone. The app asks for permission to show notifications after your first finished study session, or when you switch reminders on. You can turn reminders off in Settings. On Android a reminder can quote one of your cards as a quick test. It never quotes a sentence from an island about you.
+Study reminders are scheduled on your phone. No push service is involved, and nothing is sent to anyone. The app asks for permission to show notifications after your first finished study session, or when you switch reminders on. You can turn reminders off in Settings. On Android a reminder can quote one of your cards as a quick test. It never quotes a sentence from a topic about you.
 
 ## Location
 
@@ -89,7 +89,7 @@ The app is not directed at children, and the developer does not collect personal
 
 ## Deleting your data
 
-- **In the app:** delete cards, islands and coasts, and clear your answers under About you. Removing an API key under Settings > Translation also withdraws that provider's permission.
+- **In the app:** delete cards, topics and languages, and clear your answers under About you. Removing an API key under Settings > Translation also withdraws that provider's permission.
 - **Everything at once:** uninstalling the app deletes everything it stored on your phone, including downloaded models.
 - **Files you saved yourself** (backups, exports, practice sheets) stay where you put them until you delete them.
 - **Device backups** stay in your Google or Apple account. Manage or delete them there.

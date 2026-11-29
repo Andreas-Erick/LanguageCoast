@@ -95,7 +95,7 @@ class CardTransferViewModel(
     fun exportFileName(coastId: Int?, format: ExportFormat): String {
         val language = uiState.value.coasts.firstOrNull { it.coastId == coastId }?.language
         val suffix = language?.let { "-" + it.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-') }.orEmpty()
-        return "language-coast$suffix.${format.extension}"
+        return "polyglot-studio$suffix.${format.extension}"
     }
 
     /*
@@ -149,7 +149,7 @@ class CardTransferViewModel(
         viewModelScope.launch {
             val coasts = flashcards.observeCoasts().first()
             when {
-                coasts.isEmpty() -> showMessage("Start a coast first, then import cards into it.")
+                coasts.isEmpty() -> showMessage("Add a language first, then import cards into it.")
                 cards.isEmpty() -> showMessage(noCards)
                 else -> {
                     val coastId = settings.activeCoastId.first()?.takeIf { id -> coasts.any { it.coastId == id } }

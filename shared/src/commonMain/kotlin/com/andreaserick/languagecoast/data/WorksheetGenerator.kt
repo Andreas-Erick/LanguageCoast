@@ -54,7 +54,7 @@ class WorksheetGenerator(
      * @param onProgress Called with how many sentences are written so far, after each answer.
      */
     suspend fun generate(coastId: Int, options: WorksheetOptions, onProgress: (Int) -> Unit = {}): WorksheetResult {
-        val coast = flashcards.observeCoast(coastId).first() ?: return WorksheetResult.Failed("This coast is gone.")
+        val coast = flashcards.observeCoast(coastId).first() ?: return WorksheetResult.Failed("This language is gone.")
         // This coast's cards only, and of a card only what a sheet is made from: there can be tens of thousands.
         // Of those, the cards of the islands the user picked: the sheet's words and topics come from nowhere else.
         val cards = flashcards.getWorksheetCards(coastId).filter { options.includes(it.islandId) }
@@ -63,10 +63,10 @@ class WorksheetGenerator(
             val custom = options.kind == SheetKind.Custom
             return WorksheetResult.Failed(
                 when {
-                    custom && options.islandIds == null -> "A custom sheet needs at least $WORKSHEET_MIN_CARDS cards on the coast to take its words from."
-                    custom -> "A custom sheet needs at least $WORKSHEET_MIN_CARDS cards to take its words from. Pick more islands."
-                    options.islandIds == null -> "A practice sheet needs at least $WORKSHEET_MIN_CARDS cards on the coast to make new sentences from."
-                    else -> "A practice sheet needs at least $WORKSHEET_MIN_CARDS cards to make new sentences from. Pick more islands."
+                    custom && options.islandIds == null -> "A custom sheet needs at least $WORKSHEET_MIN_CARDS cards in this language to take its words from."
+                    custom -> "A custom sheet needs at least $WORKSHEET_MIN_CARDS cards to take its words from. Pick more topics."
+                    options.islandIds == null -> "A practice sheet needs at least $WORKSHEET_MIN_CARDS cards in this language to make new sentences from."
+                    else -> "A practice sheet needs at least $WORKSHEET_MIN_CARDS cards to make new sentences from. Pick more topics."
                 }
             )
         }

@@ -244,9 +244,9 @@ private fun ColumnScope.WorksheetOptionsForm(
     // What stands in the way, if anything: said here, before a request is spent on finding out.
     val blocker = worksheetBlocker(picked.size, allPicked, cardCount, provider, options.kind, options.brief)
     val theCards = when {
-        allPicked -> "this coast's ${plural(cardCount, "card")}"
-        picked.isEmpty() -> "the cards on the islands you pick"
-        else -> "the ${plural(cardCount, "card")} on the islands you picked"
+        allPicked -> "all ${plural(cardCount, "card")}"
+        picked.isEmpty() -> "the cards in the topics you pick"
+        else -> "the ${plural(cardCount, "card")} in the topics you picked"
     }
 
     Text("Practice sheet", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
@@ -401,22 +401,22 @@ private fun ColumnScope.WorksheetOptionsForm(
 private fun IslandPicker(islands: List<IslandSummary>, picked: Set<Int>, onChange: (Set<Int>) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     val all = islands.mapTo(HashSet()) { it.island.islandId }
-    FieldLabel("Islands")
+    FieldLabel("Topics")
     Column(modifier = Modifier.fillMaxWidth().background(ChipContainer, MaterialTheme.shapes.medium)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(MaterialTheme.shapes.medium)
-                .clickable(onClickLabel = if (open) "Hide the islands" else "Choose islands", role = Role.Button) { open = !open }
+                .clickable(onClickLabel = if (open) "Hide the topics" else "Choose topics", role = Role.Button) { open = !open }
                 .padding(start = 16.dp, top = 12.dp, end = 12.dp, bottom = 12.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = when (picked.size) {
-                        islands.size -> "All ${islands.size} islands"
-                        0 -> "No island picked"
-                        else -> "${picked.size} of ${islands.size} islands"
+                        islands.size -> "All ${islands.size} topics"
+                        0 -> "No topic picked"
+                        else -> "${picked.size} of ${islands.size} topics"
                     },
                     style = MaterialTheme.typography.titleSmall,
                     color = if (picked.isEmpty()) CoralText else TextPrimary
@@ -833,11 +833,11 @@ internal fun worksheetBlocker(
 ): String? {
     val custom = kind == SheetKind.Custom
     return when {
-        picked == 0 -> "Pick at least one island to make the sheet from."
+        picked == 0 -> "Pick at least one topic to make the sheet from."
         cardCount < WORKSHEET_MIN_CARDS && !allPicked ->
-            "The ${if (picked == 1) "island" else "islands"} you picked ${if (picked == 1) "has" else "have"} ${plural(cardCount, "card")}. A sheet needs at least $WORKSHEET_MIN_CARDS: pick more."
+            "The ${if (picked == 1) "topic" else "topics"} you picked ${if (picked == 1) "has" else "have"} ${plural(cardCount, "card")}. A sheet needs at least $WORKSHEET_MIN_CARDS: pick more."
         cardCount < WORKSHEET_MIN_CARDS ->
-            "A practice sheet is made from the coast's cards, and this coast has ${plural(cardCount, "card")}. Add at least $WORKSHEET_MIN_CARDS first."
+            "A practice sheet is made from this language's cards, and it has ${plural(cardCount, "card")}. Add at least $WORKSHEET_MIN_CARDS first."
         provider == TranslationProvider.OnDevice ->
             "On-device translation can't write ${if (custom) "exercises" else "sentences"}. Pick an AI provider in Settings to make a practice sheet."
         custom && brief.isBlank() -> "Name what to practise above, or tap an example."
@@ -996,7 +996,7 @@ private fun ColumnScope.WorksheetProgress(state: WorksheetUiState, cardCount: In
         WorkingBar(modifier = Modifier.padding(top = 12.dp))
     }
     Text(
-        text = "It keeps going if you close this sheet, as long as you stay on this coast and keep the app open.",
+        text = "It keeps going if you close this sheet, as long as you stay on this language's page and keep the app open.",
         style = MaterialTheme.typography.bodySmall,
         color = TextSecondary,
         modifier = Modifier.padding(top = 6.dp)

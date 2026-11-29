@@ -303,7 +303,7 @@ data class Worksheet(
             val named = shares.take(FOCUS_ISLANDS).map { "${it.key} (${it.value})" }
             val more = shares.size - named.size
             val listed = when {
-                more > 0 -> named.joinToString(", ") + " and ${if (more == 1) "1 more island" else "$more more islands"}"
+                more > 0 -> named.joinToString(", ") + " and ${if (more == 1) "1 more topic" else "$more more topics"}"
                 named.size == 1 -> named.single()
                 else -> named.dropLast(1).joinToString(", ") + " and " + named.last()
             }
@@ -314,7 +314,7 @@ data class Worksheet(
     val fileName: String
         get() {
             val coast = coastName.lowercase().map { if (it.isLetterOrDigit()) it else '-' }.joinToString("").replace(Regex("-+"), "-").trim('-')
-            return "${coast.ifEmpty { "coast" }}-${if (isCustom) "custom-" else ""}practice-$date.pdf"
+            return "${coast.ifEmpty { "language" }}-${if (isCustom) "custom-" else ""}practice-$date.pdf"
         }
 
     private companion object {

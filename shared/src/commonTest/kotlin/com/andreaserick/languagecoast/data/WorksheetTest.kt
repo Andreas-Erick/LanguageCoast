@@ -621,11 +621,11 @@ class WorksheetTest {
         assertEquals("Built from your cards on Restaurant (2).", builtFrom("Restaurant", "Restaurant").focusLine)
         // Four islands by name, the others counted.
         assertEquals(
-            "Built from your cards on Restaurant (2), Travel (1), Food (1), Home (1) and 1 more island.",
+            "Built from your cards on Restaurant (2), Travel (1), Food (1), Home (1) and 1 more topic.",
             builtFrom("Restaurant", "Restaurant", "Travel", "Food", "Home", "Work").focusLine
         )
         assertEquals(
-            "Built from your cards on Restaurant (2), Travel (1), Food (1), Home (1) and 2 more islands.",
+            "Built from your cards on Restaurant (2), Travel (1), Food (1), Home (1) and 2 more topics.",
             builtFrom("Restaurant", "Restaurant", "Travel", "Food", "Home", "Work", "Family").focusLine
         )
         // A coast of one island has nothing to tell apart, and sentences that came without cards have nothing to name.
@@ -637,7 +637,7 @@ class WorksheetTest {
     fun theFileIsNamedAfterTheCoastAndTheDay() {
         assertEquals("german-coast-practice-2026-11-05.pdf", sheet(WorksheetDirection.ToTarget).fileName)
         assertEquals("norwegian-bokmål-coast-practice-2026-11-05.pdf", sheet(WorksheetDirection.ToTarget).copy(coastName = "Norwegian (Bokmål) Coast").fileName)
-        assertEquals("coast-practice-2026-11-05.pdf", sheet(WorksheetDirection.ToTarget).copy(coastName = "??").fileName)
+        assertEquals("language-practice-2026-11-05.pdf", sheet(WorksheetDirection.ToTarget).copy(coastName = "??").fileName)
     }
 
     @Test

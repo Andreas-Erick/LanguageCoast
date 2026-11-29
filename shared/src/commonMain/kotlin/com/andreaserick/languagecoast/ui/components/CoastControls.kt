@@ -82,12 +82,12 @@ import com.andreaserick.languagecoast.ui.theme.ChipContainer
 import com.andreaserick.languagecoast.ui.theme.OnSunlit
 import com.andreaserick.languagecoast.ui.theme.SurfaceCard
 import com.andreaserick.languagecoast.ui.theme.SurfaceRaised
-import com.andreaserick.languagecoast.ui.theme.SurfaceSelected
 import com.andreaserick.languagecoast.ui.theme.Sunlit
 import com.andreaserick.languagecoast.ui.theme.SunlitText
 import com.andreaserick.languagecoast.ui.theme.TextPrimary
 import com.andreaserick.languagecoast.ui.theme.TextSecondary
-import com.andreaserick.languagecoast.ui.theme.palette
+import com.andreaserick.languagecoast.ui.theme.OceanGround
+import com.andreaserick.languagecoast.ui.theme.AccentTint
 
 /** The side margin of every screen's content, which lines it up with the title. */
 val ScreenMargin = 20.dp
@@ -95,22 +95,40 @@ val ScreenMargin = 20.dp
 /** The height of main actions, so they land the same on every screen. */
 val ButtonHeight = 54.dp
 
-/** The main action of a screen or section. Keep to one per view: it's what the accent colour is for. */
+/**
+ * The colours of the main action: Aurora's tinted pill, rose at about a quarter with a white label. Disabled,
+ * it fades to plain glass.
+ */
+@Composable
+fun coastButtonColors(): ButtonColors = ButtonDefaults.buttonColors(
+    containerColor = AccentTint,
+    contentColor = TextPrimary,
+    disabledContainerColor = SurfaceCard,
+    disabledContentColor = TextSecondary
+)
+
+/**
+ * The main action of a screen or section: a tinted pill with a fine rose edge. Keep to one per view: it's what
+ * the accent colour is for.
+ */
 @Composable
 fun CoastButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    colors: ButtonColors = ButtonDefaults.buttonColors(),
+    colors: ButtonColors = coastButtonColors(),
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit
 ) {
+    // The rose edge belongs to the tinted pill only; a button given other colours (a secondary one) has none.
+    val tinted = colors.containerColor == AccentTint
     Button(
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
         shape = MaterialTheme.shapes.medium,
         colors = colors,
+        border = if (tinted && enabled) BorderStroke(1.dp, Sunlit.copy(alpha = 0.5f)) else null,
         contentPadding = contentPadding,
         content = content
     )
@@ -128,7 +146,7 @@ fun CoastSecondaryButton(
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
-        colors = ButtonDefaults.buttonColors(containerColor = SurfaceSelected, contentColor = TextPrimary),
+        colors = ButtonDefaults.buttonColors(containerColor = SurfaceRaised, contentColor = TextPrimary),
         content = content
     )
 }
@@ -167,7 +185,7 @@ fun RowScope.ButtonLabel(action: String, detail: String?) {
  *     badge. [Sunlit] suits a [CoastButton]; pass the container of any other button.
  */
 @Composable
-fun RowScope.ButtonCountLabel(action: String, count: Int, countDescription: String, badgeTextColor: Color = Sunlit) {
+fun RowScope.ButtonCountLabel(action: String, count: Int, countDescription: String, badgeTextColor: Color = OceanGround) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         // Not a merge of its own: the button merges this description into its one focusable node.
@@ -225,7 +243,9 @@ fun CoastTextField(
 ) {
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
-    val shape = MaterialTheme.shapes.medium
+    // A one-line field is a pill like the buttons; a field for a sentence or more gets a round box, as a pill
+    // that grows tall would pinch its text at the ends.
+    val shape = if (singleLine) MaterialTheme.shapes.medium else RoundedCornerShape(24.dp)
     val colors = coastTextFieldColors()
     // Material's TextField, built from its parts so that the focus outline goes on the container only: on
     // the whole field it would also box in the supporting text below. Everything else is as TextField does it,
@@ -296,13 +316,13 @@ fun coastTextFieldColors(): TextFieldColors = TextFieldDefaults.colors(
     cursorColor = Sunlit
 )
 
-/** Filter chip colors: the accent shows which one of a group is picked. */
+/** Filter chip colors: the tinted rose shows which one of a group is picked, as on the main action. */
 @Composable
 fun coastChipColors() = FilterChipDefaults.filterChipColors(
     containerColor = ChipContainer,
     labelColor = TextPrimary,
-    selectedContainerColor = Sunlit,
-    selectedLabelColor = OnSunlit
+    selectedContainerColor = AccentTint,
+    selectedLabelColor = TextPrimary
 )
 
 /** A chip border that only exists to satisfy the API: chips are told apart by their fill. */
@@ -355,15 +375,15 @@ private fun Modifier.tappableCardSemantics(label: String?): Modifier = semantics
     if (label != null) onClick(label = label, action = null)
 }
 
-/** A small rounded label, such as "7 due". The accent by default; pass colors for anything that isn't a call to action. */
+/** A small pill label, such as "7 due". Tinted rose by default; pass colors for anything that isn't a call to action. */
 @Composable
 fun Pill(
     text: String,
     modifier: Modifier = Modifier,
-    container: Color = Sunlit,
-    content: Color = OnSunlit
+    container: Color = AccentTint,
+    content: Color = TextPrimary
 ) {
-    Surface(shape = RoundedCornerShape(50), color = container, contentColor = content, modifier = modifier) {
+    Surface(shape = RoundedCornerShape(percent = 50), color = container, contentColor = content, modifier = modifier) {
         Text(
             text = text,
             // Tabular, so a count that changes ("2/5" to "3/5") doesn't change the pill's width.
@@ -375,15 +395,18 @@ fun Pill(
     }
 }
 
-/** A rounded square holding an icon, an emoji or a language code at the start of a row or card. */
+/**
+ * A rounded square holding an icon, an emoji or a language code at the start of a row or card, the way One UI
+ * marks its list rows: tinted with the accent, with icons inside drawn in the accent too.
+ */
 @Composable
 fun IconTile(modifier: Modifier = Modifier, size: Dp = 44.dp, content: @Composable () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
-            .background(SurfaceRaised, MaterialTheme.shapes.small),
-        content = { content() }
+            .background(Sunlit.copy(alpha = 0.18f), RoundedCornerShape(size * 0.34f)),
+        content = { CompositionLocalProvider(LocalContentColor provides SunlitText) { content() } }
     )
 }
 
@@ -421,8 +444,8 @@ fun SegmentedSwitch(
     Row(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         modifier = modifier
-            .background(container, MaterialTheme.shapes.small)
-            .padding(3.dp)
+            .background(container, RoundedCornerShape(percent = 50))
+            .padding(4.dp)
             .height(IntrinsicSize.Min)
             .selectableGroup()
     ) {
@@ -434,11 +457,10 @@ fun SegmentedSwitch(
                     .weight(1f)
                     .fillMaxHeight()
                     .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(if (selected) SurfaceSelected else Color.Transparent)
-                    // The lighter fill alone is under 3:1 in the light palettes; a hairline edge makes the pick plain
-                    // there. The dark palettes' fill stands out on its own, and an outline would only add noise.
-                    .then(if (selected && !palette.isDark) Modifier.border(1.dp, TextSecondary, RoundedCornerShape(9.dp)) else Modifier)
+                    .clip(RoundedCornerShape(percent = 50))
+                    .background(if (selected) AccentTint else Color.Transparent)
+                    // The tinted pill of the main action, edge included, so the pick reads as the same thing.
+                    .then(if (selected) Modifier.border(1.dp, Sunlit.copy(alpha = 0.5f), RoundedCornerShape(percent = 50)) else Modifier)
                     .selectable(selected = selected, role = Role.Tab, onClick = {
                         if (!selected && hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                         onSelect(index)
@@ -450,7 +472,7 @@ fun SegmentedSwitch(
                     text = option,
                     style = labelStyle,
                     color = if (selected) TextPrimary else TextSecondary,
-                    fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                     autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = labelStyle.fontSize),

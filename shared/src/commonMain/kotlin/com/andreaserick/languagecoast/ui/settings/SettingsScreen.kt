@@ -1,5 +1,6 @@
 package com.andreaserick.languagecoast.ui.settings
 
+import com.andreaserick.languagecoast.ui.components.IconTile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -184,7 +185,7 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
                     Spacer(modifier = Modifier.size(8.dp))
                     Text("How to use")
                 }
-                Hint("A short guide to coasts, creating cards, AI providers and studying.")
+                Hint("A short guide to languages, creating cards, AI providers and studying.")
             }
 
             SettingsCard(title = "Languages", icon = Icons.Default.Translate) {
@@ -194,11 +195,11 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
                     languages = uiState.nativeLanguageOptions,
                     onPick = { viewModel.setNativeLanguage(it.name) },
                     pickerTitle = "Native language",
-                    pickerSubtitle = "Languages you study on a coast aren't listed."
+                    pickerSubtitle = "Languages you're learning aren't listed."
                         .takeIf { uiState.nativeLanguageOptions.size < Languages.ALL.size },
                     label = "Native language"
                 )
-                Hint("The language you think in. Each coast sets the language you're learning.")
+                Hint("The language you think in. The ones you're learning are under Languages.")
             }
 
             SettingsCard(
@@ -231,7 +232,7 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
             }
 
             SettingsCard(title = "Weekly goal", icon = Icons.Default.Flag) {
-                FieldLabel("Islands to study each week")
+                FieldLabel("Topics to study each week")
                 androidx.compose.foundation.layout.FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -247,30 +248,12 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
                         )
                     }
                 }
-                Hint("Shown on My Coasts as a bar for the week. Finishing a session on an island counts it.")
+                Hint("Shown on Languages as a bar for the week. Finishing a session on a topic counts it.")
             }
 
             SettingsCard(title = "Look & feel", icon = Icons.Default.Palette) {
-                FieldLabel("Theme")
-                androidx.compose.foundation.layout.FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    ThemeMode.entries.forEach { mode ->
-                        FilterChip(
-                            selected = mode == uiState.themeMode,
-                            onClick = { viewModel.setThemeMode(mode) },
-                            label = { Text(mode.label, style = MaterialTheme.typography.labelMedium) },
-                            colors = coastChipColors(),
-                            border = coastChipBorder(enabled = true, selected = mode == uiState.themeMode),
-                            shape = MaterialTheme.shapes.small
-                        )
-                    }
-                }
-                if (uiState.themeMode == ThemeMode.Sun) {
-                    SunSection(viewModel)
-                }
-                Spacer(modifier = Modifier.height(14.dp))
+                // Polyglot Studio has one look for now, Aurora, so the theme choice (and the sun section that
+                // came with following the sun) is hidden; the setting itself is kept for when variants come back.
                 ToggleRow(
                     title = "Vibration",
                     subtitle = "A short buzz when a card is flipped or graded.",
@@ -399,7 +382,7 @@ private fun AboutSection(onShowLicences: () -> Unit) {
     val openLink = rememberOpenLink()
     val sendFeedback = rememberSendFeedback()
     val messenger = LocalUndoMessenger.current
-    Text("Language Coast $version", color = TextPrimary, style = MaterialTheme.typography.titleSmall)
+    Text("Polyglot Studio $version", color = TextPrimary, style = MaterialTheme.typography.titleSmall)
     Hint(
         "Online AI by Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek and OpenRouter, each with your own key." +
             (if (localAiAvailable) " Local AI runs with Google LiteRT-LM." else "") +
@@ -409,7 +392,7 @@ private fun AboutSection(onShowLicences: () -> Unit) {
     Spacer(modifier = Modifier.height(4.dp))
     // Only the version and the platform go along: the message may end up on the public issue tracker.
     SettingsLink("Send feedback or report a problem") {
-        val opened = sendFeedback("Language Coast feedback", "\n\n\n" + "Language Coast $version".trim() + " on $platformName")
+        val opened = sendFeedback("Polyglot Studio feedback", "\n\n\n" + "Polyglot Studio $version".trim() + " on $platformName")
         if (!opened) messenger.showMessage("Nothing on this phone can open that link.")
     }
     SettingsLink("Open-source licences", onClick = onShowLicences)
@@ -442,7 +425,7 @@ private fun ProfileSection(profile: Profile, onOpen: () -> Unit) {
     ) {
         Text(if (profile.isEmpty) "Tell the app about you" else "Open About you")
     }
-    Hint("Your name, family, work and free time. Starter sentences are filled in with them, and on a coast your AI provider writes whole islands about you from your answers.")
+    Hint("Your name, family, work and free time. Starter sentences are filled in with them, and your AI provider writes whole topics about you from your answers.")
 }
 
 /** A titled group of settings. The title is a heading, so a screen reader can jump from card to card. */
@@ -450,8 +433,9 @@ private fun ProfileSection(profile: Profile, onOpen: () -> Unit) {
 private fun SettingsCard(title: String, icon: ImageVector, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     ContentCard(modifier = modifier, padding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 14.dp)) {
-            Icon(icon, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
-            Spacer(modifier = Modifier.size(10.dp))
+            // A tinted tile per group, the way One UI marks its settings.
+            IconTile(size = 34.dp) { Icon(icon, contentDescription = null, modifier = Modifier.size(19.dp)) }
+            Spacer(modifier = Modifier.size(12.dp))
             Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         }
         content()
@@ -548,7 +532,7 @@ private fun SunSection(viewModel: SettingsViewModel) {
     if (usesLocation && !access.allowed) {
         Spacer(modifier = Modifier.height(10.dp))
         NoticeBox(
-            text = "Location isn't allowed for Language Coast, so the sun's times come from the time zone.",
+            text = "Location isn't allowed for Polyglot Studio, so the sun's times come from the time zone.",
             action = "Allow location",
             onAction = access.request
         )
@@ -589,7 +573,7 @@ private fun ReminderSection(
     if (reminder.enabled && !notifications.allowed) {
         Spacer(modifier = Modifier.height(10.dp))
         NoticeBox(
-            text = "Notifications are off for Language Coast, so reminders can't appear.",
+            text = "Notifications are off for Polyglot Studio, so reminders can't appear.",
             action = "Allow notifications",
             onAction = notifications.request
         )

@@ -356,14 +356,14 @@ private class SheetLayout(private val sheet: Worksheet, private val paper: Paper
     private fun answerHeader(): Block {
         val title = wrap("Answer key", heading, contentWidth)
         val cards = if (sheet.cardCount == 1) "1 card" else "${sheet.cardCount} cards"
-        val islands = if (sheet.islandCount == 1) "1 island" else "${sheet.islandCount} islands"
+        val topics = if (sheet.islandCount == 1) "1 topic" else "${sheet.islandCount} topics"
         // A model that leaves out a line's number leaves that answer without its card.
         val check = if (sheet.sentences.all { it.card != null }) "check your card, shown under each answer." else "check your cards."
         val noteText = if (sheet.isCustom) {
-            "Written by ${sheet.providerLabel} from your brief, with words from the $cards on the $islands of your ${sheet.coastName}. " +
+            "Written by ${sheet.providerLabel} from your brief, with words from your $cards in ${sheet.coastName}, on $topics. " +
                 "Another answer can be right too, and AI can make mistakes: when in doubt, check a grammar book or a dictionary."
         } else {
-            "Written by ${sheet.providerLabel} from the $cards on the $islands of your ${sheet.coastName}. " +
+            "Written by ${sheet.providerLabel} from your $cards in ${sheet.coastName}, on $topics. " +
                 "Another wording can be right too, and AI can make mistakes: when in doubt, $check"
         }
         val note = wrap(noteText, instruction, contentWidth, lineSpacing = 1.25f)
@@ -383,7 +383,7 @@ private class SheetLayout(private val sheet: Worksheet, private val paper: Paper
     private fun drawBanner(canvas: Canvas, top: Float, kind: String) {
         drawMark(canvas, left, top, height = 30f)
         val textLeft = left + 50f
-        canvas.drawText("LANGUAGE COAST", textLeft, top + 9f, label)
+        canvas.drawText("POLYGLOT STUDIO", textLeft, top + 9f, label)
         // The date keeps its place; a long coast name is shrunk to fit beside it rather than run into it.
         val date = sheet.date.toJavaLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))
         val rightColumn = maxOf(dateText.measureText(date), label.measureText(kind))
@@ -528,7 +528,7 @@ private class SheetLayout(private val sheet: Worksheet, private val paper: Paper
         val lineY = paper.height - margin - 6f
         canvas.drawLine(left, lineY, right, lineY, stroke(HAIRLINE, 0.7f))
         val baseline = paper.height - margin + 6f
-        canvas.drawText("Language Coast · ${sheet.coastName}", left, baseline, footer)
+        canvas.drawText("Polyglot Studio · ${sheet.coastName}", left, baseline, footer)
         val pages = "Page $page of $pageCount"
         canvas.drawText(pages, right - footer.measureText(pages), baseline, footer)
     }

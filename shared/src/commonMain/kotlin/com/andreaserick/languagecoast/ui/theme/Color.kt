@@ -226,6 +226,54 @@ val ClassicPalette = CoastPalette(
     isDark = true
 )
 
+/**
+ * Aurora, the Polyglot Studio look: a near-black room with a soft rose glow in its top corner, frosted-glass
+ * surfaces (white at a few percent, so the glow shows through) and one accent pair, rose and amber. Rose
+ * tints the main action, the picked option and progress; amber is only the far end of a progress blend.
+ *
+ * Every theme setting shows this palette for now; the time-of-day palettes above stay in place for later.
+ */
+val AuroraPalette = CoastPalette(
+    oceanGround = Color(0xFF050507),
+    oceanSurface = Color(0xFF050507),
+    // A white hairline at 9%: the edge of a glass surface.
+    cardEdge = Color(0x17FFFFFF),
+    navGround = Color(0xFF050507),
+    // Frosted glass: white at 6.5% and 10%, translucent so the glow behind shows through.
+    surfaceCard = Color(0x11FFFFFF),
+    surfaceRaised = Color(0x1AFFFFFF),
+    // A solid, lighter step of the ground: menus, snackbars and secondary fills that must not be see-through.
+    surfaceSelected = Color(0xFF2A2A30),
+    sunlit = Color(0xFFFB7185),
+    // Rose for text and icons; 7.9:1 on the ground, 6.9:1 on glass.
+    sunlitText = Color(0xFFFD8E9D),
+    accentControl = Color(0xFFFD8E9D),
+    onSunlit = Color(0xFF1A0509),
+    onColored = Color(0xFF050507),
+    textPrimary = Color(0xFFF5F5F7),
+    // White at about 62%: 7.8:1 on the ground, 6.8:1 on glass.
+    textSecondary = Color(0xFFA3A3AB),
+    coralText = Color(0xFFFF9B8F),
+    seafoam = Color(0xFF7BD1BA),
+    onSeafoam = Color(0xFF050507),
+    // Amber, the second colour of the pair.
+    surfBlue = Color(0xFFFBBF24),
+    waveLine = Color(0x17FFFFFF),
+    streakToday = Color(0x33FFFFFF),
+    chipContainer = Color(0x14FFFFFF),
+    isDark = true,
+    glow = Color(0x6BFB7185)
+)
+
+/**
+ * The tinted pill: the accent at about a quarter, for the main action, the picked option of a group and
+ * accent tags. Translucent, so it sits on glass or ground alike.
+ */
+val AccentTint: Color get() = palette.sunlit.copy(alpha = 0.24f)
+
+/** The far end of Aurora's progress blend, which starts at [Sunlit] (rose). */
+val Amber: Color = Color(0xFFFBBF24)
+
 /** The palette in use; [LanguageCoastTheme] sets it from the theme setting. */
 var palette: CoastPalette by mutableStateOf(SunsetPalette)
     internal set

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/logo.png" alt="Language Coast logo" width="112" />
+  <img src="docs/logo.png" alt="Polyglot Studio logo" width="112" />
 </p>
 
-<h1 align="center">Language Coast</h1>
+<h1 align="center">Polyglot Studio</h1>
 
 <p align="center">
   A spaced-repetition app for learning languages from whole
@@ -21,15 +21,15 @@
 
 <p align="center">
   <img src="docs/screenshots/today.png"
-       alt="Today: the daily session, the coast's goal and level"
+       alt="Today: the daily session, the language's goal and level"
        width="45%" />
   <img src="docs/screenshots/study.png"
        alt="Study: a flipped card with its grade buttons"
        width="45%" />
 </p>
 
-Each language is a **coast**, set up around your goal and
-region. Its vocabulary sits on **islands**. Every day you
+Each language is set up around your goal and region, with
+its vocabulary grouped into **topics**. Every day you
 get a session you can finish: the reviews that are due,
 scheduled by FSRS-5, then a few new sentences at the pace
 you picked.
@@ -191,7 +191,7 @@ open iosApp.xcodeproj
   both directions, with read-aloud, word explanations and
   dict.cc lookups, *Check translation* and *Ask about this
   card*.
-- **Route:** A1 to B1 on each coast, personal islands
+- **Route:** A1 to B1 in each language, personal topics
   from *About you*, spoken talks, and practice sheet PDFs
   weighted toward cards you keep forgetting (Android).
 - **Your data:** JSON backup and restore (keys left out),
@@ -204,20 +204,18 @@ open iosApp.xcodeproj
 <summary><b>More screenshots</b></summary>
 
 <p align="center">
-  <img src="docs/screenshots/coast.png" alt="A coast with its level, route and islands" width="45%" />
+  <img src="docs/screenshots/language.png" alt="A language with its level, route and topics" width="45%" />
   <img src="docs/screenshots/type.png" alt="Type mode with a translation checked" width="45%" />
-  <img src="docs/screenshots/my-coast.png" alt="My Coasts with the streak, weekly goal and leaky words" width="45%" />
+  <img src="docs/screenshots/languages.png" alt="Languages with the streak, weekly goal and leaky words" width="45%" />
   <img src="docs/screenshots/route.png" alt="The route through level A1" width="45%" />
-  <img src="docs/screenshots/island-cards.png" alt="The cards of an island" width="45%" />
+  <img src="docs/screenshots/topic-cards.png" alt="The cards of a topic" width="45%" />
   <img src="docs/screenshots/fill-gap.png" alt="Fill gap mode" width="45%" />
-  <img src="docs/screenshots/search.png" alt="Search across coasts" width="45%" />
+  <img src="docs/screenshots/search.png" alt="Search across all cards" width="45%" />
   <img src="docs/screenshots/recap.png" alt="This month's recap" width="45%" />
   <img src="docs/screenshots/practice-sheet.png" alt="Practice sheet options" width="45%" />
   <img src="docs/screenshots/settings.png" alt="Settings with the AI providers" width="45%" />
-  <img src="docs/screenshots/today-light.png" alt="Today in the Light look" width="45%" />
-  <img src="docs/screenshots/coast-light.png" alt="A coast in the Light look" width="45%" />
   <img src="docs/screenshots/alternatives.png" alt="Alternative translations of a card" width="45%" />
-  <img src="docs/screenshots/notification.png" alt="A reminder quoting a due card" width="45%" />
+  <img src="docs/screenshots/notification.png" alt="The daily reminder" width="45%" />
   <img src="docs/screenshots/widget.png" alt="The home-screen widget" width="45%" />
 </p>
 
@@ -225,13 +223,14 @@ open iosApp.xcodeproj
 
 ## Look and accessibility
 
-- **Follow the sun** is the default look: five
-  time-of-day palettes, from sunrise to night, blended at
-  your local sun times. Classic, Dark, Light and Like the
-  phone are there too.
-- Text contrast in every palette is checked by a test
-  (`SkyClockTest`), not by eye.
-- Nunito with tabular numbers, touch targets of 48 dp or
+- **Aurora** is the look: a near-black ground, rose and
+  amber accents, and frosted-glass cards. The earlier looks
+  (Follow the sun, Classic, Dark, Light) are still in the
+  code but not offered for now.
+- The earlier palettes' text contrast is checked by a test
+  (`SkyClockTest`). Aurora's rose text is 7.9:1 on the
+  ground and 6.9:1 on glass, but no test covers Aurora yet.
+- Onest with tabular numbers, touch targets of 48 dp or
   more, screen-reader text tagged with its language, and
   the phone's reduced-motion setting honoured.
 

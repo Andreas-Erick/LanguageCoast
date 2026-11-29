@@ -1,5 +1,6 @@
 package com.andreaserick.languagecoast.ui.mycoast
 
+import com.andreaserick.languagecoast.ui.components.CombProgress
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -129,7 +130,7 @@ fun MyCoastScreen(
 
     if (showNewCoastDialog) {
         LanguagePickerDialog(
-            title = "New coast",
+            title = "Add a language",
             subtitle = "Which language do you want to study?",
             languages = uiState.availableLanguages,
             onPick = { language ->
@@ -141,9 +142,13 @@ fun MyCoastScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
+        val totalCards = uiState.coasts.sumOf { it.cardCount }
+        // Reviews only: cards never studied wait for the daily sessions, they aren't "due" to the user.
+        val totalDue = uiState.coasts.sumOf { it.reviewCount }
         ScreenHeader(
-            title = "My Coasts",
-            subtitle = "Your languages and their topics",
+            title = "Languages.",
+            continuation = if (totalCards > 0) "${plural(totalCards, "card")}." else null,
+            overline = if (totalDue > 0) "$totalDue due today" else "Your languages and their topics",
             actions = {
                 // The recap has nothing to show before any card; search is always there and says so itself.
                 if (uiState.coasts.any { it.cardCount > 0 }) {
@@ -158,8 +163,8 @@ fun MyCoastScreen(
             uiState.isLoading -> Unit
             uiState.coasts.isEmpty() -> EmptyState(
                 icon = Icons.Default.Sailing,
-                title = "No coasts yet",
-                body = "Each language you learn is a coast. Start one and its topics, the islands, fill up as you learn.",
+                title = "No languages yet",
+                body = "Add the language you want to learn, and its topics fill up as you go.",
                 action = {
                     CoastButton(
                         onClick = { showNewCoastDialog = true },
@@ -168,7 +173,7 @@ fun MyCoastScreen(
                             .heightIn(min = ButtonHeight)
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
-                        Text("Start a coast")
+                        Text("Add a language")
                     }
                 }
             )
@@ -213,7 +218,7 @@ fun MyCoastScreen(
                                 .then(itemMotion(reducedMotion))
                         ) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
-                            Text("New coast")
+                            Text("Add a language")
                         }
                     }
                 }
@@ -239,7 +244,7 @@ private fun DeleteCoastDialog(summary: CoastSummary, onConfirm: () -> Unit, onDi
         text = {
             Text(
                 if (summary.cardCount == 0) "It has no cards yet."
-                else "Its ${plural(summary.islandCount, "island")} and ${plural(summary.cardCount, "card")} will be removed, with your progress on them."
+                else "Its ${plural(summary.islandCount, "topic")} and ${plural(summary.cardCount, "card")} will be removed, with your progress on them."
             )
         },
         confirmButton = {
@@ -301,22 +306,12 @@ fun StreakCard(
         if (weeklyGoal > 0) {
             Spacer(modifier = Modifier.height(14.dp))
             val reached = islandsThisWeek >= weeklyGoal
-            LinearProgressIndicator(
-                progress = { (islandsThisWeek.toFloat() / weeklyGoal).coerceIn(0f, 1f) },
-                color = if (reached) Seafoam else SurfBlue,
-                trackColor = SurfaceRaised,
-                strokeCap = StrokeCap.Round,
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(4.dp)
-            )
+            CombProgress(progress = islandsThisWeek.toFloat() / weeklyGoal, bars = 30, height = 6.dp)
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = buildString {
                     append(if (reached) "Weekly goal reached: " else "Weekly goal: ")
-                    append("$islandsThisWeek of ${plural(weeklyGoal, "island")}")
+                    append("$islandsThisWeek of ${plural(weeklyGoal, "topic")}")
                     if (freezeUsedOn != null) append(" · Freeze used ${dayOfWeekName(freezeUsedOn.dayOfWeek, narrow = false)}")
                 },
                 style = MaterialTheme.typography.bodySmall,
@@ -413,7 +408,7 @@ fun CoastCard(
     val language = Languages.byName(coast.language)
     val nativeName = language?.nativeName?.takeIf { it != coast.language }
     // The islands are counted on the line under the progress bar, or here if there is no bar yet.
-    val counts = if (summary.islandCount > 0) plural(summary.cardCount, "card") else plural(summary.islandCount, "island")
+    val counts = if (summary.islandCount > 0) plural(summary.cardCount, "card") else plural(summary.islandCount, "topic")
 
     ContentCard(
         onClick = onClick,
@@ -450,36 +445,22 @@ fun CoastCard(
                 // The level is a status, not something to tap, so it stays out of the accent.
                 Pill(level.level.shortLabel, container = SurfaceSelected, content = TextPrimary)
                 Spacer(modifier = Modifier.width(10.dp))
-                LinearProgressIndicator(
-                    progress = { level.progress },
-                    color = Sunlit,
-                    trackColor = SurfaceRaised,
-                    strokeCap = StrokeCap.Round,
-                    gapSize = 0.dp,
-                    drawStopIndicator = {},
-                    modifier = Modifier.weight(1f).height(6.dp)
-                )
+                CombProgress(progress = level.progress, bars = 20, height = 10.dp, modifier = Modifier.weight(1f))
                 Spacer(modifier = Modifier.width(10.dp))
                 Text("${(level.progress * 100).roundToInt()}%", style = MaterialTheme.typography.labelMedium.tabular, color = TextSecondary)
             }
         }
         if (summary.islandCount > 0) {
             Spacer(modifier = Modifier.height(12.dp))
-            LinearProgressIndicator(
-                progress = { summary.islandsStudiedRecently.toFloat() / summary.islandCount },
-                color = SurfBlue,
-                trackColor = SurfaceRaised,
-                strokeCap = StrokeCap.Round,
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(end = 12.dp)
-                    .height(4.dp)
+            CombProgress(
+                progress = summary.islandsStudiedRecently.toFloat() / summary.islandCount,
+                bars = 30,
+                height = 4.dp,
+                modifier = Modifier.padding(end = 12.dp)
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "${summary.islandsStudiedRecently} of ${plural(summary.islandCount, "island")} this week · " +
+                text = "${summary.islandsStudiedRecently} of ${plural(summary.islandCount, "topic")} this week · " +
                     lastStudiedLabel(summary.lastStudied, today),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary,
@@ -500,7 +481,7 @@ private fun CoastMenu(coastName: String, onDelete: () -> Unit) {
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 // Coral, like every destructive action, so it doesn't read as a neutral option.
-                text = { Text("Delete coast", color = CoralText) },
+                text = { Text("Delete language", color = CoralText) },
                 leadingIcon = { Icon(Icons.Default.Delete, contentDescription = null, tint = CoralText) },
                 onClick = {
                     expanded = false

@@ -145,7 +145,7 @@ internal fun PersonalIslandSheet(
         ) {
             Text(
                 text = when {
-                    single == null -> "Write ${options.size} islands"
+                    single == null -> "Write ${options.size} topics"
                     single.raiseTo != null -> "Take ${single.island.emoji} ${single.island.name} up to ${single.raiseTo.label}"
                     single.state == PersonalIslandState.Changed -> "Write ${single.island.emoji} ${single.island.name} again"
                     else -> "Write ${single.island.emoji} ${single.island.name}"
@@ -165,15 +165,15 @@ internal fun PersonalIslandSheet(
                     else -> "from your answers"
                     }
                     "${provider.label} writes up to $PERSONAL_ISLAND_SENTENCES sentences$each $from, in $nativeLanguage and $coastLanguage, and then reads them once more the way a native speaker would. " +
-                        "They wait on the island as new cards and reach you a few a day, at your pace."
+                        "They wait in the topic as new cards and reach you a few a day, at your pace."
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextSecondary
             )
             if (rewrites > 0) {
                 Text(
-                    text = if (single != null) "Your answers changed since this island was written. Cards on it that you haven't studied yet are replaced; the ones you have studied stay, and you can look them over afterwards."
-                    else "${plural(rewrites, "island")} will be written again because your answers changed. Cards you haven't studied yet are replaced; the ones you have studied stay.",
+                    text = if (single != null) "Your answers changed since this topic was written. Cards on it that you haven't studied yet are replaced; the ones you have studied stay, and you can look them over afterwards."
+                    else "${plural(rewrites, "topic")} will be written again because your answers changed. Cards you haven't studied yet are replaced; the ones you have studied stay.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextSecondary
                 )
@@ -206,7 +206,7 @@ internal fun PersonalIslandSheet(
             } else if (canWrite) {
                 val sent = when {
                     !provider.isCloud -> "Nothing is sent to an AI provider. "
-                    aboutUser -> "Your answers for ${if (single != null) "this island" else "these islands"} are sent to ${provider.label}. "
+                    aboutUser -> "Your answers for ${if (single != null) "this topic" else "these topics"} are sent to ${provider.label}. "
                     else -> ""
                 }
                 Text(
@@ -220,7 +220,7 @@ internal fun PersonalIslandSheet(
                 enabled = canWrite && problem == null,
                 modifier = Modifier.fillMaxWidth().heightIn(min = ButtonHeight)
             ) {
-                Text(if (single != null) "Write the island" else "Write ${options.size} islands")
+                Text(if (single != null) "Write the topic" else "Write ${options.size} topics")
             }
             if (aboutUser) {
                 TextButton(onClick = { onAboutYou(single?.island?.id.orEmpty()) }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
@@ -285,7 +285,7 @@ internal fun BuildProgressCard(
                         Text(
                             text = when {
                                 written == 0 -> if (progress.stopped) "Stopped" else "Nothing to write"
-                                several -> "${plural(written, "island")} written"
+                                several -> "${plural(written, "topic")} written"
                                 else -> "${progress.emoji} ${progress.island} written"
                             },
                             style = MaterialTheme.typography.titleMedium
@@ -329,7 +329,7 @@ internal fun BuildProgressCard(
                         }
                         Text(
                             // The run only goes on while the app is on screen.
-                            text = (if (several) "Island ${progress.done + 1} of ${progress.total}, ${plural(progress.added, "card")} so far."
+                            text = (if (several) "Topic ${progress.done + 1} of ${progress.total}, ${plural(progress.added, "card")} so far."
                             else "Up to $PERSONAL_ISLAND_SENTENCES sentences, in both languages.") + " Keep the app open until it is done.",
                             // Tabular figures, so the counts don't jitter as they climb.
                             style = MaterialTheme.typography.bodySmall.tabular,

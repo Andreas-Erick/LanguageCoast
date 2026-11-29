@@ -1,5 +1,6 @@
 package com.andreaserick.languagecoast.ui.settings
 
+import com.andreaserick.languagecoast.ui.components.coastButtonColors
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -83,7 +84,7 @@ import kotlin.math.roundToInt
 internal fun LocalAiHubSection(uiState: SettingsUiState, viewModel: SettingsViewModel, onDeleteModel: (String) -> Unit) {
     Hint(
         "An AI model that runs on your phone: free, private, and offline once it is downloaded. Unlike on-device " +
-            "translation it also sorts cards onto islands and suggests other ways to say a sentence. " +
+            "translation it also sorts cards into topics and suggests other ways to say a sentence. " +
             "A small model is slower than an online AI and makes more mistakes."
     )
     Spacer(modifier = Modifier.height(14.dp))
@@ -477,7 +478,7 @@ internal fun DownloadButton(label: String, enabled: Boolean, primary: Boolean, o
     CoastButton(
         onClick = onClick,
         enabled = enabled,
-        colors = if (primary) ButtonDefaults.buttonColors() else ButtonDefaults.buttonColors(containerColor = SurfaceSelected, contentColor = TextPrimary),
+        colors = if (primary) coastButtonColors() else ButtonDefaults.buttonColors(containerColor = SurfaceSelected, contentColor = TextPrimary),
         contentPadding = PaddingValues(horizontal = 16.dp),
         modifier = Modifier
             .fillMaxWidth()

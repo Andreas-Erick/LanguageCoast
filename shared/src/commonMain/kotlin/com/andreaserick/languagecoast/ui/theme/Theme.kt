@@ -1,6 +1,5 @@
 package com.andreaserick.languagecoast.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -9,17 +8,12 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import com.andreaserick.languagecoast.data.SunLocation
-import kotlinx.coroutines.delay
 import kotlinx.datetime.TimeZone
 import kotlin.time.Clock
 import kotlin.time.Instant
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.unit.dp
 import com.andreaserick.languagecoast.ui.components.LocalReducedMotion
 import com.andreaserick.languagecoast.ui.components.rememberSystemReducedMotion
@@ -93,11 +87,12 @@ private fun colorScheme(p: CoastPalette): ColorScheme {
         onSurfaceVariant = p.textSecondary,
 
         // Bottom sheets use Low, menus plain, dialogs High, and the time picker's dial Highest.
+        // Sheets, menus and dialogs sit on top of everything, so they get the glass tones made solid.
         surfaceContainerLowest = p.navGround,
-        surfaceContainerLow = p.surfaceCard,
-        surfaceContainer = p.surfaceRaised,
-        surfaceContainerHigh = p.surfaceCard,
-        surfaceContainerHighest = p.surfaceRaised,
+        surfaceContainerLow = p.surfaceCard.compositeOver(p.oceanGround),
+        surfaceContainer = p.surfaceRaised.compositeOver(p.oceanGround),
+        surfaceContainerHigh = p.surfaceCard.compositeOver(p.oceanGround),
+        surfaceContainerHighest = p.surfaceRaised.compositeOver(p.oceanGround),
 
         outline = p.textSecondary,
         outlineVariant = p.surfaceSelected,
@@ -107,16 +102,19 @@ private fun colorScheme(p: CoastPalette): ColorScheme {
     )
 }
 
+// Aurora's "rounder" corners: groups and cards 32dp like One UI's, sheets and dialogs the same, and every
+// button, chip and field a full pill.
 private val CoastShapes = Shapes(
-    // Material's menus use this one; a plain 4dp corner would look out of place next to everything else.
-    extraSmall = RoundedCornerShape(12.dp),
-    small = RoundedCornerShape(12.dp),
-    // Buttons and text fields.
-    medium = RoundedCornerShape(16.dp),
-    // Cards.
-    large = RoundedCornerShape(20.dp),
+    // Material's menus use this one.
+    extraSmall = RoundedCornerShape(16.dp),
+    // Chips, small tiles and fields that aren't pills.
+    small = RoundedCornerShape(18.dp),
+    // Buttons and text fields: pills.
+    medium = RoundedCornerShape(percent = 50),
+    // Cards and groups.
+    large = RoundedCornerShape(32.dp),
     // The flashcard, sheets and dialogs.
-    extraLarge = RoundedCornerShape(24.dp)
+    extraLarge = RoundedCornerShape(32.dp)
 )
 
 /** Translucent, so a chip reads as a step lighter on both the background and a card. */
@@ -129,20 +127,11 @@ internal val ChipContainer: Color get() = palette.chipContainer
  * @param content The Composable content to be themed.
  */
 @Composable
+@Suppress("UNUSED_PARAMETER")
 fun LanguageCoastTheme(mode: ThemeMode = ThemeMode.Sun, location: SunLocation? = null, content: @Composable () -> Unit) {
-    val systemDark = isSystemInDarkTheme()
-    // Following the sun, the look moves on by itself: the clock is read again every minute, which keeps a
-    // blend (half an hour to an hour long) moving in steps too small to see.
-    var now by remember { mutableStateOf(Clock.System.now()) }
-    if (mode == ThemeMode.Sun) {
-        LaunchedEffect(Unit) {
-            while (true) {
-                delay(SKY_TICK_MILLIS)
-                now = Clock.System.now()
-            }
-        }
-    }
-    val chosen = remember(mode, systemDark, now, location) { mode.paletteAt(systemDark, now, location = location) }
+    // Polyglot Studio has one look for now, Aurora, whatever the theme setting says. The setting, the
+    // time-of-day palettes and [paletteAt] stay as they are, so they can come back as variants of Aurora.
+    val chosen = AuroraPalette
     // The tokens in Color.kt read this. It is set before anything below composes, so the first frame
     // is already in the right palette; a change recomposes whatever read a token.
     if (palette != chosen) palette = chosen
@@ -156,8 +145,6 @@ fun LanguageCoastTheme(mode: ThemeMode = ThemeMode.Sun, location: SunLocation? =
         )
     }
 }
-
-private const val SKY_TICK_MILLIS = 60_000L
 
 /** Whether the theme currently showing is dark, for platform chrome such as status bar icons. */
 val isDarkPalette: Boolean get() = palette.isDark

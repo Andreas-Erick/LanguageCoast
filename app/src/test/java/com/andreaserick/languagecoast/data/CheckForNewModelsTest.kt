@@ -107,7 +107,7 @@ class CheckForNewModelsTest {
         val outcome = checkForNewModels(TranslationProvider.Claude, settings, lister(claudeToday))
 
         assertTrue(outcome.failed)
-        assertEquals("Allow Language Coast to send text to Claude first. You can do that under Settings.", outcome.message)
+        assertEquals("Allow Polyglot Studio to send text to Claude first. You can do that under Settings.", outcome.message)
         assertTrue(asked.isEmpty())
         assertEquals(SettingsDefaults.CLAUDE_MODELS, settings.modelOptions(TranslationProvider.Claude).first())
 

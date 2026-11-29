@@ -26,10 +26,10 @@ class CardTransferTest {
 
         assertEquals("#separator:tab", lines[0])
         assertTrue("#deck column:3" in lines)
-        assertTrue("Good morning\tGuten Morgen\tGerman Coast::Greetings" in lines)
-        assertTrue("How are you?\tWie geht's?\tGerman Coast::Small Talk" in lines)
+        assertTrue("Good morning\tGuten Morgen\tGerman::Greetings" in lines)
+        assertTrue("How are you?\tWie geht's?\tGerman::Small Talk" in lines)
         // Fields with tabs or quotes are quoted, with quotes doubled.
-        assertTrue("\"Say \"\"hi\"\"\tloudly\"\t\"Sag \"\"hallo\"\"\"\tGerman Coast::Greetings" in lines)
+        assertTrue("\"Say \"\"hi\"\"\tloudly\"\t\"Sag \"\"hallo\"\"\"\tGerman::Greetings" in lines)
     }
 
     @Test
@@ -50,7 +50,7 @@ class CardTransferTest {
     fun markdownExportHasATablePerIslandAndSkipsEmptyIslands() {
         val markdown = exportCards(listOf(german), ExportFormat.Markdown, "English")
 
-        assertTrue(markdown.startsWith("# German Coast\n"))
+        assertTrue(markdown.startsWith("# German\n"))
         assertTrue("## 👋 Greetings" in markdown)
         assertTrue("| English | German |" in markdown)
         assertTrue("| Good morning | Guten Morgen |" in markdown)

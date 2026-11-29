@@ -416,7 +416,7 @@ internal fun TranslationProviderSection(
                 Hint(
                     "Translations by Google Translate, on your phone. Free and private, and works offline. " +
                         "Each language is downloaded once (about 30 MB). " +
-                        "It only translates, so cards go on the island named under Topic, or \"$DEFAULT_CATEGORY\"."
+                        "It only translates, so cards go under the name you give under Topic, or \"$DEFAULT_CATEGORY\"."
                 )
                 if (unsupported.isNotEmpty()) Hint("Not available for ${unsupported.joinToString(", ")}.")
             } else {

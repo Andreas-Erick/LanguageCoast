@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Language Coast</string>
+    <string name="app_name">Polyglot Studio</string>
     <string name="widget_description">Cards due today and your study streak</string>
     <string name="widget_streak_label">day streak</string>
     <!-- Stands in the widget's tiles for a number that has not been loaded yet. -->
