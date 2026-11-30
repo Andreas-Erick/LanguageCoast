@@ -1,5 +1,6 @@
 package com.andreaserick.languagecoast.ui.settings
 
+import com.andreaserick.languagecoast.ui.components.TwoColumns
 import com.andreaserick.languagecoast.ui.components.IconTile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -174,118 +175,122 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
                 .verticalScroll(scrollState)
                 .padding(horizontal = ScreenMargin, vertical = 12.dp)
         ) {
-            SettingsCard(title = "Help", icon = Icons.AutoMirrored.Filled.HelpOutline) {
-                CoastSecondaryButton(
-                    onClick = { showHowToUse = true },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = ButtonHeight)
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(20.dp))
-                    Spacer(modifier = Modifier.size(8.dp))
-                    Text("How to use")
-                }
-                Hint("A short guide to languages, creating cards, AI providers and studying.")
-            }
-
-            SettingsCard(title = "Languages", icon = Icons.Default.Translate) {
-                FieldLabel("Native language")
-                LanguageField(
-                    language = uiState.nativeLanguage,
-                    languages = uiState.nativeLanguageOptions,
-                    onPick = { viewModel.setNativeLanguage(it.name) },
-                    pickerTitle = "Native language",
-                    pickerSubtitle = "Languages you're learning aren't listed."
-                        .takeIf { uiState.nativeLanguageOptions.size < Languages.ALL.size },
-                    label = "Native language"
-                )
-                Hint("The language you think in. The ones you're learning are under Languages.")
-            }
-
-            SettingsCard(
-                title = "Translation",
-                icon = Icons.Default.AutoAwesome,
-                modifier = Modifier.onGloballyPositioned { translationTop = it.positionInParent().y.roundToInt() }
-            ) {
-                TranslationProviderSection(
-                    uiState = uiState,
-                    viewModel = viewModel,
-                    onDeleteModel = { modelToDelete = it },
-                    onSetUpKey = { showKeySetup = true }
-                )
-            }
-
-            SettingsCard(title = "Study reminders", icon = Icons.Default.NotificationsActive) {
-                ReminderSection(
-                    reminder = uiState.reminder,
-                    onEnabledChange = viewModel::setRemindersEnabled,
-                    onTimeChange = viewModel::setReminderTime
-                )
-            }
-
-            SettingsCard(title = "About you", icon = Icons.Default.Person) {
-                ProfileSection(profile = uiState.profile, onOpen = onAboutYou)
-            }
-
-            SettingsCard(title = "Pace", icon = Icons.Default.Speed) {
-                PaceSection(viewModel)
-            }
-
-            SettingsCard(title = "Weekly goal", icon = Icons.Default.Flag) {
-                FieldLabel("Topics to study each week")
-                androidx.compose.foundation.layout.FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    SettingsDefaults.WEEKLY_GOALS.forEach { goal ->
-                        FilterChip(
-                            selected = goal == uiState.weeklyGoal,
-                            onClick = { viewModel.setWeeklyGoal(goal) },
-                            label = { Text("$goal", style = MaterialTheme.typography.labelMedium.tabular) },
-                            colors = coastChipColors(),
-                            border = coastChipBorder(enabled = true, selected = goal == uiState.weeklyGoal),
-                            shape = MaterialTheme.shapes.small
-                        )
+            // On a tablet on its side the sections stand in two columns: the AI and reminders on the left, the rest on the right.
+            TwoColumns(spacing = 12.dp, first = {
+                SettingsCard(title = "Help", icon = Icons.AutoMirrored.Filled.HelpOutline) {
+                    CoastSecondaryButton(
+                        onClick = { showHowToUse = true },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = ButtonHeight)
+                    ) {
+                        Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.size(8.dp))
+                        Text("How to use")
                     }
+                    Hint("A short guide to languages, creating cards, AI providers and studying.")
                 }
-                Hint("Shown on Languages as a bar for the week. Finishing a session on a topic counts it.")
-            }
 
-            SettingsCard(title = "Look & feel", icon = Icons.Default.Palette) {
-                // Polyglot Studio has one look for now, Aurora, so the theme choice (and the sun section that
-                // came with following the sun) is hidden; the setting itself is kept for when variants come back.
-                ToggleRow(
-                    title = "Vibration",
-                    subtitle = "A short buzz when a card is flipped or graded.",
-                    checked = uiState.hapticsEnabled,
-                    onCheckedChange = viewModel::setHapticsEnabled
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                ToggleRow(
-                    title = "Sounds",
-                    subtitle = "A soft tone for right and wrong answers. It follows the ring volume and stays quiet on silent.",
-                    checked = uiState.soundsEnabled,
-                    onCheckedChange = viewModel::setSoundsEnabled
-                )
-            }
-
-            if (fileTransferAvailable) {
-                SettingsCard(title = "Your cards", icon = Icons.Default.SwapVert) {
-                    CardTransferSection()
+                SettingsCard(title = "Languages", icon = Icons.Default.Translate) {
+                    FieldLabel("Native language")
+                    LanguageField(
+                        language = uiState.nativeLanguage,
+                        languages = uiState.nativeLanguageOptions,
+                        onPick = { viewModel.setNativeLanguage(it.name) },
+                        pickerTitle = "Native language",
+                        pickerSubtitle = "Languages you're learning aren't listed."
+                            .takeIf { uiState.nativeLanguageOptions.size < Languages.ALL.size },
+                        label = "Native language"
+                    )
+                    Hint("The language you think in. The ones you're learning are under Languages.")
                 }
 
                 SettingsCard(
-                    title = "Backup",
-                    icon = Icons.Default.Backup,
-                    modifier = Modifier.onGloballyPositioned { backupTop = it.positionInParent().y.roundToInt() }
+                    title = "Translation",
+                    icon = Icons.Default.AutoAwesome,
+                    modifier = Modifier.onGloballyPositioned { translationTop = it.positionInParent().y.roundToInt() }
                 ) {
-                    BackupSection()
+                    TranslationProviderSection(
+                        uiState = uiState,
+                        viewModel = viewModel,
+                        onDeleteModel = { modelToDelete = it },
+                        onSetUpKey = { showKeySetup = true }
+                    )
                 }
-            }
 
-            SettingsCard(title = "About", icon = Icons.Default.Info) {
-                AboutSection(onShowLicences = { showLicences = true })
-            }
+                SettingsCard(title = "Study reminders", icon = Icons.Default.NotificationsActive) {
+                    ReminderSection(
+                        reminder = uiState.reminder,
+                        onEnabledChange = viewModel::setRemindersEnabled,
+                        onTimeChange = viewModel::setReminderTime
+                    )
+                }
+
+            }, second = {
+                SettingsCard(title = "About you", icon = Icons.Default.Person) {
+                    ProfileSection(profile = uiState.profile, onOpen = onAboutYou)
+                }
+
+                SettingsCard(title = "Pace", icon = Icons.Default.Speed) {
+                    PaceSection(viewModel)
+                }
+
+                SettingsCard(title = "Weekly goal", icon = Icons.Default.Flag) {
+                    FieldLabel("Topics to study each week")
+                    androidx.compose.foundation.layout.FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        SettingsDefaults.WEEKLY_GOALS.forEach { goal ->
+                            FilterChip(
+                                selected = goal == uiState.weeklyGoal,
+                                onClick = { viewModel.setWeeklyGoal(goal) },
+                                label = { Text("$goal", style = MaterialTheme.typography.labelMedium.tabular) },
+                                colors = coastChipColors(),
+                                border = coastChipBorder(enabled = true, selected = goal == uiState.weeklyGoal),
+                                shape = MaterialTheme.shapes.small
+                            )
+                        }
+                    }
+                    Hint("Shown on Languages as a bar for the week. Finishing a session on a topic counts it.")
+                }
+
+                SettingsCard(title = "Look & feel", icon = Icons.Default.Palette) {
+                    // Polyglot Studio has one look for now, Aurora, so the theme choice (and the sun section that
+                    // came with following the sun) is hidden; the setting itself is kept for when variants come back.
+                    ToggleRow(
+                        title = "Vibration",
+                        subtitle = "A short buzz when a card is flipped or graded.",
+                        checked = uiState.hapticsEnabled,
+                        onCheckedChange = viewModel::setHapticsEnabled
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    ToggleRow(
+                        title = "Sounds",
+                        subtitle = "A soft tone for right and wrong answers. It follows the ring volume and stays quiet on silent.",
+                        checked = uiState.soundsEnabled,
+                        onCheckedChange = viewModel::setSoundsEnabled
+                    )
+                }
+
+                if (fileTransferAvailable) {
+                    SettingsCard(title = "Your cards", icon = Icons.Default.SwapVert) {
+                        CardTransferSection()
+                    }
+
+                    SettingsCard(
+                        title = "Backup",
+                        icon = Icons.Default.Backup,
+                        modifier = Modifier.onGloballyPositioned { backupTop = it.positionInParent().y.roundToInt() }
+                    ) {
+                        BackupSection()
+                    }
+                }
+
+                SettingsCard(title = "About", icon = Icons.Default.Info) {
+                    AboutSection(onShowLicences = { showLicences = true })
+                }
+            })
         }
     }
 
