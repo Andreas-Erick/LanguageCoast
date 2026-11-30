@@ -1,6 +1,8 @@
 package com.andreaserick.languagecoast.ui.create
 
 import kotlinx.datetime.todayIn
+import com.andreaserick.languagecoast.ui.components.TwoColumns
+import com.andreaserick.languagecoast.ui.components.ReadingColumn
 import com.andreaserick.languagecoast.ui.components.dayOfWeekName
 import com.andreaserick.languagecoast.ui.components.CombProgress
 import androidx.compose.animation.AnimatedVisibility
@@ -429,12 +431,14 @@ private fun CreateContent(
         when {
             // Show nothing while loading to avoid flashing the welcome.
             uiState.isLoadingCoasts -> Unit
-            selectedCoast == null -> Onboarding(
-                nativeLanguage = uiState.nativeLanguage,
-                availableLanguages = uiState.availableLanguages,
-                onNativeLanguage = onNativeLanguage,
-                onStartCoast = { showNewCoastDialog = true }
-            )
+            selectedCoast == null -> ReadingColumn {
+                Onboarding(
+                    nativeLanguage = uiState.nativeLanguage,
+                    availableLanguages = uiState.availableLanguages,
+                    onNativeLanguage = onNativeLanguage,
+                    onStartCoast = { showNewCoastDialog = true }
+                )
+            }
             else -> Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
@@ -442,112 +446,116 @@ private fun CreateContent(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = ScreenMargin, vertical = 12.dp)
             ) {
-                DailyCard(
-                    coast = selectedCoast,
-                    coasts = uiState.coasts,
-                    plan = uiState.plan,
-                    doneToday = uiState.doneToday,
-                    coastHasCards = (uiState.focusSummary?.cardCount ?: 0) > 0,
-                    isPreparing = uiState.isPreparingSentences,
-                    dueEverywhere = uiState.dueCount,
-                    onCoastSelected = onCoastSelected,
-                    onEditGoal = { onEditGoal(selectedCoast) },
-                    onStart = { onStartDaily(selectedCoast.coastId, selectedCoast.language) },
-                    onReviewCoast = { onReviewCoast(selectedCoast.coastId, selectedCoast.displayName) },
-                    onReviewAll = onReviewAll,
-                    onBrowseStarters = { showStarters = true },
-                    onAddOwn = { composerOpen = true },
-                    pace = uiState.pace,
-                    onChangePace = { showPace = true },
-                    level = uiState.level,
-                    provider = uiState.translationProvider,
-                    engineReady = uiState.engineReady,
-                    awaitingPermission = uiState.awaitingPermission,
-                    suggestionError = uiState.suggestionError,
-                    onRetrySuggestions = onRetrySuggestions,
-                    onSetUpTranslation = { onOpenSettings(SETTINGS_TRANSLATION) }
-                )
-
-                uiState.gettingStarted?.let { steps ->
-                    GettingStartedCard(
-                        steps = steps,
-                        onSetUpTranslation = { onOpenSettings(SETTINGS_TRANSLATION) },
-                        onBackUp = { onOpenSettings(SETTINGS_BACKUP) },
-                        onHowItWorks = { showHowToUse = true },
-                        onHide = onDismissGettingStarted
-                    )
-                }
-
-                // The islands it leads to are written by an AI model, so it is only offered where one can write them.
-                if (uiState.showAboutYouInvite && uiState.engineReady && uiState.translationProvider != TranslationProvider.OnDevice) {
-                    AboutYouInvite(onOpen = onAboutYou, onDismiss = onDismissAboutYou)
-                }
-
-                ComposerHeader(open = composerOpen, onToggle = { composerOpen = !composerOpen })
-                AnimatedVisibility(
-                    visible = composerOpen,
-                    enter = expandEnter(),
-                    exit = collapseExit()
-                ) {
-                    NewCardForm(
-                        uiState = uiState,
-                        selectedCoast = selectedCoast,
-                        onNativeSentenceChange = onNativeSentenceChange,
-                        onTargetSentenceChange = onTargetSentenceChange,
-                        onCategoryChange = onCategoryChange,
-                        onInputModeChange = onInputModeChange,
-                        onSave = onSave,
-                        onAddMany = { showBatchSheet = true },
+                // On a tablet on its side, what is made today sits to the right of today's session.
+                TwoColumns(spacing = 16.dp, first = {
+                    DailyCard(
+                        coast = selectedCoast,
+                        coasts = uiState.coasts,
+                        plan = uiState.plan,
+                        doneToday = uiState.doneToday,
+                        coastHasCards = (uiState.focusSummary?.cardCount ?: 0) > 0,
+                        isPreparing = uiState.isPreparingSentences,
+                        dueEverywhere = uiState.dueCount,
+                        onCoastSelected = onCoastSelected,
+                        onEditGoal = { onEditGoal(selectedCoast) },
+                        onStart = { onStartDaily(selectedCoast.coastId, selectedCoast.language) },
+                        onReviewCoast = { onReviewCoast(selectedCoast.coastId, selectedCoast.displayName) },
+                        onReviewAll = onReviewAll,
                         onBrowseStarters = { showStarters = true },
-                        onSetUpTranslation = { onOpenSettings(SETTINGS_TRANSLATION) },
-                        photoOffered = readPhoto != null
+                        onAddOwn = { composerOpen = true },
+                        pace = uiState.pace,
+                        onChangePace = { showPace = true },
+                        level = uiState.level,
+                        provider = uiState.translationProvider,
+                        engineReady = uiState.engineReady,
+                        awaitingPermission = uiState.awaitingPermission,
+                        suggestionError = uiState.suggestionError,
+                        onRetrySuggestions = onRetrySuggestions,
+                        onSetUpTranslation = { onOpenSettings(SETTINGS_TRANSLATION) }
                     )
-                }
 
-                // The preview appears below the form, often off screen; scroll to it once it has expanded.
-                val resultRequester = remember { BringIntoViewRequester() }
-                val feedback = LocalFeedback.current
-                // With reduced motion the preview appears at full size at once, so there is nothing to wait for.
-                val reducedMotion = LocalReducedMotion.current
-                LaunchedEffect(uiState.result) {
-                    when (uiState.result) {
-                        is SaveResult.Saved -> feedback.play(FeedbackKind.Success)
-                        is SaveResult.Error -> feedback.play(FeedbackKind.Failure)
-                        null -> return@LaunchedEffect
-                    }
-                    if (!reducedMotion) delay(RESULT_SCROLL_DELAY_MILLIS)
-                    resultRequester.bringIntoView()
-                }
-                AnimatedVisibility(
-                    visible = uiState.result != null,
-                    enter = expandEnter(),
-                    exit = collapseExit(),
-                    modifier = Modifier.bringIntoViewRequester(resultRequester)
-                ) {
-                    when (val result = uiState.result) {
-                        // Keyed by the card, so what was typed into one card's preview is never restored into the next one's.
-                        is SaveResult.Saved -> key(result.added.card.cardId) {
-                            SavedCard(
-                                result = result,
-                                language = selectedCoast.language,
-                                onUndo = onUndo,
-                                onEditTranslation = onEditSavedTranslation,
-                                onStartEditing = onPauseResultDismissal,
-                                onCancelEditing = onResumeResultDismissal
-                            )
-                        }
-                        is SaveResult.Error -> ErrorCard(
-                            message = result.message,
-                            fallback = uiState.fallbackProvider,
-                            onRetry = if (uiState.fallbackProvider != null) onRetryWithFallback else onSave
+                    uiState.gettingStarted?.let { steps ->
+                        GettingStartedCard(
+                            steps = steps,
+                            onSetUpTranslation = { onOpenSettings(SETTINGS_TRANSLATION) },
+                            onBackUp = { onOpenSettings(SETTINGS_BACKUP) },
+                            onHowItWorks = { showHowToUse = true },
+                            onHide = onDismissGettingStarted
                         )
-                        null -> Unit
                     }
-                }
 
-                if (uiState.recentCards.isNotEmpty()) {
-                    RecentCards(uiState.recentCards, language = selectedCoast.language, onEdit = onEditRecent, onDelete = onDeleteRecent)
-                }
+                    // The islands it leads to are written by an AI model, so it is only offered where one can write them.
+                    if (uiState.showAboutYouInvite && uiState.engineReady && uiState.translationProvider != TranslationProvider.OnDevice) {
+                        AboutYouInvite(onOpen = onAboutYou, onDismiss = onDismissAboutYou)
+                    }
+
+                }, second = {
+                    ComposerHeader(open = composerOpen, onToggle = { composerOpen = !composerOpen })
+                    AnimatedVisibility(
+                        visible = composerOpen,
+                        enter = expandEnter(),
+                        exit = collapseExit()
+                    ) {
+                        NewCardForm(
+                            uiState = uiState,
+                            selectedCoast = selectedCoast,
+                            onNativeSentenceChange = onNativeSentenceChange,
+                            onTargetSentenceChange = onTargetSentenceChange,
+                            onCategoryChange = onCategoryChange,
+                            onInputModeChange = onInputModeChange,
+                            onSave = onSave,
+                            onAddMany = { showBatchSheet = true },
+                            onBrowseStarters = { showStarters = true },
+                            onSetUpTranslation = { onOpenSettings(SETTINGS_TRANSLATION) },
+                            photoOffered = readPhoto != null
+                        )
+                    }
+
+                    // The preview appears below the form, often off screen; scroll to it once it has expanded.
+                    val resultRequester = remember { BringIntoViewRequester() }
+                    val feedback = LocalFeedback.current
+                    // With reduced motion the preview appears at full size at once, so there is nothing to wait for.
+                    val reducedMotion = LocalReducedMotion.current
+                    LaunchedEffect(uiState.result) {
+                        when (uiState.result) {
+                            is SaveResult.Saved -> feedback.play(FeedbackKind.Success)
+                            is SaveResult.Error -> feedback.play(FeedbackKind.Failure)
+                            null -> return@LaunchedEffect
+                        }
+                        if (!reducedMotion) delay(RESULT_SCROLL_DELAY_MILLIS)
+                        resultRequester.bringIntoView()
+                    }
+                    AnimatedVisibility(
+                        visible = uiState.result != null,
+                        enter = expandEnter(),
+                        exit = collapseExit(),
+                        modifier = Modifier.bringIntoViewRequester(resultRequester)
+                    ) {
+                        when (val result = uiState.result) {
+                            // Keyed by the card, so what was typed into one card's preview is never restored into the next one's.
+                            is SaveResult.Saved -> key(result.added.card.cardId) {
+                                SavedCard(
+                                    result = result,
+                                    language = selectedCoast.language,
+                                    onUndo = onUndo,
+                                    onEditTranslation = onEditSavedTranslation,
+                                    onStartEditing = onPauseResultDismissal,
+                                    onCancelEditing = onResumeResultDismissal
+                                )
+                            }
+                            is SaveResult.Error -> ErrorCard(
+                                message = result.message,
+                                fallback = uiState.fallbackProvider,
+                                onRetry = if (uiState.fallbackProvider != null) onRetryWithFallback else onSave
+                            )
+                            null -> Unit
+                        }
+                    }
+
+                    if (uiState.recentCards.isNotEmpty()) {
+                        RecentCards(uiState.recentCards, language = selectedCoast.language, onEdit = onEditRecent, onDelete = onDeleteRecent)
+                    }
+                })
             }
         }
     }

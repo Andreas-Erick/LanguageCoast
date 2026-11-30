@@ -4,6 +4,20 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.filled.Language
 import com.andreaserick.languagecoast.ui.theme.Sunlit
 import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
+import com.andreaserick.languagecoast.ui.components.LocalWidthClass
+import com.andreaserick.languagecoast.ui.components.ReadingWidth
+import com.andreaserick.languagecoast.ui.components.WideWidth
+import com.andreaserick.languagecoast.ui.components.WidthClass
+import com.andreaserick.languagecoast.ui.components.isTwoColumn
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -157,6 +171,7 @@ private const val REDUCED_TRANSITION_MILLIS = 150
 private inline fun <reified T : Any> NavGraphBuilder.detailScreen(
     reducedMotion: Boolean,
     towards: SlideDirection = SlideDirection.Start,
+    wide: Boolean = false,
     noinline content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit
 ) {
     val back = if (towards == SlideDirection.Up) SlideDirection.Down else SlideDirection.End
@@ -179,15 +194,47 @@ private inline fun <reified T : Any> NavGraphBuilder.detailScreen(
             if (reducedMotion) fadeOut(tween(REDUCED_TRANSITION_MILLIS))
             else slideOutOfContainer(back, tween(TRANSITION_MILLIS)) + fadeOut()
         },
-        content = content
+        content = { entry -> ScreenWidth(wide) { content(this, entry) } }
     )
 }
 
+/** A tab's screen, as wide as [ScreenWidth] lets it be. */
+private inline fun <reified T : Any> NavGraphBuilder.tabScreen(
+    wide: Boolean,
+    noinline content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit
+) {
+    composable<T> { entry -> ScreenWidth(wide) { content(this, entry) } }
+}
+
 /**
- * The widest the screens get. On a tablet, an unfolded phone or a desktop window they stay a column of this
- * width in the middle; the background, the bottom bar and snackbars still span the window.
+ * A screen in the middle of the window. It is a column of [ReadingWidth] at most, so that on a tablet a card or
+ * a line of text doesn't stretch across the whole screen; a [wide] screen has two columns or a grid of cards
+ * there instead and takes up to [WideWidth]. The background, the tabs and snackbars still span the window.
  */
-private val MaxContentWidth = 640.dp
+@Composable
+private fun ScreenWidth(wide: Boolean, content: @Composable () -> Unit) {
+    Box(contentAlignment = Alignment.TopCenter, modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.widthIn(max = if (wide && isTwoColumn()) WideWidth else ReadingWidth).fillMaxSize()) {
+            content()
+        }
+    }
+}
+
+/** A tab's icon, filled while it is open. */
+@Composable
+private fun TabIcon(destination: TopLevelDestination, selected: Boolean) {
+    Icon(imageVector = if (selected) destination.selectedIcon else destination.unselectedIcon, contentDescription = null)
+}
+
+/** A tab's name, a little bolder while it is open. */
+@Composable
+private fun TabLabel(destination: TopLevelDestination, selected: Boolean) {
+    Text(
+        text = destination.label,
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+    )
+}
 
 /** Stands in for the phone's haptics while Vibration is off in Settings, so that nothing on a screen buzzes. */
 private object NoHaptics : HapticFeedback {
@@ -251,6 +298,27 @@ private fun AppContent() {
         // A tap on anything that doesn't handle taps itself leaves the text field and so closes the keyboard.
         // An iPhone has no back gesture or key for that, and Return in a field of several lines adds a line.
         OceanBackground(modifier = Modifier.pointerInput(Unit) { detectTapGestures(onTap = { focusManager.clearFocus() }) }) {
+          BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val widthClass = WidthClass.of(maxWidth)
+            // On a tablet or an unfolded phone the tabs sit in a rail at the side: along the bottom of a wide
+            // screen the three of them would be spread far apart, and the screens have width to spare but not height.
+            val useRail = widthClass != WidthClass.Compact
+            val backStack by navController.currentBackStack.collectAsState()
+            // A study session is a focus mode, so it gets the whole screen.
+            val inStudySession = backStack.lastOrNull()?.destination?.hasRoute<StudyScreenRoute>() == true
+            // A screen on top of a study session belongs to the tab the session was opened from
+            // (Languages or Today's session button), so select the tab of the newest screen that has one.
+            val tabDestination = backStack.lastOrNull { entry ->
+                topLevelDestinations.any { tab -> entry.destination.hierarchy.any(tab.isSelected) }
+            }?.destination
+            val openTab: (TopLevelDestination) -> Unit = { destination ->
+                navController.navigate(destination.route) {
+                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            }
+          CompositionLocalProvider(LocalWidthClass provides widthClass) {
             Scaffold(
                 containerColor = Color.Transparent,
                 // Can't be worked out from a transparent container, and would default to black.
@@ -264,68 +332,71 @@ private fun AppContent() {
                     ) { CoastSnackbar(it) }
                 },
                 bottomBar = {
-                    val backStack by navController.currentBackStack.collectAsState()
-                    // A study session is a focus mode, so it gets the whole screen.
-                    val inStudySession = backStack.lastOrNull()?.destination?.hasRoute<StudyScreenRoute>() == true
                     AnimatedVisibility(
-                        visible = !inStudySession,
+                        visible = !useRail && !inStudySession,
                         // With reduced motion the bar simply goes and comes back.
                         enter = if (reducedMotion) EnterTransition.None else expandVertically(tween(TRANSITION_MILLIS)),
                         exit = if (reducedMotion) ExitTransition.None else shrinkVertically(tween(TRANSITION_MILLIS))
                     ) {
-                        Column {
-                            NavigationBar(containerColor = NavGround, tonalElevation = 0.dp) {
-                                // A screen on top of a study session belongs to the tab the session was opened from
-                                // (My Coasts or Today's session button), so select the tab of the newest screen that has one.
-                                val tabDestination = backStack.lastOrNull { entry ->
-                                    topLevelDestinations.any { tab -> entry.destination.hierarchy.any(tab.isSelected) }
-                                }?.destination
-
-                                topLevelDestinations.forEach { destination ->
-                                    val selected = tabDestination?.hierarchy?.any(destination.isSelected) == true
-                                    NavigationBarItem(
-                                        icon = {
-                                            Icon(
-                                                imageVector = if (selected) destination.selectedIcon else destination.unselectedIcon,
-                                                contentDescription = null
-                                            )
-                                        },
-                                        label = {
-                                            Text(
-                                                text = destination.label,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
-                                            )
-                                        },
-                                        selected = selected,
-                                        onClick = {
-                                            navController.navigate(destination.route) {
-                                                popUpTo(navController.graph.startDestinationId) { saveState = true }
-                                                launchSingleTop = true
-                                                restoreState = true
-                                            }
-                                        },
-                                        // Aurora's bar: the open tab gets a rose pill behind its icon and a white label.
-                                        colors = NavigationBarItemDefaults.colors(
-                                            selectedIconColor = TextPrimary,
-                                            indicatorColor = Sunlit.copy(alpha = 0.28f),
-                                            selectedTextColor = TextPrimary,
-                                            unselectedIconColor = TextPrimary.copy(alpha = 0.55f),
-                                            unselectedTextColor = TextPrimary.copy(alpha = 0.55f)
-                                        )
+                        NavigationBar(containerColor = NavGround, tonalElevation = 0.dp) {
+                            topLevelDestinations.forEach { destination ->
+                                val selected = tabDestination?.hierarchy?.any(destination.isSelected) == true
+                                NavigationBarItem(
+                                    icon = { TabIcon(destination, selected) },
+                                    label = { TabLabel(destination, selected) },
+                                    selected = selected,
+                                    onClick = { openTab(destination) },
+                                    // Aurora's bar: the open tab gets a rose pill behind its icon and a white label.
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = TextPrimary,
+                                        indicatorColor = Sunlit.copy(alpha = 0.28f),
+                                        selectedTextColor = TextPrimary,
+                                        unselectedIconColor = TextPrimary.copy(alpha = 0.55f),
+                                        unselectedTextColor = TextPrimary.copy(alpha = 0.55f)
                                     )
-                                }
+                                )
                             }
                         }
                     }
                 }
             ) { innerPadding ->
+                Row(modifier = Modifier.fillMaxSize()) {
+                    AnimatedVisibility(
+                        visible = useRail && !inStudySession,
+                        enter = if (reducedMotion) EnterTransition.None else expandHorizontally(tween(TRANSITION_MILLIS)),
+                        exit = if (reducedMotion) ExitTransition.None else shrinkHorizontally(tween(TRANSITION_MILLIS))
+                    ) {
+                        // See-through, so the background runs under it as it does under the screens; the tabs are
+                        // centred on the height, where a thumb holding a tablet by its side reaches them.
+                        NavigationRail(containerColor = Color.Transparent, contentColor = TextPrimary) {
+                            Spacer(modifier = Modifier.weight(1f))
+                            topLevelDestinations.forEach { destination ->
+                                val selected = tabDestination?.hierarchy?.any(destination.isSelected) == true
+                                NavigationRailItem(
+                                    icon = { TabIcon(destination, selected) },
+                                    label = { TabLabel(destination, selected) },
+                                    selected = selected,
+                                    onClick = { openTab(destination) },
+                                    colors = NavigationRailItemDefaults.colors(
+                                        selectedIconColor = TextPrimary,
+                                        indicatorColor = Sunlit.copy(alpha = 0.28f),
+                                        selectedTextColor = TextPrimary,
+                                        unselectedIconColor = TextPrimary.copy(alpha = 0.55f),
+                                        unselectedTextColor = TextPrimary.copy(alpha = 0.55f)
+                                    ),
+                                    modifier = Modifier.padding(vertical = 8.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+                    }
                 Box(
                     contentAlignment = Alignment.TopCenter,
                     // The window is not resized for the keyboard, so every screen is padded for it here. The bar's
                     // padding is consumed first, so the keyboard only adds what the bottom bar does not already cover.
                     modifier = Modifier
-                        .fillMaxSize()
+                        .weight(1f)
+                        .fillMaxHeight()
                         .padding(innerPadding)
                         .consumeWindowInsets(innerPadding)
                         .imePadding()
@@ -333,12 +404,12 @@ private fun AppContent() {
                     NavHost(
                         navController = navController,
                         startDestination = CreateScreenRoute,
-                        modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize(),
+                        modifier = Modifier.fillMaxSize(),
                         // Tabs cross-fade; screens opened from a list slide in from the side.
                         enterTransition = { fadeIn(tween(fadeMillis)) },
                         exitTransition = { fadeOut(tween(fadeMillis)) }
                     ) {
-                        composable<CreateScreenRoute> {
+                        tabScreen<CreateScreenRoute>(wide = true) {
                             CreateScreen(
                                 onStartDaily = { id, language -> navController.navigate(StudyScreenRoute.daily(id, language)) },
                                 onReviewCoast = { id, name -> navController.navigate(StudyScreenRoute.coast(id, name)) },
@@ -354,7 +425,7 @@ private fun AppContent() {
                                 onSearch = { navController.navigate(SearchScreenRoute) }
                             )
                         }
-                        composable<MyCoastScreenRoute> {
+                        tabScreen<MyCoastScreenRoute>(wide = true) {
                             MyCoastScreen(
                                 onCoastClick = { id, name ->
                                     navController.navigate(CoastScreenRoute(coastId = id, coastName = name))
@@ -370,7 +441,7 @@ private fun AppContent() {
                         detailScreen<SearchScreenRoute>(reducedMotion) {
                             SearchScreen(onNavigateBack = { navController.popBackStack() })
                         }
-                        detailScreen<CoastScreenRoute>(reducedMotion) {
+                        detailScreen<CoastScreenRoute>(reducedMotion, wide = true) {
                             // CoastViewModel reads the route arguments from its SavedStateHandle.
                             CoastScreen(
                                 onIslandClick = { id, name ->
@@ -396,7 +467,7 @@ private fun AppContent() {
                             // IslandViewModel reads the route arguments from its SavedStateHandle.
                             IslandScreen(onNavigateBack = { navController.popBackStack() })
                         }
-                        composable<SettingsScreenRoute> { entry ->
+                        tabScreen<SettingsScreenRoute>(wide = true) { entry ->
                             SettingsScreen(
                                 onAboutYou = { navController.navigate(AboutYouScreenRoute()) },
                                 focus = entry.toRoute<SettingsScreenRoute>().focus
@@ -420,7 +491,10 @@ private fun AppContent() {
                         }
                     }
                 }
+                }
             }
+          }
+          }
         }
         // Dialogs and effects that belong to no screen. They are inside the providers above, so they get the app's feedback and undo.
         AiSharingPrompt()

@@ -1,5 +1,6 @@
 package com.andreaserick.languagecoast.ui.coast
 
+import com.andreaserick.languagecoast.ui.components.isTwoColumn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -316,7 +317,8 @@ fun CoastScreen(
         // Show nothing while loading to avoid flashing the empty state.
         if (!uiState.isLoading) {
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                // Two topics a row on a phone, three on a tablet on its side.
+                columns = GridCells.Fixed(if (isTwoColumn()) 3 else 2),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(start = ScreenMargin, end = ScreenMargin, top = 12.dp, bottom = 24.dp),

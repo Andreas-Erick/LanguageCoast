@@ -1,5 +1,11 @@
 package com.andreaserick.languagecoast.ui.mycoast
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.key
+import com.andreaserick.languagecoast.ui.components.ReadingColumn
+import com.andreaserick.languagecoast.ui.components.TwoColumns
+import com.andreaserick.languagecoast.ui.components.isTwoColumn
 import com.andreaserick.languagecoast.ui.components.CombProgress
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -158,40 +164,85 @@ fun MyCoastScreen(
             }
         )
 
+        val streakCard: @Composable () -> Unit = {
+            StreakCard(
+                streakCount = uiState.streakCount,
+                studyDays = uiState.studyDays,
+                today = uiState.today,
+                weeklyGoal = uiState.weeklyGoal,
+                islandsThisWeek = uiState.islandsThisWeek,
+                freezeUsedOn = uiState.freezeUsedOn
+            )
+        }
+        val addLanguageButton: @Composable (Modifier) -> Unit = { modifier ->
+            CoastSecondaryButton(
+                onClick = { showNewCoastDialog = true },
+                modifier = modifier
+                    .fillMaxWidth()
+                    .heightIn(min = ButtonHeight)
+            ) {
+                Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                Text("Add a language")
+            }
+        }
+
         when {
             // Show nothing while loading to avoid flashing the empty state.
             uiState.isLoading -> Unit
-            uiState.coasts.isEmpty() -> EmptyState(
-                icon = Icons.Default.Sailing,
-                title = "No languages yet",
-                body = "Add the language you want to learn, and its topics fill up as you go.",
-                action = {
-                    CoastButton(
-                        onClick = { showNewCoastDialog = true },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = ButtonHeight)
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
-                        Text("Add a language")
+            uiState.coasts.isEmpty() -> ReadingColumn {
+                EmptyState(
+                    icon = Icons.Default.Sailing,
+                    title = "No languages yet",
+                    body = "Add the language you want to learn, and its topics fill up as you go.",
+                    action = {
+                        CoastButton(
+                            onClick = { showNewCoastDialog = true },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = ButtonHeight)
+                        ) {
+                            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+                            Text("Add a language")
+                        }
                     }
-                }
-            )
+                )
+            }
+            // On a tablet on its side the week stands on the left and the languages in a column to its right,
+            // so that one language doesn't leave half the screen empty. There are only ever a few of them.
+            isTwoColumn() -> Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = ScreenMargin, end = ScreenMargin, top = 12.dp, bottom = 24.dp)
+            ) {
+                TwoColumns(spacing = 12.dp, first = {
+                    streakCard()
+                    if (uiState.leakyCount > 0) LeakyCard(count = uiState.leakyCount, onClick = onLeakyClick)
+                }, second = {
+                    val today = uiState.today
+                    if (today != null) {
+                        uiState.coasts.forEach { summary ->
+                            key(summary.coast.coastId) {
+                                CoastCard(
+                                    summary = summary,
+                                    level = uiState.levels[summary.coast.coastId],
+                                    today = today,
+                                    onClick = { onCoastClick(summary.coast.coastId, summary.coast.displayName) },
+                                    onDeleteClick = { pendingDeleteId = summary.coast.coastId }
+                                )
+                            }
+                        }
+                    }
+                    if (uiState.availableLanguages.isNotEmpty()) addLanguageButton(Modifier)
+                })
+            }
             else -> LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(start = ScreenMargin, end = ScreenMargin, top = 12.dp, bottom = 24.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
-                item(key = "streak") {
-                    StreakCard(
-                        streakCount = uiState.streakCount,
-                        studyDays = uiState.studyDays,
-                        today = uiState.today,
-                        weeklyGoal = uiState.weeklyGoal,
-                        islandsThisWeek = uiState.islandsThisWeek,
-                        freezeUsedOn = uiState.freezeUsedOn
-                    )
-                }
+                item(key = "streak") { streakCard() }
                 if (uiState.leakyCount > 0) {
                     item(key = "leaky") {
                         LeakyCard(count = uiState.leakyCount, onClick = onLeakyClick, modifier = itemMotion(reducedMotion))
@@ -209,18 +260,7 @@ fun MyCoastScreen(
                     )
                 }
                 if (uiState.availableLanguages.isNotEmpty()) {
-                    item(key = "new-coast") {
-                        CoastSecondaryButton(
-                            onClick = { showNewCoastDialog = true },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = ButtonHeight)
-                                .then(itemMotion(reducedMotion))
-                        ) {
-                            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
-                            Text("Add a language")
-                        }
-                    }
+                    item(key = "new-coast") { addLanguageButton(itemMotion(reducedMotion)) }
                 }
             }
         }
