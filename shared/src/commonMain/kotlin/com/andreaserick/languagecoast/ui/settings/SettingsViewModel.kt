@@ -64,6 +64,8 @@ data class SettingsUiState(
     val huggingFaceTokenSaved: Boolean = false,
     val reminder: ReminderSettings = ReminderSettings(),
     val themeMode: ThemeMode = ThemeMode.Sun,
+    /** The look from before Polyglot Studio; see [SettingsRepository.legacyDesign]. */
+    val legacyDesign: Boolean = false,
     val hapticsEnabled: Boolean = true,
     val soundsEnabled: Boolean = true,
     /** Islands to study per week. */
@@ -191,6 +193,7 @@ class SettingsViewModel(
     /** The look-and-feel and goal preferences. */
     private data class Preferences(
         val themeMode: ThemeMode,
+        val legacyDesign: Boolean,
         val hapticsEnabled: Boolean,
         val soundsEnabled: Boolean,
         val weeklyGoal: Int,
@@ -198,12 +201,12 @@ class SettingsViewModel(
     )
 
     private val preferences = combine(
-        settings.themeMode,
+        combine(settings.themeMode, settings.legacyDesign) { theme, legacy -> ThemeMode.fromKey(theme) to legacy },
         settings.hapticsEnabled,
         settings.soundsEnabled,
         settings.weeklyGoal,
         meteredWarning
-    ) { theme, haptics, sounds, goal, metered -> Preferences(ThemeMode.fromKey(theme), haptics, sounds, goal, metered) }
+    ) { (theme, legacy), haptics, sounds, goal, metered -> Preferences(theme, legacy, haptics, sounds, goal, metered) }
 
     /** The key and model of every cloud provider, and which keys were just saved. */
     private data class CloudProviderState(
@@ -264,6 +267,7 @@ class SettingsViewModel(
             huggingFaceTokenSaved = local.huggingFaceToken.second,
             reminder = reminder,
             themeMode = prefs.themeMode,
+            legacyDesign = prefs.legacyDesign,
             hapticsEnabled = prefs.hapticsEnabled,
             soundsEnabled = prefs.soundsEnabled,
             weeklyGoal = prefs.weeklyGoal,
@@ -334,6 +338,10 @@ class SettingsViewModel(
     }
 
     /** Sets whether the app follows the sun, follows the phone, or is dark or light. */
+    fun setLegacyDesign(enabled: Boolean) {
+        viewModelScope.launch { settings.setLegacyDesign(enabled) }
+    }
+
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch { settings.setThemeMode(mode.key) }
     }

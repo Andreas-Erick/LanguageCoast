@@ -39,6 +39,9 @@ The providers are:
 - **Checking a translation or asking about a card:** the card with its alternatives and note, the language's region, what you type, and the earlier questions and answers in that sheet.
 - **Tapping a word in a sentence:** the word and its sentence, for an explanation.
 - **Practice sheets (Android) and talks:** the cards of that language or topic, with the language's region and your wording choice. A practice sheet also carries the level you have reached on that language's route.
+- **Studio conversations:** the scene (or the topic name you picked), the level, the language's region, your wording choice, and the conversation so far: up to the last 16 lines. "What could I say?" sends the same.
+- **Studio journal:** the entry you wrote, its prompt, the level, the language's region and your wording choice. Entries are kept on your phone and in your backups.
+- **Studio reading:** for a story, the level, the length and theme you chose, the language's region and up to 40 sentences from your cards of that language. For a text you paste, nothing is sent until you tap a word: then the word and its sentence, and the sentence again if you translate or save it.
 - **Check for new models:** only your API key. The same request is made when you save a key, to check that it works. Both are made only for a provider you have allowed.
 
 Everything under About you is optional, so leave out anything you would rather not share with your provider. Cards written from your answers are ordinary cards afterwards. They are sent with later requests like any other card.

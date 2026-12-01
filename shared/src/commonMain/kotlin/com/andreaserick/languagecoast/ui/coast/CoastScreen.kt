@@ -21,7 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -44,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.andreaserick.languagecoast.data.IslandSummary
 import com.andreaserick.languagecoast.data.Level
+import com.andreaserick.languagecoast.data.ROUTE_LEVELS
 import com.andreaserick.languagecoast.data.islandLevels
 import com.andreaserick.languagecoast.ui.theme.SurfaceRaised
 import androidx.compose.material3.LinearProgressIndicator
@@ -59,10 +59,8 @@ import com.andreaserick.languagecoast.ui.components.ButtonCountLabel
 import com.andreaserick.languagecoast.ui.components.CoastButton
 import com.andreaserick.languagecoast.ui.components.ContentCard
 import com.andreaserick.languagecoast.ui.components.IconTile
-import com.andreaserick.languagecoast.ui.components.KeepScreenOn
 import com.andreaserick.languagecoast.ui.components.LocalUndoMessenger
 import com.andreaserick.languagecoast.ui.components.ScreenHeader
-import com.andreaserick.languagecoast.ui.components.TooltipIconButton
 import com.andreaserick.languagecoast.ui.components.ScreenMargin
 import com.andreaserick.languagecoast.ui.components.TileEmoji
 import com.andreaserick.languagecoast.ui.components.lastStudiedLabel
@@ -107,19 +105,14 @@ fun CoastScreen(
     // topics or the ids of its route stops; what it shows is looked up in the state.
     var topicSheet by rememberSaveable { mutableStateOf<List<String>?>(null) }
     var personalSheet by rememberSaveable { mutableStateOf<List<String>?>(null) }
-    var showWorksheet by rememberSaveable { mutableStateOf(false) }
     var showRoute by rememberSaveable { mutableStateOf(false) }
     var showReview by rememberSaveable { mutableStateOf(false) }
     // The id of the island waiting for a yes before it is deleted.
     var pendingDelete by rememberSaveable { mutableStateOf<Int?>(null) }
-    val worksheetFiles = rememberWorksheetFiles()
     // Topics are added and islands written one run at a time, app-wide: a run on another coast holds this one back too.
     val busy = uiState.isBuilding || uiState.import?.isFinished == false || uiState.isBusyAnywhere
     // That run's progress card is on the other coast, so this one has to say why its route waits.
     val busyElsewhere = uiState.isBusyAnywhere && !uiState.isBuilding && uiState.import?.isFinished != false
-
-    // A practice sheet takes minutes and stops when the screen goes dark.
-    if (uiState.worksheet.isCreating) KeepScreenOn()
 
     /** What writing the island behind [stop] would be, or null for a stop that isn't written (a starter topic). */
     fun optionFor(stop: RouteStop): PersonalIslandOption? {
@@ -173,21 +166,6 @@ fun CoastScreen(
         }
     }
 
-    if (showWorksheet) {
-        WorksheetSheet(
-            state = uiState.worksheet,
-            coastLanguage = uiState.coastLanguage,
-            nativeLanguage = uiState.nativeLanguage,
-            islands = uiState.islands,
-            provider = uiState.translationProvider,
-            files = worksheetFiles,
-            onOptionsChange = viewModel::setWorksheetOptions,
-            onCreate = viewModel::createWorksheet,
-            onCancel = viewModel::cancelWorksheet,
-            onStartNew = viewModel::startNewWorksheet,
-            onDismiss = { showWorksheet = false }
-        )
-    }
 
     val route = uiState.route
 
@@ -285,13 +263,7 @@ fun CoastScreen(
         ScreenHeader(
             title = uiState.coastName,
             subtitle = uiState.nativeName,
-            onBack = onNavigateBack,
-            actions = {
-                // A sheet is made from the coast's cards, so a coast without islands has nothing to offer yet.
-                if (uiState.canPrintWorksheets && uiState.islands.isNotEmpty()) {
-                    TooltipIconButton(icon = Icons.Default.PictureAsPdf, label = "Print a practice sheet", onClick = { showWorksheet = true })
-                }
-            }
+            onBack = onNavigateBack
         )
 
         // Above the grid: a lazy grid keeps its first visible item in place, so a card inserted at its top would land out of view.
@@ -329,7 +301,7 @@ fun CoastScreen(
                     item(key = "reached", span = { GridItemSpan(maxLineSpan) }) {
                         LevelReachedCard(
                             level = reached,
-                            next = Level.entries.getOrNull(reached.ordinal + 1),
+                            next = ROUTE_LEVELS.getOrNull(ROUTE_LEVELS.indexOf(reached) + 1),
                             onDismiss = { viewModel.celebrated(reached) },
                             modifier = Modifier.animateItem()
                         )

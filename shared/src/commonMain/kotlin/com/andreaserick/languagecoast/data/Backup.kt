@@ -26,7 +26,9 @@ data class Backup(
     val settings: BackupSettings,
     val coasts: List<BackupCoast>,
     val islands: List<BackupIsland>,
-    val cards: List<BackupCard>
+    val cards: List<BackupCard>,
+    /** The Writing Studio's journal; missing from backups made before it existed. */
+    val journal: List<BackupJournalEntry> = emptyList()
 )
 
 /** The settings in a [Backup]: all of [SettingsRepository] except the API keys. */
@@ -56,6 +58,8 @@ data class BackupSettings(
     /** The day a streak freeze last stood in for a missed day (ISO date). */
     val freezeUsedOn: String? = null,
     val themeMode: String? = null,
+    /** The look from before Polyglot Studio (see [SettingsRepository.legacyDesign]). */
+    val legacyDesign: Boolean = false,
     val hapticsEnabled: Boolean = true,
     val soundsEnabled: Boolean = true,
     /** Starter topics added whole to a coast, as "coastId:topic". */
@@ -110,6 +114,17 @@ data class BackupCard(
     val alternatives: List<String> = emptyList(),
     val note: String? = null,
     val lapses: Int = 0
+)
+
+/** A [JournalEntry], with its correction as the AI provider gave it. */
+@Serializable
+data class BackupJournalEntry(
+    @SerialName("id") val entryId: Int,
+    val coastId: Int,
+    val prompt: String? = null,
+    val text: String,
+    val review: String? = null,
+    val creationDate: Long
 )
 
 /** Why a file can't be restored, in words for the user. */
@@ -218,7 +233,11 @@ fun decodeBackup(text: String): Backup {
             (card.due == null || card.due in MIN_VALID_EPOCH_MILLIS..MAX_VALID_EPOCH_MILLIS) &&
             (card.lastReviewed == null || card.lastReviewed in MIN_VALID_EPOCH_MILLIS..MAX_VALID_EPOCH_MILLIS)
     }
+    val journalValid = backup.journal.all { entry ->
+        entry.coastId in coastIds && entry.creationDate in MIN_VALID_EPOCH_MILLIS..MAX_VALID_EPOCH_MILLIS
+    } && backup.journal.distinctBy { it.entryId }.size == backup.journal.size
     val isComplete = validTimestamp &&
+        journalValid &&
         coastsValid &&
         coastIds.size == backup.coasts.size &&
         // The app keeps one coast per language; two would push each other out while being restored.

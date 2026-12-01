@@ -58,6 +58,7 @@ internal const val FREE_GEMINI_KEY_WARNING =
 /** What a cloud provider is sent, one line each. */
 private val SENT = listOf(
     "The sentences you add, check or ask about, and the words you tap to have them explained.",
+    "In the Studio: your conversation messages, journal entries, and the texts you read.",
     "The language you're learning, your goal and region, and the names of its topics.",
     "Cards you already have, so that new sentences fit them and don't repeat them.",
     "Whether sentences about you are worded as a woman, as a man or neutrally.",

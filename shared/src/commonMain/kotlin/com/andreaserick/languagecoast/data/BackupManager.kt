@@ -6,7 +6,9 @@ import kotlin.time.Clock
 class BackupManager(
     private val flashcards: FlashcardRepository,
     private val settings: SettingsRepository,
-    private val clock: Clock
+    private val clock: Clock,
+    /** The Writing Studio's journal; null leaves it out of backups (as in tests that don't use it). */
+    private val journal: JournalRepository? = null
 ) {
     /** A backup of everything in the app right now. */
     suspend fun createBackup(): Backup {
@@ -16,7 +18,8 @@ class BackupManager(
             settings = settings.backupSettings(),
             coasts = contents.map { it.coast.toBackup() },
             islands = contents.flatMap { it.islands }.map { it.toBackup() },
-            cards = contents.flatMap { it.cards }.map { it.toBackup() }
+            cards = contents.flatMap { it.cards }.map { it.toBackup() },
+            journal = journal?.getAll().orEmpty().map { BackupJournalEntry(it.entryId, it.coastId, it.prompt, it.text, it.review, it.creationDate) }
         )
     }
 
@@ -45,6 +48,8 @@ class BackupManager(
                 )
             }
         )
+        // After the coasts, which the entries belong to; replacing the coasts has already removed the old entries.
+        journal?.replaceAll(backup.journal.map { JournalEntry(it.entryId, it.coastId, it.prompt, it.text, it.review, it.creationDate) })
         settings.restoreSettings(backup.settings)
     }
 }

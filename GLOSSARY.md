@@ -2,6 +2,20 @@
 
 A language-learning app: each language the learner studies is a coast, its vocabulary sits on islands, and the AI provider the learner picks writes practice material from it.
 
+## Studio
+
+**Studio**:
+The tab where a language is used rather than drilled: *Conversation*, *Writing* and *Reading*. Each needs an AI provider, and each saves cards onto an island of its own (Conversations, Journal, Reading).
+_Avoid_: Lab, playground
+
+**Scene**:
+What a conversation role-plays: the situation and who the AI provider plays in it. Built in, one of the learner's topics, or described by the learner.
+_Avoid_: Scenario (in user-facing text), roleplay
+
+**Journal entry**:
+What the learner wrote in the Writing studio, kept with the AI provider's correction of it. The only studio content that is stored and backed up.
+_Avoid_: Essay, post
+
 ## Practice sheets
 
 **Practice sheet**:

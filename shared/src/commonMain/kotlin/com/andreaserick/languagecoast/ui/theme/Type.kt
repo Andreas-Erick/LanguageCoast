@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.andreaserick.languagecoast.resources.Res
+import com.andreaserick.languagecoast.resources.nunito
 import com.andreaserick.languagecoast.resources.onest
 import org.jetbrains.compose.resources.Font
 
@@ -61,3 +62,43 @@ fun coastTypography(): Typography {
 /** Enables tabular numerals (`tnum`) so counters, timers, download progress, and stats never jitter horizontally. */
 val TextStyle.tabular: TextStyle
     get() = copy(fontFeatureSettings = "tnum")
+
+/** Nunito (SIL Open Font License, see docs/licenses), the font from before Polyglot Studio. */
+@Composable
+private fun nunito() = FontFamily(
+    listOf(FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold, FontWeight.ExtraBold).map { weight ->
+        Font(Res.font.nunito, weight = weight, variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)))
+    }
+)
+
+/** The type scale of the legacy design: all in Nunito, rounded and heavy, as the app was before Polyglot Studio. */
+@Composable
+fun legacyTypography(): Typography {
+    val family = nunito()
+
+    fun style(size: Int, lineHeight: Int, weight: FontWeight, letterSpacing: TextUnit = 0.sp) = TextStyle(
+        fontFamily = family,
+        fontSize = size.sp,
+        lineHeight = lineHeight.sp,
+        fontWeight = weight,
+        letterSpacing = letterSpacing
+    )
+
+    return Typography(
+        displayLarge = style(48, 56, FontWeight.ExtraBold, (-0.5).sp),
+        displayMedium = style(40, 48, FontWeight.ExtraBold, (-0.5).sp),
+        displaySmall = style(34, 42, FontWeight.ExtraBold, (-0.3).sp),
+        headlineLarge = style(30, 38, FontWeight.ExtraBold, (-0.3).sp),
+        headlineMedium = style(26, 32, FontWeight.ExtraBold, (-0.3).sp),
+        headlineSmall = style(22, 28, FontWeight.ExtraBold),
+        titleLarge = style(20, 26, FontWeight.ExtraBold),
+        titleMedium = style(17, 23, FontWeight.ExtraBold),
+        titleSmall = style(15, 20, FontWeight.Bold),
+        bodyLarge = style(16, 24, FontWeight.Medium),
+        bodyMedium = style(14, 20, FontWeight.SemiBold),
+        bodySmall = style(13, 18, FontWeight.SemiBold),
+        labelLarge = style(16, 22, FontWeight.ExtraBold),
+        labelMedium = style(14, 20, FontWeight.Bold),
+        labelSmall = style(12, 16, FontWeight.Bold)
+    )
+}

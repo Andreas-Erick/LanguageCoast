@@ -4,6 +4,7 @@ import com.andreaserick.languagecoast.data.AppDatabase
 import com.andreaserick.languagecoast.data.BackupManager
 import com.andreaserick.languagecoast.data.DataStoreSettingsRepository
 import com.andreaserick.languagecoast.data.FlashcardRepository
+import com.andreaserick.languagecoast.data.JournalRepository
 import com.andreaserick.languagecoast.data.CloudTranslator
 import com.andreaserick.languagecoast.data.LocalAiTranslator
 import com.andreaserick.languagecoast.data.ModelLister
@@ -41,7 +42,11 @@ val sharedModule = module {
     /** Settings are stored in Preferences DataStore; API keys are kept in hardware-backed [SecretStore]. */
     single<SettingsRepository> { DataStoreSettingsRepository(get(), get(), get(), get()) }
 
-    factoryOf(::BackupManager)
+    /** The Writing Studio's journal, in the same database. */
+    factory { get<AppDatabase>().journalDao() }
+    single { JournalRepository(get()) }
+
+    factory { BackupManager(get(), get(), get(), get()) }
 
     /** Sentences for the daily session, kept ready in the background, and the starter bank's translation and import. */
     factoryOf(::StarterTranslator)
