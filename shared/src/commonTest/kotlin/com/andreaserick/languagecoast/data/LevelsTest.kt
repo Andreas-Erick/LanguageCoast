@@ -20,7 +20,7 @@ class LevelsTest {
         assertNull(levelOf(PhraseBank.theme("Phone Settings")!!))
         // Every level has topics of its own or islands to write.
         val route = routeFor(emptyList(), emptySet(), emptyMap(), Profile(), emptyMap())
-        assertEquals(listOf(Level.A1, Level.A2, Level.B1), route.levels.map { it.level })
+        assertEquals(Level.entries.toList(), route.levels.map { it.level })
         assertTrue(route.levels.all { it.stops.size >= 10 })
         assertEquals(route.levels.sumOf { it.stops.size }, route.levels.flatMap { it.stops }.distinctBy { it.id }.size)
     }
@@ -36,7 +36,22 @@ class LevelsTest {
         // Nothing is known about the user yet, so the islands about them wait for answers; the B1 themes can be written.
         assertEquals(RouteStop.State.Locked, route.stop(aboutStopId("family"))?.state)
         assertEquals(RouteStop.State.Ready, route.stop(aboutStopId("opinions"))?.state)
-        assertEquals(RouteStop.State.Locked, route.stop(levelUpStopId("family", Level.B1))?.state)
+        // From B1 up the route is everyday situations, not more about the user.
+        assertNull(route.stop(levelUpStopId("family", Level.B1)))
+    }
+
+    @Test
+    fun everyLevelFromB1UpHasEverydayTopicsThatAreNotAboutTheUser() {
+        val route = routeFor(emptyList(), emptySet(), emptyMap(), Profile(), emptyMap())
+
+        for (level in listOf(Level.B1, Level.B2, Level.C1, Level.C2)) {
+            val stops = route.levels.single { it.level == level }.stops
+            assertTrue(stops.size >= 8, "$level has ${stops.size} topics")
+            assertTrue(stops.all { it.kind == RouteStop.Kind.Written && it.state == RouteStop.State.Ready }, "$level")
+        }
+        assertTrue(PersonalIslands.WRITTEN.none { it.isAboutUser || it.profileFields.isNotEmpty() })
+        assertEquals(PersonalIslands.WRITTEN.size, PersonalIslands.WRITTEN.distinctBy { it.id }.size)
+        assertEquals(PersonalIslands.WRITTEN.size, PersonalIslands.WRITTEN.distinctBy { it.name }.size)
     }
 
     @Test
@@ -53,8 +68,6 @@ class LevelsTest {
         assertEquals(0.5f, greetings.progress)
         assertEquals(RouteStop.State.Added, route.stop(aboutStopId("family"))?.state)
         assertEquals(0f, route.stop(aboutStopId("family"))?.progress)
-        // On the coast, the island about the user can now be taken up a level.
-        assertEquals(RouteStop.State.Ready, route.stop(levelUpStopId("family", Level.B1))?.state)
         val a1 = route.levels.first()
         assertEquals(1, a1.onCoast)
         assertEquals(0.5f / a1.stops.size, a1.progress, 0.0001f)

@@ -256,8 +256,36 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
                 }
 
                 SettingsCard(title = "Look & feel", icon = Icons.Default.Palette) {
-                    // Polyglot Studio has one look for now, Aurora, so the theme choice (and the sun section that
-                    // came with following the sun) is hidden; the setting itself is kept for when variants come back.
+                    ToggleRow(
+                        title = "Legacy design",
+                        subtitle = "The look from before Polyglot Studio: the coast colours, the Nunito font and a choice of themes. Switch back any time.",
+                        checked = uiState.legacyDesign,
+                        onCheckedChange = viewModel::setLegacyDesign
+                    )
+                    // The theme choice belongs to the legacy design; Aurora is one look.
+                    if (uiState.legacyDesign) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        FieldLabel("Theme")
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            ThemeMode.entries.forEach { mode ->
+                                FilterChip(
+                                    selected = mode == uiState.themeMode,
+                                    onClick = { viewModel.setThemeMode(mode) },
+                                    label = { Text(mode.label, style = MaterialTheme.typography.labelMedium) },
+                                    colors = coastChipColors(),
+                                    border = coastChipBorder(enabled = true, selected = mode == uiState.themeMode),
+                                    shape = MaterialTheme.shapes.small
+                                )
+                            }
+                        }
+                        if (uiState.themeMode == ThemeMode.Sun) {
+                            SunSection(viewModel)
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
                     ToggleRow(
                         title = "Vibration",
                         subtitle = "A short buzz when a card is flipped or graded.",

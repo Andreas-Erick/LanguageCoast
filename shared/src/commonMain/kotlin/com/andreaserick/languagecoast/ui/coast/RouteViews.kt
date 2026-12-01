@@ -92,8 +92,8 @@ private fun ProgressBar(share: Float, modifier: Modifier = Modifier, bars: Int =
 }
 
 /**
- * The coast's route at a glance, above its islands: the level the user is on and how far, the three levels
- * side by side, and the next island to take, one tap away.
+ * The coast's route at a glance, above its islands: the level the user is on and how far, three levels
+ * around it side by side, and the next island to take, one tap away.
  *
  * @param waiting Cards on the coast that were never studied, to say how long they take at [pace].
  * @param busy Whether islands are being added or written right now, so the next one has to wait.
@@ -183,9 +183,15 @@ internal fun RouteCard(
 @Composable
 internal fun LevelStepper(route: Route, modifier: Modifier = Modifier) {
     val current = route.current.level
+    // Six levels don't fit side by side on a phone, so the stepper shows a window of them: the one before the
+    // current level, the current one and the next, sliding along as the user climbs.
+    val currentIndex = route.levels.indexOfFirst { it.level == current }.coerceAtLeast(0)
+    val start = (currentIndex - 1).coerceIn(0, (route.levels.size - STEPPER_LEVELS).coerceAtLeast(0))
+    val shown = route.levels.drop(start).take(STEPPER_LEVELS)
+    val moreAfter = start + shown.size < route.levels.size
     Column(modifier = modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            route.levels.forEach { level ->
+            shown.forEach { level ->
                 LevelMarker(level = level.level, reached = level.isComplete, current = level.level == current)
                 ProgressBar(
                     share = level.progress,
@@ -193,15 +199,25 @@ internal fun LevelStepper(route: Route, modifier: Modifier = Modifier) {
                     modifier = Modifier.weight(1f).padding(horizontal = 6.dp)
                 )
             }
-            Icon(
-                imageVector = Icons.Default.Flag,
-                contentDescription = null,
-                tint = if (route.levels.all { it.isComplete }) Seafoam else TextSecondary,
-                modifier = Modifier.size(20.dp)
-            )
+            if (moreAfter) {
+                // More levels follow: the next one's name, quietly, where the flag would be.
+                Text(
+                    route.levels[start + shown.size].level.label,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextSecondary,
+                    modifier = Modifier.size(width = 20.dp, height = 16.dp)
+                )
+            } else {
+                Icon(
+                    imageVector = Icons.Default.Flag,
+                    contentDescription = null,
+                    tint = if (route.levels.all { it.isComplete }) Seafoam else TextSecondary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
         }
         Row(modifier = Modifier.fillMaxWidth().padding(top = 6.dp, end = 20.dp)) {
-            route.levels.forEach { level ->
+            shown.forEach { level ->
                 Text(
                     text = if (level.isComplete) "Reached" else "${level.onCoast} of ${level.stops.size} topics",
                     style = MaterialTheme.typography.labelSmall,
@@ -214,6 +230,9 @@ internal fun LevelStepper(route: Route, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/** How many levels [LevelStepper] shows at once. */
+private const val STEPPER_LEVELS = 3
 
 /** A level's marker on the path: its name in a disc, ticked once reached. */
 @Composable
@@ -328,7 +347,7 @@ internal fun RouteSheet(
                 )
                 if (!canWrite) {
                     Text(
-                        text = "Topics about you and all of ${Level.B1.label} are written by an AI model. On-device translation takes you through the starter topics; " +
+                        text = "Topics about you and everything from ${Level.B1.label} up are written by an AI model. On-device translation takes you through the starter topics; " +
                             "for the rest, pick an AI provider under Settings › Translation.",
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(top = 8.dp)

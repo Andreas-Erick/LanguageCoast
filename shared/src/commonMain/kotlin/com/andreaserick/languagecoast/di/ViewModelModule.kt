@@ -12,6 +12,10 @@ import com.andreaserick.languagecoast.ui.settings.CardTransferViewModel
 import com.andreaserick.languagecoast.ui.settings.SettingsViewModel
 import com.andreaserick.languagecoast.ui.recap.RecapViewModel
 import com.andreaserick.languagecoast.ui.study.StudyViewModel
+import com.andreaserick.languagecoast.ui.studio.ConversationViewModel
+import com.andreaserick.languagecoast.ui.studio.ReadingViewModel
+import com.andreaserick.languagecoast.ui.studio.StudioViewModel
+import com.andreaserick.languagecoast.ui.studio.WritingViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
@@ -29,4 +33,8 @@ val viewModelModule = module {
     viewModelOf(::CardTransferViewModel)
     viewModelOf(::SettingsViewModel)
     viewModelOf(::StudyViewModel)
+    viewModelOf(::StudioViewModel)
+    viewModelOf(::ConversationViewModel)
+    viewModelOf(::WritingViewModel)
+    viewModelOf(::ReadingViewModel)
 }

@@ -22,6 +22,29 @@ data class SettingsScreenRoute(val focus: String? = null)
 @Serializable
 data class AboutYouScreenRoute(val islandId: String = "")
 
+/** The Studio tab: conversation, writing and reading in a language. */
+@Serializable
+object StudioScreenRoute
+
+/** A role-play on coast [coastId], pitched at [level] (a [com.andreaserick.languagecoast.data.Level] name). */
+@Serializable
+data class ConversationScreenRoute(val coastId: Int, val level: String)
+
+/** The journal of coast [coastId], pitched at [level]. */
+@Serializable
+data class WritingScreenRoute(val coastId: Int, val level: String)
+
+/** A text to read on coast [coastId], pitched at [level]. */
+@Serializable
+data class ReadingScreenRoute(val coastId: Int, val level: String)
+
+/**
+ * The practice sheets of coast [coastId], opened from the Studio. Named like [CoastScreenRoute]'s arguments,
+ * since the sheet is run by the coast's ViewModel.
+ */
+@Serializable
+data class PracticeSheetScreenRoute(val coastId: Int, val coastName: String)
+
 // Search across all coasts, opened from My Coasts
 @Serializable
 object SearchScreenRoute

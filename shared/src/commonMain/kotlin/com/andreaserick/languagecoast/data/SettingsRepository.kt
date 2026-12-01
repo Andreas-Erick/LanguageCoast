@@ -121,6 +121,11 @@ interface SettingsRepository {
     val sunUsesLocation: Flow<Boolean>
     /** The approximate location last read for Follow the sun, or null; see [SunLocation]. */
     val sunLocation: Flow<SunLocation?>
+    /**
+     * Whether the app shows the look from before Polyglot Studio (the coast palettes, Nunito, the theme choice)
+     * instead of Aurora.
+     */
+    val legacyDesign: Flow<Boolean>
     val hapticsEnabled: Flow<Boolean>
     val soundsEnabled: Flow<Boolean>
     /**
@@ -154,6 +159,7 @@ interface SettingsRepository {
     /** Switching it off also forgets the location. */
     suspend fun setSunUsesLocation(enabled: Boolean)
     suspend fun setSunLocation(location: SunLocation)
+    suspend fun setLegacyDesign(enabled: Boolean)
     suspend fun setHapticsEnabled(enabled: Boolean)
     suspend fun setSoundsEnabled(enabled: Boolean)
 
@@ -393,6 +399,7 @@ class DataStoreSettingsRepository(
         }
     }
 
+    override val legacyDesign: Flow<Boolean> = dataStore.data.map { it[SettingKeys.LEGACY_DESIGN] ?: false }
     override val hapticsEnabled: Flow<Boolean> = dataStore.data.map { it[SettingKeys.HAPTICS_ENABLED] ?: true }
 
     override val soundsEnabled: Flow<Boolean> = dataStore.data.map { it[SettingKeys.SOUNDS_ENABLED] ?: true }
@@ -421,6 +428,7 @@ class DataStoreSettingsRepository(
     override suspend fun setStudyReversed(reversed: Boolean) = set(SettingKeys.STUDY_REVERSED, reversed)
     override suspend fun setWeeklyGoal(islands: Int) = set(SettingKeys.WEEKLY_GOAL, islands)
     override suspend fun setThemeMode(mode: String) = set(SettingKeys.THEME_MODE, mode)
+    override suspend fun setLegacyDesign(enabled: Boolean) = set(SettingKeys.LEGACY_DESIGN, enabled)
     override suspend fun setHapticsEnabled(enabled: Boolean) = set(SettingKeys.HAPTICS_ENABLED, enabled)
     override suspend fun setSoundsEnabled(enabled: Boolean) = set(SettingKeys.SOUNDS_ENABLED, enabled)
     override suspend fun setActiveCoastId(coastId: Int) = set(SettingKeys.ACTIVE_COAST_ID, coastId)

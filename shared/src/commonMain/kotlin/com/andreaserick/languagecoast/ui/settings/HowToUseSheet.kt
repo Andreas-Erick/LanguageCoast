@@ -54,8 +54,8 @@ private val GUIDE = listOf(
         listOfNotNull(
             "Each language you learn gets its own page. Add one under Languages with \"Add a language\".",
             "Inside a language, your cards are grouped into topics, like Travel or Restaurant.",
-            "Every language has a route through the levels A1, A2 and B1. The card at the top of its page shows your level, how far you are and the next topic to take; \"Route\" lists every topic of every level.",
-            "A topic counts as you learn its cards, and a level is reached once 90% of its cards have been studied. The levels follow what A1, A2 and B1 cover; the app doesn't test you.",
+            "Every language has a route through the levels A1 to C2. The card at the top of its page shows your level, how far you are and the next topic to take; \"Route\" lists every topic of every level.",
+            "A topic counts as you learn its cards, and a level is reached once 90% of its cards have been studied. The levels follow what A1 to C2 cover; the app doesn't test you.",
             "A starter topic on the route (Greetings, Numbers, Weather, ...) is added in one tap and translated while the app stays open. A level's \"Add … topics\" button adds all it has left, but a few topics at a time is the better pace.",
             "With an AI provider, a native-speaker check then rewrites anything in a starter topic that people wouldn't really say. The first version stays as an alternative and the note says why.",
             "Blanks like your name, city or job are filled in from About you, or asked for if you left them empty.",
@@ -63,7 +63,7 @@ private val GUIDE = listOf(
             if (localAiAvailable) "Topics about you need an AI provider, cloud or local." else "Topics about you need an AI provider.",
             "\"Look them over\" afterwards lists what was written; untick anything that isn't true. Change an answer later and the topic offers to be written again; cards you have already studied stay.",
             "Under About you, say whether sentences about you are worded as a woman, as a man or neutrally: many languages say \"I'm tired\" differently for each.",
-            "At B1 your AI provider writes topics on what that level asks for (opinions with reasons, telling a story, complaints, what-ifs), and each topic about you can be taken up a level.",
+            "From B1 to C2 your AI provider writes topics on everyday situations anyone meets, at what each level asks for: opinions and complaints at B1, contracts and tricky conversations at B2, formal emails and negotiating at C1, humour and register at C2.",
             "\"Rehearse as a talk\" in a topic's ⋮ menu joins the topic's sentences into about a minute of speech to read aloud, listen to, and then say without looking.",
             ("The PDF icon at the top of a language's page makes a practice sheet: your AI provider writes new sentences to translate, each built from one of that language's cards. " +
                 "Topics whose cards you are forgetting get more of them, and an online AI provider explains words your cards don't have under the sentence. " +

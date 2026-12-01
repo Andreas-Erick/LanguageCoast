@@ -7,7 +7,15 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.delay
 import com.andreaserick.languagecoast.data.SunLocation
 import kotlinx.datetime.TimeZone
 import kotlin.time.Clock
@@ -56,7 +64,7 @@ fun ThemeMode.paletteAt(
  * The "Language Coast" color scheme for [p]. Material components pick their colors from here, so dialogs,
  * sheets, menus and pickers match the app without setting colors on each one.
  */
-private fun colorScheme(p: CoastPalette): ColorScheme {
+private fun colorScheme(p: CoastPalette, legacy: Boolean = false): ColorScheme {
     val base = if (p.isDark) darkColorScheme() else lightColorScheme()
     return base.copy(
         primary = p.sunlit,
@@ -87,12 +95,13 @@ private fun colorScheme(p: CoastPalette): ColorScheme {
         onSurfaceVariant = p.textSecondary,
 
         // Bottom sheets use Low, menus plain, dialogs High, and the time picker's dial Highest.
-        // Sheets, menus and dialogs sit on top of everything, so they get the glass tones made solid.
+        // Sheets, menus and dialogs sit on top of everything, so Aurora gives them its glass tones made solid;
+        // the legacy palettes' tones are solid already.
         surfaceContainerLowest = p.navGround,
-        surfaceContainerLow = p.surfaceCard.compositeOver(p.oceanGround),
-        surfaceContainer = p.surfaceRaised.compositeOver(p.oceanGround),
-        surfaceContainerHigh = p.surfaceCard.compositeOver(p.oceanGround),
-        surfaceContainerHighest = p.surfaceRaised.compositeOver(p.oceanGround),
+        surfaceContainerLow = if (legacy) p.surfaceCard else p.surfaceCard.compositeOver(p.oceanGround),
+        surfaceContainer = if (legacy) p.surfaceRaised else p.surfaceRaised.compositeOver(p.oceanGround),
+        surfaceContainerHigh = if (legacy) p.surfaceCard else p.surfaceCard.compositeOver(p.oceanGround),
+        surfaceContainerHighest = if (legacy) p.surfaceRaised else p.surfaceRaised.compositeOver(p.oceanGround),
 
         outline = p.textSecondary,
         outlineVariant = p.surfaceSelected,
@@ -117,6 +126,19 @@ private val CoastShapes = Shapes(
     extraLarge = RoundedCornerShape(32.dp)
 )
 
+/** The corners of the look from before Polyglot Studio, for [LanguageCoastTheme]'s legacy design. */
+private val LegacyShapes = Shapes(
+    // Material's menus use this one; a plain 4dp corner would look out of place next to everything else.
+    extraSmall = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(12.dp),
+    // Buttons and text fields.
+    medium = RoundedCornerShape(16.dp),
+    // Cards.
+    large = RoundedCornerShape(20.dp),
+    // The flashcard, sheets and dialogs.
+    extraLarge = RoundedCornerShape(24.dp)
+)
+
 /** Translucent, so a chip reads as a step lighter on both the background and a card. */
 internal val ChipContainer: Color get() = palette.chipContainer
 
@@ -127,24 +149,47 @@ internal val ChipContainer: Color get() = palette.chipContainer
  * @param content The Composable content to be themed.
  */
 @Composable
-@Suppress("UNUSED_PARAMETER")
-fun LanguageCoastTheme(mode: ThemeMode = ThemeMode.Sun, location: SunLocation? = null, content: @Composable () -> Unit) {
-    // Polyglot Studio has one look for now, Aurora, whatever the theme setting says. The setting, the
-    // time-of-day palettes and [paletteAt] stay as they are, so they can come back as variants of Aurora.
-    val chosen = AuroraPalette
+fun LanguageCoastTheme(
+    mode: ThemeMode = ThemeMode.Sun,
+    location: SunLocation? = null,
+    legacy: Boolean = false,
+    content: @Composable () -> Unit
+) {
+    val systemDark = isSystemInDarkTheme()
+    // Following the sun (legacy design only), the look moves on by itself: the clock is read again every minute,
+    // which keeps a blend (half an hour to an hour long) moving in steps too small to see.
+    var now by remember { mutableStateOf(Clock.System.now()) }
+    if (legacy && mode == ThemeMode.Sun) {
+        LaunchedEffect(Unit) {
+            while (true) {
+                delay(SKY_TICK_MILLIS)
+                now = Clock.System.now()
+            }
+        }
+    }
+    // Aurora is the look, whatever the theme setting says; the legacy design brings back the theme choice and
+    // its palettes, as they were before Polyglot Studio.
+    val chosen = remember(legacy, mode, systemDark, now, location) {
+        if (legacy) mode.paletteAt(systemDark, now, location = location) else AuroraPalette
+    }
     // The tokens in Color.kt read this. It is set before anything below composes, so the first frame
     // is already in the right palette; a change recomposes whatever read a token.
     if (palette != chosen) palette = chosen
     val reducedMotion = rememberSystemReducedMotion()
-    CompositionLocalProvider(LocalReducedMotion provides reducedMotion) {
+    CompositionLocalProvider(LocalReducedMotion provides reducedMotion, LocalLegacyDesign provides legacy) {
         MaterialTheme(
-            colorScheme = colorScheme(chosen),
-            shapes = CoastShapes,
-            typography = coastTypography(),
+            colorScheme = colorScheme(chosen, legacy),
+            shapes = if (legacy) LegacyShapes else CoastShapes,
+            typography = if (legacy) legacyTypography() else coastTypography(),
             content = content
         )
     }
 }
+
+private const val SKY_TICK_MILLIS = 60_000L
+
+/** Whether the legacy design is showing, for the few places that are drawn differently in it. */
+val LocalLegacyDesign = staticCompositionLocalOf { false }
 
 /** Whether the theme currently showing is dark, for platform chrome such as status bar icons. */
 val isDarkPalette: Boolean get() = palette.isDark

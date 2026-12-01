@@ -65,18 +65,15 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -159,14 +156,13 @@ import com.andreaserick.languagecoast.ui.theme.tabular
 /**
  * The coast's practice sheet, from picking what it should be like to holding the finished PDF: which way
  * to translate, how hard and how many sentences; then the wait while the AI provider writes them; then the
- * file, to download or open.
+ * file, to download or open. Shown as a page of the Studio (see PracticeSheetScreen).
  *
  * @param islands The coast's islands, of which the user picks the ones the sentences are made from.
  * @param files Saves and opens the finished PDF; null leaves those buttons out.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun WorksheetSheet(
+internal fun WorksheetContent(
     state: WorksheetUiState,
     coastLanguage: String,
     nativeLanguage: String,
@@ -177,11 +173,10 @@ internal fun WorksheetSheet(
     onCreate: () -> Unit,
     onCancel: () -> Unit,
     onStartNew: () -> Unit,
-    onDismiss: () -> Unit
+    modifier: Modifier = Modifier
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 // The number of sentences can be typed, and the button under it must stay in reach.
                 .imePadding()
@@ -216,7 +211,6 @@ internal fun WorksheetSheet(
                 )
             }
         }
-    }
 }
 
 /** What the sheet should be like, and the button that has it written. */
@@ -249,7 +243,6 @@ private fun ColumnScope.WorksheetOptionsForm(
         else -> "the ${plural(cardCount, "card")} in the topics you picked"
     }
 
-    Text("Practice sheet", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     SegmentedSwitch(
         options = SheetKind.entries.map { it.label },
         selectedIndex = options.kind.ordinal,

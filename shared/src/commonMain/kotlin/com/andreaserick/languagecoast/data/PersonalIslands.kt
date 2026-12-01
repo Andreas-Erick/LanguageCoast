@@ -304,11 +304,15 @@ object PersonalIslands {
     )
 
     /**
-     * The islands of level B1 that aren't about the user: what a learner must be able to do at that level
-     * (give an opinion with a reason, tell a story, complain politely), which the model writes for anyone.
-     * The islands about the user reach B1 by being written a level up from the same answers.
+     * The islands from B1 to C2, none of them about the user: what a learner must be able to do at each level
+     * (give an opinion with a reason, tell a story, complain politely, hedge, switch register), in situations
+     * anyone meets, which the model writes for anyone. B1's first themes come first, then the rest of
+     * [LevelTopics.kt]: B1's everyday situations, then B2, C1 and C2.
      */
-    val WRITTEN: List<PersonalIsland> = listOf(
+    val WRITTEN: List<PersonalIsland> = B1_THEMES + B1_EVERYDAY_TOPICS + B2_TOPICS + C1_TOPICS + C2_TOPICS
+
+    /** The themes B1 started with. */
+    private val B1_THEMES: List<PersonalIsland> get() = listOf(
         PersonalIsland(
             id = "opinions", name = "Opinions & Reasons", emoji = "💭", level = Level.B1,
             about = "Say what you think and why, agree and disagree.",
@@ -337,7 +341,7 @@ object PersonalIslands {
             id = "teamwork", name = "Work & Meetings", emoji = "🗂️", level = Level.B1,
             about = "Explain your work, ask, propose, agree on deadlines.",
             guidance = "working with others: explaining what they are working on, asking for help or clarification, proposing something, agreeing on deadlines, emails and calls",
-            questions = emptyList(), profileFields = listOf("job")
+            questions = emptyList()
         ),
         PersonalIsland(
             id = "advice", name = "Advice & Suggestions", emoji = "🤝", level = Level.B1,
@@ -412,7 +416,10 @@ fun buildPersonalIslandPrompt(
         }
     } else {
         rules += "- These are the sentences anyone at this level needs for this, said the way the learner would say them in a real conversation: concrete and reusable, a mix of statements, questions and reactions."
-        rules += "- Where a sentence is about the learner, use only what is known about them; do not invent personal facts. Keep the rest general enough to fit anyone's life."
+        rules += "- Keep every sentence general enough to fit anyone's life: no names, jobs, places or other personal facts that only fit one person."
+        if (level >= Level.B2) {
+            rules += "- Build each sentence around a concrete moment in that situation, the kind that really comes up, and use the register it calls for (casual, neutral or formal). Use the idioms and structures typical of level ${level.label} wherever they fit naturally."
+        }
         rules += "- Write $count sentences that are all different in what they do. Never repeat a sentence or say the same thing twice."
     }
     rules += "- The $targetLanguage must be what a native speaker would really say, not a word-for-word copy of the $nativeLanguage, with the punctuation and capitalization of $targetLanguage."

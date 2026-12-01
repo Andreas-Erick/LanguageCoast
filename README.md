@@ -192,11 +192,20 @@ open iosApp.xcodeproj
   dict.cc lookups, *Check translation* and *Ask about this
   card*.
 - **Route:** A1 to B1 in each language, personal topics
-  from *About you*, spoken talks, and practice sheet PDFs
+  from *About you*, and spoken talks.
+- **Studio:** use the language, not only drill it, at any
+  level from A1 to C2. *Conversation* role-plays a scene
+  (a café, a doctor, a salary negotiation, your own
+  topics) at your level and corrects each message;
+  *Writing* keeps a journal the AI corrects, with each
+  mistake one tap from a card; *Reading* writes a story
+  from words you know, or takes a pasted text, and
+  explains any word you tap; *Practice sheets* print PDFs
   weighted toward cards you keep forgetting (Android).
+  Nothing is read aloud.
 - **Your data:** JSON backup and restore (keys left out),
   Anki `.apkg`/`.colpkg` and CSV import, and Anki, CSV and
-  Markdown export.
+  Markdown export. Backups include the Studio journal.
 - **30 languages:** the 28 on dict.cc, plus Japanese and
   Korean.
 
@@ -224,9 +233,12 @@ open iosApp.xcodeproj
 ## Look and accessibility
 
 - **Aurora** is the look: a near-black ground, rose and
-  amber accents, and frosted-glass cards. The earlier looks
-  (Follow the sun, Classic, Dark, Light) are still in the
-  code but not offered for now.
+  amber accents, and frosted-glass cards.
+- **Legacy design** (Settings › Look & feel) switches back
+  to the look from before Polyglot Studio: the coast
+  palettes (Follow the sun, Like the phone, Classic, Dark,
+  Light), Nunito and the old corners. Screen layouts stay
+  the same in both.
 - The earlier palettes' text contrast is checked by a test
   (`SkyClockTest`). Aurora's rose text is 7.9:1 on the
   ground and 6.9:1 on glass, but no test covers Aurora yet.

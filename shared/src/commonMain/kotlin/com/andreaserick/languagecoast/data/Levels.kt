@@ -27,6 +27,24 @@ enum class Level(val title: String, val can: String, val writing: String) {
         "Tell stories, give opinions with reasons and deal with problems.",
         "connected sentences of about 8 to 18 words that give reasons (because, so, although), order events (when, while, before, after) and set conditions (if), " +
             "with the past and perfect tenses, comparisons and opinions. Everyday vocabulary, a step richer than a beginner's"
+    ),
+    B2(
+        "Upper intermediate",
+        "Discuss most topics fluently, argue a point and follow complex texts.",
+        "fluent, well-linked sentences of varied length with the full range of tenses, the passive, reported speech and conditionals, " +
+            "idiomatic everyday phrases and topic vocabulary (work, society, media), and opinions argued with pros and cons"
+    ),
+    C1(
+        "Advanced",
+        "Express yourself precisely and flexibly, at work and in study.",
+        "natural, nuanced prose with complex sentences, subtle connectors (nevertheless, whereas, given that), idioms and collocations, " +
+            "a register that fits the situation, and precise, less common vocabulary"
+    ),
+    C2(
+        "Proficient",
+        "Understand almost everything and say it as a native speaker would.",
+        "the language of an educated native speaker: rich idiom, irony and humour where they fit, fine shades of meaning, " +
+            "any register from slang to formal, and no simplification at all"
     );
 
     /** "A2". */
@@ -129,6 +147,12 @@ data class RouteLevel(val level: Level, val stops: List<RouteStop>) {
     val isComplete: Boolean get() = progress >= LEVEL_DONE
 }
 
+/**
+ * The levels a coast's route climbs through: all of them. A1 and A2 are starter topics and topics about the
+ * user; from B1 to C2 they are everyday situations the AI provider writes for anyone (see [PersonalIslands.WRITTEN]).
+ */
+val ROUTE_LEVELS: List<Level> = Level.entries.toList()
+
 /** A level counts as reached once this share of it is studied; the last cards of a level shouldn't hold up the next. */
 const val LEVEL_DONE = 0.9f
 
@@ -193,22 +217,9 @@ fun routeFor(
             state, if (onCoast) cards else 0, if (onCoast) learned else 0
         )
     }
-    // An island about the user can be taken up to B1 once it is on the coast: the same answers, said with more to them.
-    for (island in PersonalIslands.ALL.filter { it.level < Level.B1 }) {
-        val base = built[island.id]?.takeIf { island.name in byName }
-        val raised = built[builtKey(island.id, Level.B1)]?.takeIf { island.name in byName }
-        val (cards, learned) = counts(island.name)
-        stops += RouteStop(
-            levelUpStopId(island.id, Level.B1), island.name, island.emoji, Level.B1, RouteStop.Kind.LevelUp,
-            when {
-                raised != null -> RouteStop.State.Added
-                base != null -> RouteStop.State.Ready
-                else -> RouteStop.State.Locked
-            },
-            if (raised != null) cards else 0, if (raised != null) learned else 0
-        )
-    }
-    return Route(Level.entries.map { level -> RouteLevel(level, stops.filter { it.level == level }) })
+    // From B1 up the route asks for everyday situations, not for more about the user: islands about them stay at
+    // their own level. (Islands taken up a level before this stay on the coast as they are.)
+    return Route(ROUTE_LEVELS.map { level -> RouteLevel(level, stops.filter { it.level == level }) })
 }
 
 /** The part of [personalIslandKey] after the coast for an island written at [level]; its own level has no suffix. */

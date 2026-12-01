@@ -371,7 +371,8 @@ class PersonalIslandBuilderTest {
         assertEquals(RouteStop.State.Added, pets.state)
         assertEquals(1, pets.cards)
         assertEquals(0, pets.learned)
-        assertEquals(RouteStop.State.Ready, viewModel.uiState.value.route!!.stop(levelUpStopId("pets", Level.B1))?.state)
+        // Islands about the user stay at their own level; B1 and up are everyday situations.
+        assertEquals(null, viewModel.uiState.value.route!!.stop(levelUpStopId("pets", Level.B1)))
         assertEquals(listOf("Your pets: kind, name, age" to "a cat called Milo"), viewModel.uiState.value.islandFacts["pets"])
     }
 

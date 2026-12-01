@@ -16,10 +16,10 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.runBlocking
 import kotlin.time.Clock
 
-/** The app's Room database: coasts, their islands, and the islands' flashcards. */
+/** The app's Room database: coasts, their islands, the islands' flashcards, and the Writing Studio's journal. */
 @Database(
-    entities = [Coast::class, LanguageIsland::class, Flashcard::class, SuggestedSentence::class],
-    version = 10
+    entities = [Coast::class, LanguageIsland::class, Flashcard::class, SuggestedSentence::class, JournalEntry::class],
+    version = 11
 )
 @TypeConverters(Converters::class)
 @ConstructedBy(AppDatabaseConstructor::class)
@@ -27,6 +27,9 @@ abstract class AppDatabase : RoomDatabase() {
 
     /** The single DAO for all tables. */
     abstract fun languageCoastDao(): LanguageCoastDao
+
+    /** The Writing Studio's journal. */
+    abstract fun journalDao(): JournalDao
 
     companion object {
         const val NAME = "language_coast_database"
@@ -144,6 +147,17 @@ abstract class AppDatabase : RoomDatabase() {
                 connection.execSQL("ALTER TABLE `suggested_sentences` ADD COLUMN `note` TEXT")
             }
         }
+        /** v11 adds the Writing Studio's journal; there are no entries yet. */
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `journal_entries` (`entryId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`coastId` INTEGER NOT NULL, `prompt` TEXT, `text` TEXT NOT NULL, `review` TEXT, `creationDate` INTEGER NOT NULL, " +
+                        "FOREIGN KEY(`coastId`) REFERENCES `coasts`(`coastId`) ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_journal_entries_coastId` ON `journal_entries` (`coastId`)")
+            }
+        }
     }
 }
 
@@ -169,7 +183,8 @@ fun buildAppDatabase(builder: RoomDatabase.Builder<AppDatabase>, settings: DataS
             AppDatabase.MIGRATION_6_7,
             AppDatabase.MIGRATION_7_8,
             AppDatabase.MIGRATION_8_9,
-            AppDatabase.MIGRATION_9_10
+            AppDatabase.MIGRATION_9_10,
+            AppDatabase.MIGRATION_10_11
         )
         .setQueryCoroutineContext(Dispatchers.IO)
         .build()

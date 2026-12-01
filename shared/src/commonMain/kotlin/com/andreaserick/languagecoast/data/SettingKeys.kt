@@ -87,6 +87,7 @@ internal object SettingKeys {
     val STUDY_REVERSED = backedUp(booleanPreferencesKey("study_reversed"), { copy(studyReversed = it ?: false) }) { it.studyReversed }
     val WEEKLY_GOAL = backedUp(intPreferencesKey("weekly_goal"), { copy(weeklyGoal = it) }) { it.weeklyGoal }
     val THEME_MODE = backedUp(stringPreferencesKey("theme_mode"), { copy(themeMode = it) }) { it.themeMode }
+    val LEGACY_DESIGN = backedUp(booleanPreferencesKey("legacy_design"), { copy(legacyDesign = it ?: false) }) { it.legacyDesign }
     val HAPTICS_ENABLED = backedUp(booleanPreferencesKey("haptics_enabled"), { copy(hapticsEnabled = it ?: true) }) { it.hapticsEnabled }
     val SOUNDS_ENABLED = backedUp(booleanPreferencesKey("sounds_enabled"), { copy(soundsEnabled = it ?: true) }) { it.soundsEnabled }
 

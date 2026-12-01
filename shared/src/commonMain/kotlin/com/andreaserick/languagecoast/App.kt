@@ -42,6 +42,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.HistoryEdu
+import androidx.compose.material.icons.outlined.HistoryEdu
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.WbSunny
@@ -104,6 +106,17 @@ import com.andreaserick.languagecoast.navigation.MyCoastScreenRoute
 import com.andreaserick.languagecoast.navigation.SearchScreenRoute
 import com.andreaserick.languagecoast.navigation.SettingsScreenRoute
 import com.andreaserick.languagecoast.navigation.StudyScreenRoute
+import com.andreaserick.languagecoast.navigation.StudioScreenRoute
+import com.andreaserick.languagecoast.navigation.ConversationScreenRoute
+import com.andreaserick.languagecoast.navigation.WritingScreenRoute
+import com.andreaserick.languagecoast.navigation.ReadingScreenRoute
+import com.andreaserick.languagecoast.navigation.PracticeSheetScreenRoute
+import com.andreaserick.languagecoast.ui.studio.PracticeSheetScreen
+import com.andreaserick.languagecoast.ui.studio.ConversationScreen
+import com.andreaserick.languagecoast.ui.studio.ReadingScreen
+import com.andreaserick.languagecoast.ui.studio.Studio
+import com.andreaserick.languagecoast.ui.studio.StudioScreen
+import com.andreaserick.languagecoast.ui.studio.WritingScreen
 import com.andreaserick.languagecoast.ui.about.AboutYouScreen
 import com.andreaserick.languagecoast.ui.coast.CoastScreen
 import com.andreaserick.languagecoast.ui.components.CoastSnackbar
@@ -148,6 +161,16 @@ private val topLevelDestinations = listOf(
         selectedIcon = Icons.Filled.Language,
         unselectedIcon = Icons.Outlined.Language
     ) { it.hasRoute<MyCoastScreenRoute>() || it.hasRoute<CoastScreenRoute>() || it.hasRoute<RecapScreenRoute>() },
+    // A studio is only opened from the Studio tab, so it keeps that tab selected.
+    TopLevelDestination(
+        route = StudioScreenRoute,
+        label = "Studio",
+        selectedIcon = Icons.Filled.HistoryEdu,
+        unselectedIcon = Icons.Outlined.HistoryEdu
+    ) {
+        it.hasRoute<StudioScreenRoute>() || it.hasRoute<ConversationScreenRoute>() || it.hasRoute<WritingScreenRoute>() ||
+            it.hasRoute<ReadingScreenRoute>() || it.hasRoute<PracticeSheetScreenRoute>()
+    },
     TopLevelDestination(
         route = SettingsScreenRoute(),
         label = "Settings",
@@ -248,10 +271,11 @@ fun LanguageCoastApp() {
     val themeMode by settings.themeMode.collectAsState(initial = SettingsDefaults.THEME_MODE)
     val sunUsesLocation by settings.sunUsesLocation.collectAsState(initial = false)
     val sunLocation by settings.sunLocation.collectAsState(initial = null)
+    val legacyDesign by settings.legacyDesign.collectAsState(initial = false)
     val mode = ThemeMode.fromKey(themeMode)
     // The location is read again each time the app comes to the front, but only while it is being used.
-    SunLocationUpdates(active = mode == ThemeMode.Sun && sunUsesLocation)
-    LanguageCoastTheme(mode = mode, location = sunLocation.takeIf { sunUsesLocation }) {
+    SunLocationUpdates(active = legacyDesign && mode == ThemeMode.Sun && sunUsesLocation)
+    LanguageCoastTheme(mode = mode, location = sunLocation.takeIf { sunUsesLocation }, legacy = legacyDesign) {
         // The interface is English only, so it is laid out left to right on every phone. Without this, a phone
         // set to Arabic or Hebrew mirrors the screens and puts the words of a card in reverse order.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -466,6 +490,46 @@ private fun AppContent() {
                         detailScreen<IslandScreenRoute>(reducedMotion) {
                             // IslandViewModel reads the route arguments from its SavedStateHandle.
                             IslandScreen(onNavigateBack = { navController.popBackStack() })
+                        }
+                        tabScreen<StudioScreenRoute>(wide = false) {
+                            StudioScreen(
+                                onOpen = { studio, coastId, coastName, level ->
+                                    navController.navigate(
+                                        when (studio) {
+                                            Studio.Conversation -> ConversationScreenRoute(coastId, level.name)
+                                            Studio.Writing -> WritingScreenRoute(coastId, level.name)
+                                            Studio.Reading -> ReadingScreenRoute(coastId, level.name)
+                                            Studio.PracticeSheets -> PracticeSheetScreenRoute(coastId, coastName)
+                                        }
+                                    )
+                                },
+                                onOpenSettings = {
+                                    navController.navigate(SettingsScreenRoute()) {
+                                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onAddLanguage = {
+                                    navController.navigate(CreateScreenRoute) {
+                                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            )
+                        }
+                        // The studios read their route arguments from their SavedStateHandle.
+                        detailScreen<ConversationScreenRoute>(reducedMotion) {
+                            ConversationScreen(onNavigateBack = { navController.popBackStack() })
+                        }
+                        detailScreen<WritingScreenRoute>(reducedMotion) {
+                            WritingScreen(onNavigateBack = { navController.popBackStack() })
+                        }
+                        detailScreen<ReadingScreenRoute>(reducedMotion) {
+                            ReadingScreen(onNavigateBack = { navController.popBackStack() })
+                        }
+                        detailScreen<PracticeSheetScreenRoute>(reducedMotion) {
+                            PracticeSheetScreen(onNavigateBack = { navController.popBackStack() })
                         }
                         tabScreen<SettingsScreenRoute>(wide = true) { entry ->
                             SettingsScreen(

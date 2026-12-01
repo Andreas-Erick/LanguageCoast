@@ -2,6 +2,7 @@ package com.andreaserick.languagecoast.data
 
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 import kotlin.test.Test
 
 class BackupTest {
@@ -92,5 +93,21 @@ class BackupTest {
         val doubled = backup.copy(coasts = backup.coasts + BackupCoast(2, "German", 150))
 
         assertFailsWith<BackupException> { decodeBackup(encodeBackup(doubled)) }
+    }
+
+    @Test
+    fun theJournalReadsBackAndOlderBackupsHaveNone() {
+        val withJournal = backup.copy(journal = listOf(BackupJournalEntry(5, coastId = 1, prompt = "Your day", text = "Ich bin müde.", review = "CORRECTED: Ich bin müde.", creationDate = 600)))
+        assertEquals(withJournal, decodeBackup(encodeBackup(withJournal)))
+        // A backup from before the journal existed has no "journal" field.
+        val older = encodeBackup(backup).replace(",\"journal\":[]", "")
+        assertTrue("journal" !in older)
+        assertEquals(backup, decodeBackup(older))
+    }
+
+    @Test
+    fun aJournalEntryWithoutItsCoastIsRefused() {
+        val orphan = backup.copy(journal = listOf(BackupJournalEntry(5, coastId = 99, text = "Hallo", creationDate = 600)))
+        assertFailsWith<BackupException> { decodeBackup(encodeBackup(orphan)) }
     }
 }

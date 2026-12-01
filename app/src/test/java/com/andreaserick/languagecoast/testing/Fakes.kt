@@ -383,6 +383,7 @@ class FakeSettingsRepository : SettingsRepository {
     override val sunUsesLocation = MutableStateFlow(false)
     override val sunLocation = MutableStateFlow<SunLocation?>(null)
     override val huggingFaceToken = MutableStateFlow("")
+    override val legacyDesign = MutableStateFlow(false)
     override val hapticsEnabled = MutableStateFlow(true)
     override val soundsEnabled = MutableStateFlow(true)
 
@@ -460,6 +461,7 @@ class FakeSettingsRepository : SettingsRepository {
     }
     override suspend fun setHuggingFaceToken(token: String) { huggingFaceToken.value = token }
     override suspend fun migrateLegacySecrets() = Unit
+    override suspend fun setLegacyDesign(enabled: Boolean) { legacyDesign.value = enabled }
     override suspend fun setHapticsEnabled(enabled: Boolean) { hapticsEnabled.value = enabled }
     override suspend fun setSoundsEnabled(enabled: Boolean) { soundsEnabled.value = enabled }
 
