@@ -45,6 +45,8 @@ data class BackupSettings(
     val groqModel: String? = null,
     val deepSeekModel: String? = null,
     val streakCount: Int = 0,
+    /** The longest streak ever reached, which sets the rank (0 in backups from before ranks). */
+    val bestStreak: Int = 0,
     /** The day of the last study session (ISO, e.g. "2026-10-11"), which the streak counts from. */
     val lastStudyDate: String? = null,
     /** Days with a completed study session (ISO dates). */
@@ -147,6 +149,7 @@ fun encodeBackup(backup: Backup): String = backupJson.encodeToString(Backup.seri
 internal fun BackupSettings.isReadable(): Boolean =
     // A hundred years of days: more than that is not a streak anyone studied.
     streakCount in 0..36_500 &&
+        bestStreak in 0..36_500 &&
         (weeklyGoal == null || weeklyGoal in 1..365) &&
         (lastStudyDate == null || parseDateOrNull(lastStudyDate) != null) &&
         (freezeUsedOn == null || parseDateOrNull(freezeUsedOn) != null) &&
@@ -199,17 +202,17 @@ internal fun isJsonNestingSafe(text: String, maxDepth: Int = MAX_JSON_NESTING_DE
  */
 fun decodeBackup(text: String): Backup {
     val clean = text.removePrefix("\uFEFF")
-    if (!isJsonNestingSafe(clean)) throw BackupException("That file isn't a Polyglot Studio backup.")
+    if (!isJsonNestingSafe(clean)) throw BackupException("That file isn't a Polyglot Forge backup.")
     val backup = try {
         backupJson.decodeFromString(Backup.serializer(), clean)
     } catch (e: SerializationException) {
-        throw BackupException("That file isn't a Polyglot Studio backup.")
+        throw BackupException("That file isn't a Polyglot Forge backup.")
     } catch (e: IllegalArgumentException) {
-        throw BackupException("That file isn't a Polyglot Studio backup.")
+        throw BackupException("That file isn't a Polyglot Forge backup.")
     }
-    if (backup.format != BACKUP_FORMAT) throw BackupException("That file isn't a Polyglot Studio backup.")
-    if (backup.version < 1) throw BackupException("That file isn't a Polyglot Studio backup.")
-    if (backup.version > BACKUP_VERSION) throw BackupException("This backup is from a newer version of Polyglot Studio. Update the app first.")
+    if (backup.format != BACKUP_FORMAT) throw BackupException("That file isn't a Polyglot Forge backup.")
+    if (backup.version < 1) throw BackupException("That file isn't a Polyglot Forge backup.")
+    if (backup.version > BACKUP_VERSION) throw BackupException("This backup is from a newer version of Polyglot Forge. Update the app first.")
 
     val coastIds = backup.coasts.mapTo(HashSet()) { it.coastId }
     val islandIds = backup.islands.mapTo(HashSet()) { it.islandId }

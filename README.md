@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/logo.png" alt="Polyglot Studio logo" width="112" />
+  <img src="docs/logo.png" alt="Polyglot Forge logo" width="112" />
 </p>
 
-<h1 align="center">Polyglot Studio</h1>
+<h1 align="center">Polyglot Forge</h1>
 
 <p align="center">
   A spaced-repetition app for learning languages from whole

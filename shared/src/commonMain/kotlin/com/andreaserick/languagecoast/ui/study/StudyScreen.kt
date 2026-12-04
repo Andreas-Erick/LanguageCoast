@@ -72,6 +72,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -183,6 +184,8 @@ fun StudyScreen(
     viewModel: StudyViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // A new rank, reached by the session just finished: celebrated before the end screen.
+    val rankUp by viewModel.rankUp.collectAsStateWithLifecycle()
     var showPaceSheet by rememberSaveable { mutableStateOf(false) }
     if (showPaceSheet) {
         PaceSheet(pace = uiState.pace, waiting = uiState.newWaiting, onPick = viewModel::setPace, onDismiss = { showPaceSheet = false })
@@ -287,6 +290,10 @@ fun StudyScreen(
                 nextDueInDays = uiState.nextDueInDays,
                 onPracticeAll = viewModel::practiceAll,
                 onBack = onNavigateBack
+            )
+            uiState.isSessionComplete && rankUp != null -> com.andreaserick.languagecoast.ui.components.RankUpView(
+                rank = rankUp!!,
+                onDismiss = viewModel::dismissRankUp
             )
             uiState.isSessionComplete -> SessionCompleteView(
                 scope = uiState.scope,
@@ -923,7 +930,8 @@ internal fun GradeButtons(intervals: Map<Grade, Int>, onGrade: (Grade) -> Unit) 
                         Text(
                             it,
                             style = labelStyle,
-                            color = TextSecondary,
+                            // On Good's solid accent, a quieter shade of its own label colour; elsewhere the usual grey.
+                            color = if (isGood) LocalContentColor.current.copy(alpha = 0.8f) else TextSecondary,
                             maxLines = 1,
                             // Shrinks with a large font size too, so the row stays as high as "Show answer".
                             autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = labelStyle.fontSize)

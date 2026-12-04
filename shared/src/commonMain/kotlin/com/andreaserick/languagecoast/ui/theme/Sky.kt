@@ -1,6 +1,7 @@
 package com.andreaserick.languagecoast.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import com.andreaserick.languagecoast.data.SunLocation
@@ -214,9 +215,30 @@ private fun mix(a: CoastPalette, b: CoastPalette, backgroundT: Float, textT: Flo
         isDark = if (textT < 0.5f) a.isDark else b.isDark,
         stars = a.stars + (b.stars - a.stars) * backgroundT,
         glow = bg { glowColor },
-        starColor = bg { starColor }
+        starColor = bg { starColor },
+        ridgeBack = lerpSpecified(a.ridgeBack, b.ridgeBack, backgroundT),
+        ridgeFront = lerpSpecified(a.ridgeFront, b.ridgeFront, backgroundT),
+        aurora = a.aurora + (b.aurora - a.aurora) * backgroundT
     )
 }
+
+/** [a] blended into [b]; when only one is specified, that one, and when neither is, still unspecified. */
+private fun lerpSpecified(a: Color, b: Color, t: Float): Color = when {
+    a.isSpecified && b.isSpecified -> lerp(a, b, t)
+    a.isSpecified -> a
+    else -> b
+}
+
+/** The Nordic look for [this] part of the day: Snow while the sun is up, Polar night from sunset to sunrise. */
+val SkyPhase.nordicPalette: CoastPalette
+    get() = when (this) {
+        SkyPhase.Night, SkyPhase.Sunset -> PolarNightPalette
+        SkyPhase.Sunrise, SkyPhase.Midday, SkyPhase.Evening -> SnowPalette
+    }
+
+/** The Nordic look of this sky: Snow or Polar night, or one turning into the other around sunrise and sunset. */
+val Sky.nordicPalette: CoastPalette
+    get() = blend(from.nordicPalette, to.nordicPalette, fraction)
 
 /** The contrast every text colour needs on every surface, and text on the accent and success fills. */
 internal const val MIN_CONTRAST = 4.5f

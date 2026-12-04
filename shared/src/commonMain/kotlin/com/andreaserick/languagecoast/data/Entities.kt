@@ -36,7 +36,7 @@ data class Coast(
 ) {
     /**
      * The name the app shows for this language: just the language, "German". (It was "German Coast" before
-     * the app became Polyglot Studio; nothing stores it, so no data changes with it.)
+     * the app became Polyglot Forge; nothing stores it, so no data changes with it.)
      */
     val displayName: String get() = language
 }

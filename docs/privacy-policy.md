@@ -1,8 +1,8 @@
 # Privacy policy
 
-*Polyglot Studio · Last updated November 29, 2026*
+*Polyglot Forge · Last updated November 29, 2026*
 
-Polyglot Studio is a flashcard app for learning languages, made by Andreas Erick. This policy explains what happens to your data when you use it on Android or iPhone.
+Polyglot Forge is a flashcard app for learning languages, made by Andreas Erick. This policy explains what happens to your data when you use it on Android or iPhone.
 
 **In short:** there is no account and no advertising, and the app has no server of its own, so the developer receives nothing from it. Your cards are stored on your phone. If you choose a cloud AI provider (Google Gemini, OpenAI, Anthropic, Groq, DeepSeek or OpenRouter), the app sends that provider the text a feature needs, straight from your phone and under your own API key. It asks your permission first, once for each provider. Not every request starts with a tap: while the app is open, it has new sentences prepared for Today. On Android, the built-in translator and the photo text reader (Google ML Kit) send Google diagnostic data but not your text, and Local AI downloads its model from Hugging Face.
 

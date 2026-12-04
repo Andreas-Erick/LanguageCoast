@@ -95,7 +95,7 @@ class CardTransferViewModel(
     fun exportFileName(coastId: Int?, format: ExportFormat): String {
         val language = uiState.value.coasts.firstOrNull { it.coastId == coastId }?.language
         val suffix = language?.let { "-" + it.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-') }.orEmpty()
-        return "polyglot-studio$suffix.${format.extension}"
+        return "polyglot-forge$suffix.${format.extension}"
     }
 
     /*

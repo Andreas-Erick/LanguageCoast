@@ -102,6 +102,8 @@ import com.andreaserick.languagecoast.ui.theme.SurfaceRaised
 import com.andreaserick.languagecoast.ui.theme.TextPrimary
 import com.andreaserick.languagecoast.ui.theme.TextSecondary
 import com.andreaserick.languagecoast.ui.theme.ThemeMode
+import com.andreaserick.languagecoast.ui.theme.nordicLabel
+import com.andreaserick.languagecoast.ui.theme.nordicPalette
 import com.andreaserick.languagecoast.ui.theme.rememberSunLocationAccess
 import com.andreaserick.languagecoast.ui.theme.sunLocationAvailable
 import com.andreaserick.languagecoast.ui.theme.tabular
@@ -258,12 +260,14 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
                 SettingsCard(title = "Look & feel", icon = Icons.Default.Palette) {
                     ToggleRow(
                         title = "Legacy design",
-                        subtitle = "The look from before Polyglot Studio: the coast colours, the Nunito font and a choice of themes. Switch back any time.",
+                        subtitle = "The original look: the coast colours, the Nunito font and a choice of themes. Switch back any time.",
                         checked = uiState.legacyDesign,
                         onCheckedChange = viewModel::setLegacyDesign
                     )
-                    // The theme choice belongs to the legacy design; Aurora is one look.
-                    if (uiState.legacyDesign) {
+                    // Both designs have a theme choice: the legacy one its five looks, the Nordic one Snow and
+                    // Polar night (Classic belongs to the legacy design, so it isn't offered there).
+                    run {
+                        val legacy = uiState.legacyDesign
                         Spacer(modifier = Modifier.height(10.dp))
                         FieldLabel("Theme")
                         FlowRow(
@@ -271,10 +275,11 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             ThemeMode.entries.forEach { mode ->
+                                val label = if (legacy) mode.label else mode.nordicLabel ?: return@forEach
                                 FilterChip(
                                     selected = mode == uiState.themeMode,
                                     onClick = { viewModel.setThemeMode(mode) },
-                                    label = { Text(mode.label, style = MaterialTheme.typography.labelMedium) },
+                                    label = { Text(label, style = MaterialTheme.typography.labelMedium) },
                                     colors = coastChipColors(),
                                     border = coastChipBorder(enabled = true, selected = mode == uiState.themeMode),
                                     shape = MaterialTheme.shapes.small
@@ -282,7 +287,7 @@ fun SettingsScreen(onAboutYou: () -> Unit, focus: String? = null, viewModel: Set
                             }
                         }
                         if (uiState.themeMode == ThemeMode.Sun) {
-                            SunSection(viewModel)
+                            SunSection(viewModel, legacy)
                         }
                     }
                     Spacer(modifier = Modifier.height(10.dp))
@@ -415,7 +420,7 @@ private fun AboutSection(onShowLicences: () -> Unit) {
     val openLink = rememberOpenLink()
     val sendFeedback = rememberSendFeedback()
     val messenger = LocalUndoMessenger.current
-    Text("Polyglot Studio $version", color = TextPrimary, style = MaterialTheme.typography.titleSmall)
+    Text("Polyglot Forge $version", color = TextPrimary, style = MaterialTheme.typography.titleSmall)
     Hint(
         "Online AI by Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek and OpenRouter, each with your own key." +
             (if (localAiAvailable) " Local AI runs with Google LiteRT-LM." else "") +
@@ -425,7 +430,7 @@ private fun AboutSection(onShowLicences: () -> Unit) {
     Spacer(modifier = Modifier.height(4.dp))
     // Only the version and the platform go along: the message may end up on the public issue tracker.
     SettingsLink("Send feedback or report a problem") {
-        val opened = sendFeedback("Polyglot Studio feedback", "\n\n\n" + "Polyglot Studio $version".trim() + " on $platformName")
+        val opened = sendFeedback("Polyglot Forge feedback", "\n\n\n" + "Polyglot Forge $version".trim() + " on $platformName")
         if (!opened) messenger.showMessage("Nothing on this phone can open that link.")
     }
     SettingsLink("Open-source licences", onClick = onShowLicences)
@@ -534,17 +539,24 @@ internal fun NoticeBox(text: String, action: String, onAction: () -> Unit) {
  * instead of its time zone. Switching it on asks for the permission if it is missing.
  */
 @Composable
-private fun SunSection(viewModel: SettingsViewModel) {
+private fun SunSection(viewModel: SettingsViewModel, legacy: Boolean) {
     val (usesLocation, location) = viewModel.sunLocation.collectAsState().value
     val access = rememberSunLocationAccess()
     val active = usesLocation && access.allowed && location != null
     val sky = remember(com.andreaserick.languagecoast.ui.theme.palette, active) {
         SkyClock.skyAt(Clock.System.now(), TimeZone.currentSystemDefault(), location.takeIf { active })
     }
-    Hint(
-        "Sunrise, midday, evening and sunset at the real times of the sun where you are, blending into each " +
-            "other, and black at night. Now: ${sky.label}."
-    )
+    if (legacy) {
+        Hint(
+            "Sunrise, midday, evening and sunset at the real times of the sun where you are, blending into each " +
+                "other, and black at night. Now: ${sky.label}."
+        )
+    } else {
+        val now = if (sky.from.nordicPalette.isDark == sky.to.nordicPalette.isDark) {
+            if (sky.from.nordicPalette.isDark) "Polar night" else "Snow"
+        } else if (sky.to.nordicPalette.isDark) "Snow into Polar night" else "Polar night into Snow"
+        Hint("Snow while the sun is up and Polar night after it sets, at the real times of the sun where you are. Now: $now.")
+    }
     if (!sunLocationAvailable) return
     Spacer(modifier = Modifier.height(12.dp))
     ToggleRow(
@@ -565,7 +577,7 @@ private fun SunSection(viewModel: SettingsViewModel) {
     if (usesLocation && !access.allowed) {
         Spacer(modifier = Modifier.height(10.dp))
         NoticeBox(
-            text = "Location isn't allowed for Polyglot Studio, so the sun's times come from the time zone.",
+            text = "Location isn't allowed for Polyglot Forge, so the sun's times come from the time zone.",
             action = "Allow location",
             onAction = access.request
         )
@@ -606,7 +618,7 @@ private fun ReminderSection(
     if (reminder.enabled && !notifications.allowed) {
         Spacer(modifier = Modifier.height(10.dp))
         NoticeBox(
-            text = "Notifications are off for Polyglot Studio, so reminders can't appear.",
+            text = "Notifications are off for Polyglot Forge, so reminders can't appear.",
             action = "Allow notifications",
             onAction = notifications.request
         )

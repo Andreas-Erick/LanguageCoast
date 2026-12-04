@@ -150,7 +150,7 @@ internal fun LicencesSheet(onDismiss: () -> Unit) {
             Text("Open-source licences", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                "Polyglot Studio is built with the software below. Tap a name to open its project.",
+                "Polyglot Forge is built with the software below. Tap a name to open its project.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextSecondary
             )

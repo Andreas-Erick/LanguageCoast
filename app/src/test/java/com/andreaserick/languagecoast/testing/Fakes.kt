@@ -485,8 +485,12 @@ class FakeSettingsRepository : SettingsRepository {
         personalIslandsBuilt.update { it + (personalIslandKey(coastId, islandId) to fingerprint) }
     }
 
+    /** What the streak becomes when a session is recorded; null leaves it as it is. */
+    var streakAfterSession: Int? = null
+
     override suspend fun recordStudySession() {
         studySessionsRecorded++
+        streakAfterSession?.let { streakCount.value = it }
     }
 
     override suspend fun refreshStreak() {

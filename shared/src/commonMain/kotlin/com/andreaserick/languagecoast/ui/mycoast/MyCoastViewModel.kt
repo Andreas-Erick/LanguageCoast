@@ -37,6 +37,8 @@ data class MyCoastUiState(
     /** Languages a new coast can be started for. */
     val availableLanguages: List<Language> = emptyList(),
     val streakCount: Int = 0,
+    /** The longest streak ever reached, which sets the rank (see [com.andreaserick.languagecoast.data.Rank]). */
+    val bestStreak: Int = 0,
     /** Days with a completed study session, for the week overview. */
     val studyDays: Set<LocalDate> = emptySet(),
     /** Null until loaded. */
@@ -109,14 +111,15 @@ class MyCoastViewModel(
     val uiState: StateFlow<MyCoastUiState> = combine(
         summaries,
         settings.nativeLanguage,
-        settings.streakCount,
+        combine(settings.streakCount, settings.bestStreak) { streak, best -> streak to best },
         settings.studyDays,
         progress
-    ) { coasts, nativeLanguage, streak, studyDays, progress ->
+    ) { coasts, nativeLanguage, (streak, best), studyDays, progress ->
         MyCoastUiState(
             coasts = coasts,
             availableLanguages = availableCoastLanguages(coasts.map { it.coast }, nativeLanguage),
             streakCount = streak,
+            bestStreak = best,
             studyDays = studyDays,
             today = clock.todayIn(timeZone),
             now = clock.now().toEpochMilliseconds(),

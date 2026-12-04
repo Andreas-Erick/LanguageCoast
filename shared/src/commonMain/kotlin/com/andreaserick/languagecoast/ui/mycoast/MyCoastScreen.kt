@@ -58,6 +58,9 @@ import androidx.compose.ui.unit.dp
 import com.andreaserick.languagecoast.ui.components.LocalReducedMotion
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.andreaserick.languagecoast.data.CoastSummary
+import com.andreaserick.languagecoast.data.Rank
+import com.andreaserick.languagecoast.data.rankProgress
+import com.andreaserick.languagecoast.ui.components.RankMedal
 import com.andreaserick.languagecoast.data.Languages
 import com.andreaserick.languagecoast.ui.components.ButtonHeight
 import com.andreaserick.languagecoast.ui.components.CoastButton
@@ -164,14 +167,20 @@ fun MyCoastScreen(
             }
         )
 
+        var showRanks by rememberSaveable { mutableStateOf(false) }
+        if (showRanks) {
+            RankSheet(streak = uiState.streakCount, bestStreak = uiState.bestStreak, onDismiss = { showRanks = false })
+        }
         val streakCard: @Composable () -> Unit = {
             StreakCard(
                 streakCount = uiState.streakCount,
+                bestStreak = uiState.bestStreak,
                 studyDays = uiState.studyDays,
                 today = uiState.today,
                 weeklyGoal = uiState.weeklyGoal,
                 islandsThisWeek = uiState.islandsThisWeek,
-                freezeUsedOn = uiState.freezeUsedOn
+                freezeUsedOn = uiState.freezeUsedOn,
+                onRanksClick = { showRanks = true }
             )
         }
         val addLanguageButton: @Composable (Modifier) -> Unit = { modifier ->
@@ -301,10 +310,12 @@ private fun DeleteCoastDialog(summary: CoastSummary, onConfirm: () -> Unit, onDi
 }
 
 /**
- * The user's daily study streak, with a bar for each day of the current week, and how the weekly
- * island goal is going.
+ * The user's daily study streak and the rank it has earned, with a bar for each day of the current week, and
+ * how the weekly island goal is going.
  *
  * @param streakCount The current number of consecutive study days.
+ * @param bestStreak The longest streak ever reached, which sets the rank.
+ * @param onRanksClick Opens every rank; null leaves the card without a tap.
  * @param studyDays Days with a completed study session.
  * @param freezeUsedOn A day this week that a streak freeze covered, to say so.
  */
@@ -314,30 +325,52 @@ fun StreakCard(
     studyDays: Set<LocalDate>,
     today: LocalDate?,
     modifier: Modifier = Modifier,
+    bestStreak: Int = streakCount,
     weeklyGoal: Int = 0,
     islandsThisWeek: Int = 0,
-    freezeUsedOn: LocalDate? = null
+    freezeUsedOn: LocalDate? = null,
+    onRanksClick: (() -> Unit)? = null
 ) {
-    ContentCard(modifier = modifier) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            if (streakCount > 0) {
-                Text(
-                    "$streakCount",
-                    style = MaterialTheme.typography.headlineMedium.tabular,
-                    color = SunlitText
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "day streak",
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(bottom = 3.dp)
-                )
-            } else {
-                Column {
+    val rank = rankProgress(streakCount, bestStreak)
+    val earned = rank.earned
+    val next = rank.next
+    ContentCard(modifier = modifier, onClick = onRanksClick, onClickLabel = "see every rank") {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RankMedal(rank = earned ?: Rank.Spark, size = 76.dp, locked = earned == null)
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                if (streakCount > 0) {
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(
+                            "$streakCount",
+                            style = MaterialTheme.typography.headlineMedium.tabular,
+                            color = SunlitText
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "day streak",
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(bottom = 3.dp)
+                        )
+                    }
+                } else {
                     Text("Start your streak today", style = MaterialTheme.typography.titleMedium)
-                    Text("Finish today's session to start a new streak.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                 }
+                Text(
+                    text = when {
+                        earned == null -> "Finish today's session to earn your first rank, Spark."
+                        next == null -> "${earned.title}, the highest rank."
+                        streakCount == 0 -> "${earned.title} · Finish today's session to start a new streak."
+                        else -> "${earned.title} · ${plural(rank.daysToGo, "day")} to ${next.title}"
+                    },
+                    style = MaterialTheme.typography.bodyMedium.tabular,
+                    color = TextSecondary
+                )
             }
+        }
+        if (earned != null && next != null && streakCount > 0) {
+            Spacer(modifier = Modifier.height(12.dp))
+            CombProgress(progress = rank.progress, height = 6.dp)
         }
         if (today != null) {
             Spacer(modifier = Modifier.height(14.dp))

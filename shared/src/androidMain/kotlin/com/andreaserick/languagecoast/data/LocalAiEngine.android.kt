@@ -149,7 +149,7 @@ class AndroidLocalModelController(private val context: Context) : LocalModelCont
             File(modelsFolder, model.fileName).delete()
 
             val request = DownloadManager.Request(Uri.parse(model.downloadUrl))
-                .setTitle("Polyglot Studio · ${model.name}")
+                .setTitle("Polyglot Forge · ${model.name}")
                 .setDescription("Local AI model, ${model.sizeLabel}")
                 // Under another name until it is complete (see [partFile]).
                 .setDestinationInExternalFilesDir(context, MODELS_DIR, model.fileName + PART_SUFFIX)

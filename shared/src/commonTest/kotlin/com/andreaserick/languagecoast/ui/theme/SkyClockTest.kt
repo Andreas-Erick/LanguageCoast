@@ -1,5 +1,6 @@
 package com.andreaserick.languagecoast.ui.theme
 
+import androidx.compose.ui.graphics.isSpecified
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -23,6 +24,35 @@ class SkyClockTest {
     fun everyLookIsReadableOnItsOwn() {
         SkyPhase.entries.forEach { assertTrue(isReadable(it.palette), "${it.label} has text below ${MIN_CONTRAST}:1") }
         assertTrue(isReadable(ClassicPalette), "Classic has text below ${MIN_CONTRAST}:1")
+        assertTrue(isReadable(SnowPalette), "Snow has text below ${MIN_CONTRAST}:1")
+        assertTrue(isReadable(PolarNightPalette), "Polar night has text below ${MIN_CONTRAST}:1")
+    }
+
+    @Test
+    fun everyMomentBetweenSnowAndPolarNightStaysReadable() {
+        for (step in 0..200) {
+            val t = step / 200f
+            assertTrue(isReadable(blend(SnowPalette, PolarNightPalette, t)), "Snow into Polar night at $t is hard to read")
+            assertTrue(isReadable(blend(PolarNightPalette, SnowPalette, t)), "Polar night into Snow at $t is hard to read")
+        }
+    }
+
+    @Test
+    fun theNordicLookIsSnowByDayAndPolarNightAfterDark() {
+        fun nordic(h: Int, m: Int) = SkyClock.skyAt(at(berlin, 2026, 11, 21, h, m), berlin).nordicPalette
+        assertEquals(PolarNightPalette, nordic(3, 0))
+        assertEquals(SnowPalette, nordic(12, 0))
+        assertEquals(PolarNightPalette, nordic(22, 0))
+        assertEquals(PolarNightPalette, ThemeMode.Dark.nordicPaletteAt(systemDark = false))
+        assertEquals(SnowPalette, ThemeMode.Light.nordicPaletteAt(systemDark = true))
+        assertEquals(PolarNightPalette, ThemeMode.System.nordicPaletteAt(systemDark = true))
+    }
+
+    @Test
+    fun aBlendKeepsTheRidgesOfBothNordicLooks() {
+        val halfway = blend(SnowPalette, PolarNightPalette, 0.5f)
+        assertTrue(halfway.ridgeBack.isSpecified && halfway.ridgeFront.isSpecified)
+        assertTrue(!blend(MiddayPalette, NightPalette, 0.5f).ridgeBack.isSpecified, "the legacy looks have no ridges")
     }
 
     @Test

@@ -61,6 +61,32 @@ fun ThemeMode.paletteAt(
 }
 
 /**
+ * The Nordic palette [this] mode shows: Snow by day and Polar night after dark when following the sun (Classic,
+ * which belongs to the legacy design, follows the sun too), the phone's own choice, or always one of the two.
+ */
+fun ThemeMode.nordicPaletteAt(
+    systemDark: Boolean,
+    now: Instant = Clock.System.now(),
+    zone: TimeZone = TimeZone.currentSystemDefault(),
+    location: SunLocation? = null
+): CoastPalette = when (this) {
+    ThemeMode.Sun, ThemeMode.Classic -> SkyClock.skyAt(now, zone, location).nordicPalette
+    ThemeMode.System -> if (systemDark) PolarNightPalette else SnowPalette
+    ThemeMode.Dark -> PolarNightPalette
+    ThemeMode.Light -> SnowPalette
+}
+
+/** What [this] mode is called in the Nordic design, where Dark and Light are its two looks; null if it isn't offered. */
+val ThemeMode.nordicLabel: String?
+    get() = when (this) {
+        ThemeMode.Sun -> "Follow the sun"
+        ThemeMode.System -> "Like the phone"
+        ThemeMode.Light -> "Snow"
+        ThemeMode.Dark -> "Polar night"
+        ThemeMode.Classic -> null
+    }
+
+/**
  * The "Language Coast" color scheme for [p]. Material components pick their colors from here, so dialogs,
  * sheets, menus and pickers match the app without setting colors on each one.
  */
@@ -95,8 +121,8 @@ private fun colorScheme(p: CoastPalette, legacy: Boolean = false): ColorScheme {
         onSurfaceVariant = p.textSecondary,
 
         // Bottom sheets use Low, menus plain, dialogs High, and the time picker's dial Highest.
-        // Sheets, menus and dialogs sit on top of everything, so Aurora gives them its glass tones made solid;
-        // the legacy palettes' tones are solid already.
+        // Sheets, menus and dialogs sit on top of everything, so a translucent tone is made solid over the ground;
+        // a solid one (every Nordic and legacy surface) stays as it is.
         surfaceContainerLowest = p.navGround,
         surfaceContainerLow = if (legacy) p.surfaceCard else p.surfaceCard.compositeOver(p.oceanGround),
         surfaceContainer = if (legacy) p.surfaceRaised else p.surfaceRaised.compositeOver(p.oceanGround),
@@ -111,19 +137,18 @@ private fun colorScheme(p: CoastPalette, legacy: Boolean = false): ColorScheme {
     )
 }
 
-// Aurora's "rounder" corners: groups and cards 32dp like One UI's, sheets and dialogs the same, and every
-// button, chip and field a full pill.
+// The Nordic corners: quieter than pills, soft enough not to look sharp. Cards 20dp, buttons and fields 14dp.
 private val CoastShapes = Shapes(
     // Material's menus use this one.
-    extraSmall = RoundedCornerShape(16.dp),
-    // Chips, small tiles and fields that aren't pills.
-    small = RoundedCornerShape(18.dp),
-    // Buttons and text fields: pills.
-    medium = RoundedCornerShape(percent = 50),
+    extraSmall = RoundedCornerShape(12.dp),
+    // Chips, small tiles and fields.
+    small = RoundedCornerShape(12.dp),
+    // Buttons and text fields.
+    medium = RoundedCornerShape(14.dp),
     // Cards and groups.
-    large = RoundedCornerShape(32.dp),
+    large = RoundedCornerShape(20.dp),
     // The flashcard, sheets and dialogs.
-    extraLarge = RoundedCornerShape(32.dp)
+    extraLarge = RoundedCornerShape(24.dp)
 )
 
 /** The corners of the look from before Polyglot Studio, for [LanguageCoastTheme]'s legacy design. */
@@ -156,10 +181,10 @@ fun LanguageCoastTheme(
     content: @Composable () -> Unit
 ) {
     val systemDark = isSystemInDarkTheme()
-    // Following the sun (legacy design only), the look moves on by itself: the clock is read again every minute,
-    // which keeps a blend (half an hour to an hour long) moving in steps too small to see.
+    // Following the sun, the look moves on by itself: the clock is read again every minute, which keeps a blend
+    // (half an hour to an hour long) moving in steps too small to see.
     var now by remember { mutableStateOf(Clock.System.now()) }
-    if (legacy && mode == ThemeMode.Sun) {
+    if (mode == ThemeMode.Sun || (!legacy && mode == ThemeMode.Classic)) {
         LaunchedEffect(Unit) {
             while (true) {
                 delay(SKY_TICK_MILLIS)
@@ -167,10 +192,10 @@ fun LanguageCoastTheme(
             }
         }
     }
-    // Aurora is the look, whatever the theme setting says; the legacy design brings back the theme choice and
-    // its palettes, as they were before Polyglot Studio.
+    // The Nordic look, Snow or Polar night as the theme setting says; the legacy design brings back its own
+    // palettes, as they were before Polyglot Studio.
     val chosen = remember(legacy, mode, systemDark, now, location) {
-        if (legacy) mode.paletteAt(systemDark, now, location = location) else AuroraPalette
+        if (legacy) mode.paletteAt(systemDark, now, location = location) else mode.nordicPaletteAt(systemDark, now, location = location)
     }
     // The tokens in Color.kt read this. It is set before anything below composes, so the first frame
     // is already in the right palette; a change recomposes whatever read a token.

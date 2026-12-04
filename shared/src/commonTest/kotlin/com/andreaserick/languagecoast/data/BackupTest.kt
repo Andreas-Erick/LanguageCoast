@@ -34,7 +34,7 @@ class BackupTest {
     @Test
     fun otherFilesAreRefused() {
         val error = assertFailsWith<BackupException> { decodeBackup("Front\tBack\nHello\tHola") }
-        assertEquals("That file isn't a Polyglot Studio backup.", error.message)
+        assertEquals("That file isn't a Polyglot Forge backup.", error.message)
 
         assertFailsWith<BackupException> { decodeBackup(encodeBackup(backup.copy(format = "something-else"))) }
     }
@@ -43,7 +43,7 @@ class BackupTest {
     fun backupsFromANewerVersionAreRefused() {
         val error = assertFailsWith<BackupException> { decodeBackup(encodeBackup(backup.copy(version = BACKUP_VERSION + 1))) }
 
-        assertEquals("This backup is from a newer version of Polyglot Studio. Update the app first.", error.message)
+        assertEquals("This backup is from a newer version of Polyglot Forge. Update the app first.", error.message)
     }
 
     @Test

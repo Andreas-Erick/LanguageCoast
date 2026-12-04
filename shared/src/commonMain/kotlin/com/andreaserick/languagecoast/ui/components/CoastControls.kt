@@ -96,20 +96,20 @@ val ScreenMargin = 20.dp
 val ButtonHeight = 54.dp
 
 /**
- * The colours of the main action: Aurora's tinted pill, rose at about a quarter with a white label. Disabled,
- * it fades to plain glass.
+ * The colours of the main action: the accent as a solid fill (fjord blue in Snow, aurora green in Polar night)
+ * with its own label colour. Disabled, it fades to a plain card.
  */
 @Composable
 fun coastButtonColors(): ButtonColors = ButtonDefaults.buttonColors(
-    containerColor = AccentTint,
-    contentColor = TextPrimary,
+    containerColor = Sunlit,
+    contentColor = OnSunlit,
     disabledContainerColor = SurfaceCard,
     disabledContentColor = TextSecondary
 )
 
 /**
- * The main action of a screen or section: a tinted pill with a fine rose edge. Keep to one per view: it's what
- * the accent colour is for.
+ * The main action of a screen or section: a solid accent button. Keep to one per view: it's what the accent
+ * colour is for.
  */
 @Composable
 fun CoastButton(
@@ -120,7 +120,7 @@ fun CoastButton(
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit
 ) {
-    // The rose edge belongs to the tinted pill only; a button given other colours (a secondary one) has none.
+    // A button given the tinted fill gets a fine accent edge, so it still reads as a button; solid ones need none.
     val tinted = colors.containerColor == AccentTint
     Button(
         onClick = onClick,

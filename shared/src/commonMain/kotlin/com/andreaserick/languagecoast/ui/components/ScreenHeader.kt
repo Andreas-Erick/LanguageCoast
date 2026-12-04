@@ -28,6 +28,16 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -136,6 +146,43 @@ const val DIMMED_ALPHA = 0.58f
  */
 @Composable
 fun OceanBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    val p = palette
+    if (p.ridgeBack.isSpecified && p.ridgeFront.isSpecified) {
+        // The Nordic sky: ground below, sky, sun or aurora and ridges across the top. The aurora sways slowly,
+        // unless the phone asks for less motion.
+        val swaying = p.aurora > 0f && !LocalReducedMotion.current
+        // Read only while drawing, so the sway redraws the sky without recomposing the screen.
+        val drift = if (swaying) {
+            rememberInfiniteTransition(label = "aurora").animateFloat(
+                initialValue = 0f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(tween(AURORA_CYCLE_MILLIS, easing = LinearEasing)),
+                label = "aurora drift"
+            )
+        } else null
+        Box(modifier = modifier.fillMaxSize().background(OceanGround)) {
+            Spacer(modifier = Modifier.matchParentSize().drawBehind { drawNordicSkyBase(p) })
+            if (p.aurora > 0f) {
+                Spacer(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .graphicsLayer {
+                            val radius = AURORA_BLUR_DP.dp.toPx()
+                            renderEffect = BlurEffect(radius, radius, TileMode.Decal)
+                        }
+                        .drawBehind { drawNordicAurora(p, drift?.value ?: 0f) }
+                )
+            }
+            Spacer(
+                modifier = Modifier.matchParentSize().drawBehind {
+                    if (p.stars > 0f) clipRect(bottom = nordicSkyBottom()) { drawStars(p.stars, p.starColor) }
+                    drawNordicRidges(p)
+                }
+            )
+            content()
+        }
+        return
+    }
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -184,6 +231,9 @@ private val NIGHT_SKY: List<Star> = run {
 
 /** How far down the screen the stars reach, as a fraction of its height. */
 private const val STAR_DEPTH = 0.62f
+
+/** One slow sway of the aurora, there and back. */
+private const val AURORA_CYCLE_MILLIS = 20_000
 
 /** Draws [NIGHT_SKY] in [starColor] at [strength] (0 to 1), fading out towards the bottom of the starry part. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawStars(strength: Float, starColor: Color) {

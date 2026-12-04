@@ -61,9 +61,9 @@ class CardTransferViewModelTest {
         flashcards.seedCoast(coastId = 1, language = "Haitian Creole")
         val viewModel = createViewModel()
 
-        assertEquals("polyglot-studio-haitian-creole.txt", viewModel.exportFileName(1, ExportFormat.Anki))
-        assertEquals("polyglot-studio-haitian-creole.csv", viewModel.exportFileName(1, ExportFormat.Csv))
-        assertEquals("polyglot-studio.md", viewModel.exportFileName(null, ExportFormat.Markdown))
+        assertEquals("polyglot-forge-haitian-creole.txt", viewModel.exportFileName(1, ExportFormat.Anki))
+        assertEquals("polyglot-forge-haitian-creole.csv", viewModel.exportFileName(1, ExportFormat.Csv))
+        assertEquals("polyglot-forge.md", viewModel.exportFileName(null, ExportFormat.Markdown))
     }
 
     @Test

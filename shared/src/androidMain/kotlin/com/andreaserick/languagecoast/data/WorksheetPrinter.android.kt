@@ -528,7 +528,7 @@ private class SheetLayout(private val sheet: Worksheet, private val paper: Paper
         val lineY = paper.height - margin - 6f
         canvas.drawLine(left, lineY, right, lineY, stroke(HAIRLINE, 0.7f))
         val baseline = paper.height - margin + 6f
-        canvas.drawText("Polyglot Studio · ${sheet.coastName}", left, baseline, footer)
+        canvas.drawText("Polyglot Forge · ${sheet.coastName}", left, baseline, footer)
         val pages = "Page $page of $pageCount"
         canvas.drawText(pages, right - footer.measureText(pages), baseline, footer)
     }

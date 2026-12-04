@@ -22,6 +22,7 @@ class SettingKeysTest {
         groqModel = "qwen3-32b",
         deepSeekModel = "deepseek-chat",
         streakCount = 12,
+        bestStreak = 40,
         lastStudyDate = "2026-10-08",
         studyDays = listOf("2026-10-07", "2026-10-08"),
         reminderEnabled = false,
