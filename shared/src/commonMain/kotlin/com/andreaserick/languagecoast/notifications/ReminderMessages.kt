@@ -127,7 +127,7 @@ fun scheduledReminderMessage(dayIndex: Int): ReminderMessage {
         "Your languages miss you" to "Review today's cards before they're forgotten.",
         "Quick review?" to "Flip through what's due and keep your streak alive.",
         "Five minutes is all it takes" to "Finish today's session.",
-        "Still remember yesterday's cards?" to "Find out: open Polyglot Studio and review.",
+        "Still remember yesterday's cards?" to "Find out: open Polyglot Forge and review.",
         "Keep the chain going" to "Study today and your streak grows by one.",
         "Words fade, reviews fix that" to "Your due cards are waiting."
     )

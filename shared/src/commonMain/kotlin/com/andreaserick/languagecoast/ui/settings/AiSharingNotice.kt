@@ -114,7 +114,7 @@ private fun SharingDialog(provider: TranslationProvider, allowLabel: String, onA
             // The whole text scrolls: it is longer than a small phone's dialog.
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    "To translate and to write new sentences, Polyglot Studio sends text straight from this phone to $company, " +
+                    "To translate and to write new sentences, Polyglot Forge sends text straight from this phone to $company, " +
                         "under your own API key. The app has no server, and its developer never sees what you send. " +
                         "While the app is open it also has new sentences for Today written without a tap. " +
                         "Each request counts towards your quota or credit with $company."

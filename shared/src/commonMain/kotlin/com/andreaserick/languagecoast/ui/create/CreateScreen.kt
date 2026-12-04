@@ -407,7 +407,7 @@ private fun CreateContent(
         ScreenHeader(
             // On a day with a session, the title is the session itself: "11 cards today." then how long it takes.
             title = when {
-                welcoming -> "Polyglot Studio"
+                welcoming -> "Polyglot Forge"
                 sessionReady -> "${plural(plan!!.reviewCount + plan.newCount, "card")} today."
                 else -> "Today"
             },
@@ -790,14 +790,14 @@ private fun DailyCard(
  */
 private fun setUpText(provider: TranslationProvider, awaitingPermission: TranslationProvider?): String = when {
     awaitingPermission != null ->
-        "Polyglot Studio needs your permission before it sends text to ${awaitingPermission.label}. It takes one tap."
+        "Polyglot Forge needs your permission before it sends text to ${awaitingPermission.label}. It takes one tap."
     // Only where the phone can translate by itself is that a way out worth naming.
     onDeviceTranslationAvailable ->
         "${provider.label} needs a key before it can translate. Setting one up takes about 2 minutes, " +
             "or switch to ${TranslationProvider.OnDevice.label}, which translates on this phone for free."
     provider == TranslationProvider.Gemini ->
-        "Polyglot Studio translates with Google Gemini. It's free with your own Gemini key, and getting one takes about 2 minutes."
-    else -> "Polyglot Studio translates with ${provider.label}, using your own key. Setting it up takes about 2 minutes."
+        "Polyglot Forge translates with Google Gemini. It's free with your own Gemini key, and getting one takes about 2 minutes."
+    else -> "Polyglot Forge translates with ${provider.label}, using your own key. Setting it up takes about 2 minutes."
 }
 
 /** The label of the button that opens Settings at Translation. */
@@ -1133,7 +1133,7 @@ private fun NewCardForm(
         Text(
             text = when {
                 needsSetUp && awaitingPermission != null ->
-                    "Polyglot Studio needs your permission to send text to ${awaitingPermission.label} first, or switch to Type both."
+                    "Polyglot Forge needs your permission to send text to ${awaitingPermission.label} first, or switch to Type both."
                 needsSetUp -> "${uiState.translationProvider.label} isn't set up yet. Set it up first, or switch to Type both."
                 mode == InputMode.Translate -> "${uiState.translationProvider.label} translates it: ${uiState.nativeLanguage} → ${selectedCoast.language}"
                 mode == InputMode.WriteInTarget -> "Write in ${selectedCoast.language}. ${uiState.translationProvider.label} fills in the ${uiState.nativeLanguage} and corrects slips."

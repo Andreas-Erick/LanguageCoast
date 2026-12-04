@@ -1,6 +1,7 @@
 package com.andreaserick.languagecoast.ui.study
 
 import androidx.lifecycle.SavedStateHandle
+import com.andreaserick.languagecoast.data.Rank
 import com.andreaserick.languagecoast.data.AlternativeVerdict
 import com.andreaserick.languagecoast.data.CardEdit
 import com.andreaserick.languagecoast.data.CardVerdict
@@ -125,6 +126,33 @@ class StudyViewModelTest {
 
         assertTrue(viewModel.state.isSessionComplete)
         assertEquals(1, settings.studySessionsRecorded)
+    }
+
+    @Test
+    fun aSessionThatReachesANewRankCelebratesItOnce() = runTest {
+        flashcards.seed(islandId = 1, cardCount = 1)
+        settings.streakCount.value = 13
+        settings.streakAfterSession = 14
+        val viewModel = createViewModel()
+
+        viewModel.onGrade(Grade.Good)
+
+        assertEquals(Rank.Compass, viewModel.rankUp.value)
+        viewModel.dismissRankUp()
+        assertEquals(null, viewModel.rankUp.value)
+    }
+
+    @Test
+    fun aSessionWithinTheSameRankCelebratesNothing() = runTest {
+        flashcards.seed(islandId = 1, cardCount = 1)
+        settings.streakCount.value = 15
+        settings.streakAfterSession = 16
+        val viewModel = createViewModel()
+
+        viewModel.onGrade(Grade.Good)
+
+        assertTrue(viewModel.state.isSessionComplete)
+        assertEquals(null, viewModel.rankUp.value)
     }
 
     @Test

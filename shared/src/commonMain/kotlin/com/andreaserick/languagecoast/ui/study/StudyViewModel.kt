@@ -20,6 +20,7 @@ import com.andreaserick.languagecoast.data.Grade
 import com.andreaserick.languagecoast.data.LanguageIsland
 import com.andreaserick.languagecoast.data.Languages
 import com.andreaserick.languagecoast.data.PlacedCard
+import com.andreaserick.languagecoast.data.Rank
 import com.andreaserick.languagecoast.data.SettingsDefaults
 import com.andreaserick.languagecoast.data.SettingsRepository
 import com.andreaserick.languagecoast.data.SuggestedSentence
@@ -336,6 +337,16 @@ class StudyViewModel(
     private var dailyLanguage: String = ""
 
     private val session = MutableStateFlow(Session())
+
+    private val _rankUp = MutableStateFlow<Rank?>(null)
+
+    /** A rank the session just finished has earned, to celebrate; null once seen or when none was reached. */
+    val rankUp: StateFlow<Rank?> = _rankUp
+
+    /** The rank-up has been seen. */
+    fun dismissRankUp() {
+        _rankUp.value = null
+    }
     private val explanation = MutableStateFlow<WordExplanation?>(null)
     private var explainJob: Job? = null
     private val cardCheck = MutableStateFlow<CardCheck?>(null)
@@ -920,7 +931,9 @@ class StudyViewModel(
         val justCompleted = !before.isComplete && after.isComplete && (after.total > 0 || after.keptCount > 0 || after.introTotal > 0)
         if (justCompleted) {
             viewModelScope.launch {
+                val bestBefore = settings.bestStreak.first()
                 settings.recordStudySession()
+                Rank.reachedBetween(bestBefore, settings.bestStreak.first())?.let { _rankUp.value = it }
                 val now = clock.now().toEpochMilliseconds()
                 after.islandIds.forEach { flashcards.markIslandStudied(it, now) }
             }

@@ -145,7 +145,7 @@ private val GUIDE = listOf(
             "The daily reminder comes at a fixed time or a surprise time; set it under Study reminders in Settings. It can only appear once you allow the app to show notifications.",
             "A reminder can quote a card, which you can reveal and grade from the notification."
                 .takeIf { runsOnAndroid },
-            "Add the Polyglot Studio widget to your home screen to see your streak and the cards due today."
+            "Add the Polyglot Forge widget to your home screen to see your streak and the cards due today."
                 .takeIf { homeScreenWidgetAvailable }
         )
     ),
@@ -190,7 +190,7 @@ fun HowToUseSheet(onDismiss: () -> Unit) {
         ) {
             item {
                 Column {
-                    Text("How to use Polyglot Studio", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                    Text("How to use Polyglot Forge", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     Spacer(modifier = Modifier.height(4.dp))
                     Text("Build your languages, one word at a time.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                 }

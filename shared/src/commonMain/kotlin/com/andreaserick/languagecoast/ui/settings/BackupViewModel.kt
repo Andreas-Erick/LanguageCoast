@@ -66,8 +66,8 @@ class BackupViewModel(
         return file
     }
 
-    /** A file name with today's date, like "polyglot-studio-backup-2026-10-11.json". */
-    fun backupFileName(): String = "polyglot-studio-backup-${clock.todayIn(timeZone)}.json"
+    /** A file name with today's date, like "polyglot-forge-backup-2026-10-11.json". */
+    fun backupFileName(): String = "polyglot-forge-backup-${clock.todayIn(timeZone)}.json"
 
     /** Reads the backup in [text] and asks to confirm restoring it, or explains why it can't be restored. */
     fun onRestoreFileRead(text: String) {

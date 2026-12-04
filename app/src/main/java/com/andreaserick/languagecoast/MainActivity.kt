@@ -33,6 +33,7 @@ import com.andreaserick.languagecoast.notifications.ReminderScheduler
 import com.andreaserick.languagecoast.ui.theme.OceanGround
 import com.andreaserick.languagecoast.ui.theme.ThemeMode
 import com.andreaserick.languagecoast.ui.theme.isDarkPalette
+import com.andreaserick.languagecoast.ui.theme.nordicPaletteAt
 import com.andreaserick.languagecoast.ui.theme.paletteAt
 import com.andreaserick.languagecoast.data.SunLocation
 import com.andreaserick.languagecoast.widget.StudyWidgetProvider
@@ -89,6 +90,7 @@ class MainActivity : ComponentActivity() {
             val storedTheme by settings.themeMode.collectAsState(initial = null)
             val sunUsesLocation by settings.sunUsesLocation.collectAsState(initial = false)
             val sunLocation by settings.sunLocation.collectAsState(initial = null)
+            val legacyDesign by settings.legacyDesign.collectAsState(initial = false)
             val systemDark = (LocalConfiguration.current.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
             // System bar icons must stay readable over the chosen theme: light icons on the dark coast, dark on the light.
             val dark = isDarkPalette
@@ -103,7 +105,7 @@ class MainActivity : ComponentActivity() {
                     window.setBackgroundDrawable(ColorDrawable(groundArgb))
                 }
                 val mode = storedTheme
-                if (mode != null && dark == ThemeMode.fromKey(mode).isDarkWhen(systemDark, sunLocation.takeIf { sunUsesLocation })) {
+                if (mode != null && dark == ThemeMode.fromKey(mode).isDarkWhen(systemDark, sunLocation.takeIf { sunUsesLocation }, legacyDesign)) {
                     themeIsShown = true
                 }
             }
@@ -174,7 +176,7 @@ class MainActivity : ComponentActivity() {
         if (told == theme.key) return
         splashScreen.setSplashScreenTheme(
             when (theme) {
-                // The manifest's own.
+                // The manifest's own: Polar night (or the legacy Classic).
                 ThemeMode.Dark, ThemeMode.Classic -> Resources.ID_NULL
                 ThemeMode.Light -> R.style.Theme_LanguageCoast_Starting_Light
                 // The splash can't know the time of day; the phone's own light or dark is the nearest guess.
@@ -226,5 +228,6 @@ class MainActivity : ComponentActivity() {
  * Whether this theme is dark on a phone that is itself set dark or not ([systemDark]). It must say what
  * LanguageCoastTheme decides, or the first frame waits for [MainActivity]'s time limit.
  */
-private fun ThemeMode.isDarkWhen(systemDark: Boolean, location: SunLocation?): Boolean =
-    paletteAt(systemDark, location = location).isDark
+private fun ThemeMode.isDarkWhen(systemDark: Boolean, location: SunLocation?, legacy: Boolean): Boolean =
+    if (legacy) paletteAt(systemDark, location = location).isDark
+    else nordicPaletteAt(systemDark, location = location).isDark

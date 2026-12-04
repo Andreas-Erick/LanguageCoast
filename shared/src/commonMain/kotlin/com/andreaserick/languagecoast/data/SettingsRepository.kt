@@ -80,6 +80,11 @@ interface SettingsRepository {
     fun modelOptions(provider: TranslationProvider): Flow<List<String>>
     /** Consecutive days with a completed study session; [refreshStreak] resets it once a day is missed. */
     val streakCount: Flow<Int>
+    /**
+     * The longest streak ever reached, which sets the user's [Rank]: a rank, once earned, is kept when a streak
+     * breaks. Never less than the current streak.
+     */
+    val bestStreak: Flow<Int> get() = streakCount
     /** Days with a completed study session; at least the current streak's days, plus recent days recorded since. */
     val studyDays: Flow<Set<LocalDate>>
     /** The day of the last completed study session, or null if there was none yet. */
@@ -296,6 +301,10 @@ class DataStoreSettingsRepository(
 
     override val streakCount: Flow<Int> =
         dataStore.data.map { it[SettingKeys.STREAK_COUNT] ?: 0 }
+
+    // Versions before ranks kept no best streak, so the current one is the best known.
+    override val bestStreak: Flow<Int> =
+        dataStore.data.map { maxOf(it[SettingKeys.BEST_STREAK] ?: 0, it[SettingKeys.STREAK_COUNT] ?: 0) }
 
     override val studyDays: Flow<Set<LocalDate>> = dataStore.data.map { preferences ->
         val recorded = preferences[SettingKeys.STUDY_DAYS].orEmpty().mapNotNullTo(HashSet<LocalDate>()) { parseDateOrNull(it) }
@@ -517,7 +526,9 @@ class DataStoreSettingsRepository(
             val today = clock.todayIn(timeZone)
             val lastStudy = preferences[SettingKeys.LAST_STUDY_DATE]?.let(::parseDateOrNull)
             val freezeUsedOn = preferences[SettingKeys.FREEZE_USED_ON]?.let(::parseDateOrNull)
-            preferences[SettingKeys.STREAK_COUNT] = nextStreak(lastStudy, preferences[SettingKeys.STREAK_COUNT] ?: 0, today, freezeUsedOn)
+            val streak = nextStreak(lastStudy, preferences[SettingKeys.STREAK_COUNT] ?: 0, today, freezeUsedOn)
+            preferences[SettingKeys.STREAK_COUNT] = streak
+            preferences[SettingKeys.BEST_STREAK] = maxOf(preferences[SettingKeys.BEST_STREAK] ?: 0, streak)
             preferences[SettingKeys.LAST_STUDY_DATE] = today.toString()
             // Keep a few weeks of study days for the weekly overview.
             val cutoff = today.minus(STUDY_DAYS_KEPT, DateTimeUnit.DAY)

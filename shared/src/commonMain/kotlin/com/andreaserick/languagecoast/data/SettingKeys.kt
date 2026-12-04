@@ -73,6 +73,8 @@ internal object SettingKeys {
     val DEEPSEEK_MODEL = backedUp(stringPreferencesKey("deepseek_model"), { copy(deepSeekModel = it) }) { it.deepSeekModel }
 
     val STREAK_COUNT = backedUp(intPreferencesKey("streak_count"), { copy(streakCount = it ?: 0) }) { it.streakCount.coerceAtLeast(0) }
+    /** The longest streak reached, for the user's rank; a backup from before ranks has none, so it restores as the streak. */
+    val BEST_STREAK = backedUp(intPreferencesKey("best_streak"), { copy(bestStreak = it ?: 0) }) { maxOf(it.bestStreak, it.streakCount).coerceAtLeast(0) }
     val LAST_STUDY_DATE = backedUp(stringPreferencesKey("last_study_date"), { copy(lastStudyDate = it) }) { date(it.lastStudyDate) }
     val STUDY_DAYS = backedUp(stringSetPreferencesKey("study_days"), { copy(studyDays = it.orEmpty().sorted()) }) { backup ->
         backup.studyDays.filterTo(HashSet()) { parseDateOrNull(it) != null }

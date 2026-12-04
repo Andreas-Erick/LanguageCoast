@@ -21,7 +21,7 @@ fun missingKeyMessage(provider: TranslationProvider): String = "${provider.label
 
 /** What the user is told when cloud [provider] has a key, but they haven't allowed sending text to it yet. */
 fun sharingNotAllowedMessage(provider: TranslationProvider): String =
-    "Allow Polyglot Studio to send text to ${provider.label} first. You can do that under Settings."
+    "Allow Polyglot Forge to send text to ${provider.label} first. You can do that under Settings."
 
 /** The engine for the provider picked in Settings, with its key and model from Settings. */
 suspend fun SettingsRepository.currentEngine(): EngineChoice = currentEngine(translationProvider.first())

@@ -105,7 +105,7 @@ private fun drawRecap(context: Context, recap: RecapShare): Uri {
 
         val folder = File(context.cacheDir, "shared").apply { mkdirs() }
         val slug = recap.title.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').ifBlank { "recap" }
-        val file = File(folder, "polyglot-studio-$slug.png")
+        val file = File(folder, "polyglot-forge-$slug.png")
         val written = file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         check(written) { "The recap picture couldn't be compressed" }
         return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
@@ -119,7 +119,7 @@ private fun openShareSheet(context: Context, recap: RecapShare, picture: Uri) {
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "image/png"
         putExtra(Intent.EXTRA_STREAM, picture)
-        putExtra(Intent.EXTRA_TEXT, "${recap.title} on Polyglot Studio: ${recap.headline}")
+        putExtra(Intent.EXTRA_TEXT, "${recap.title} on Polyglot Forge: ${recap.headline}")
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     runCatching {

@@ -1,12 +1,12 @@
 # Store listings
 
-Texts, images and form answers for Google Play and the App Store, ready to paste into the Play Console and App Store Connect. Written for version 3.1.0 on November 15, 2026, and moved to the name Polyglot Studio on November 29, 2026.
+Texts, images and form answers for Google Play and the App Store, ready to paste into the Play Console and App Store Connect. Written for version 3.1.0 on November 15, 2026, and moved to the name Polyglot Forge on November 29, 2026.
 
 The texts describe 3.1.0: the permission dialog for cloud AI providers, "Report this answer", the links under Settings > About, reminders that ask after the first session, and practice sheets with word help. Do not publish them with an older build.
 
 > **Checked against 3.5.0 on November 22, 2026.** The data safety and privacy answers cover location since 3.4.0; the store descriptions were not rewritten after 3.1.0 and don't mention what came later. What changed since 3.1.0 that a listing could show: the default look is now *Follow the sun* (five time-of-day palettes; Classic, Dark and Light remain), which can use the phone's location (see the location answers below), and every cloud provider streams its answers. The "What's new" text for 3.1.0 is kept below; a draft for the rename follows it.
 
-> **Renamed on November 29, 2026.** The app is now Polyglot Studio: each language has its own page, and cards sit in topics (the app used to say coasts and islands). It always shows the new dark look, so Follow the sun and the other looks are not offered for now. The listing texts, the review notes and the screenshots below follow the new name and look. The descriptions still don't mention what came after 3.1.0.
+> **Renamed on November 29, 2026.** The app is now Polyglot Forge: each language has its own page, and cards sit in topics (the app used to say coasts and islands). It always shows the new dark look, so Follow the sun and the other looks are not offered for now. The listing texts, the review notes and the screenshots below follow the new name and look. The descriptions still don't mention what came after 3.1.0.
 
 Two placeholders appear in this file:
 
@@ -40,7 +40,7 @@ Character counts include line breaks. The two full descriptions share most of th
 **App name** (both stores, 15 of 30 characters):
 
 ```text
-Polyglot Studio
+Polyglot Forge
 ```
 
 **Category:** Education (both stores).
@@ -72,7 +72,7 @@ vocabulary,learn,study,translate,phrases,srs,fsrs,spaced repetition,cefr,memoriz
 **Full description, Google Play** (3930 of 4000 characters). The last paragraph is the Languages line. Google Translate is named because Google's attribution rules ask the description to say that it powers the translation:
 
 ```text
-Polyglot Studio is a flashcard app for the sentences you actually want to say. It brings each card back just before you would forget it.
+Polyglot Forge is a flashcard app for the sentences you actually want to say. It brings each card back just before you would forget it.
 
 Every language you learn gets its own page, where your cards sit in topics like Travel, Restaurant or My Family.
 
@@ -127,7 +127,7 @@ AI can make mistakes. Every card can be checked and edited, and answers to your 
 **Full description, App Store** (3331 of 4000 characters). No Android-only feature is named, and the second paragraph says up front that a key is needed:
 
 ```text
-Polyglot Studio is a flashcard app for the sentences you actually want to say. It brings each card back just before you would forget it.
+Polyglot Forge is a flashcard app for the sentences you actually want to say. It brings each card back just before you would forget it.
 
 On iPhone, translation and the AI features need your own API key from an AI provider: Google Gemini, OpenAI, Anthropic Claude, Groq, DeepSeek or OpenRouter. Without a key you can still add cards by typing both sides, and study them.
 
@@ -188,10 +188,10 @@ AI can make mistakes. Every card can be checked and edited, and answers to your 
 • Settings > About: feedback, licences, privacy policy.
 ```
 
-**What's new in the Polyglot Studio release** (draft for the Google Play release notes and the GitHub Release; 274 of 500 characters; put in the version number when it is tagged):
+**What's new in the Polyglot Forge release** (draft for the Google Play release notes and the GitHub Release; 274 of 500 characters; put in the version number when it is tagged):
 
 ```text
-• Language Coast is now Polyglot Studio, with a new icon.
+• Language Coast is now Polyglot Forge, with a new icon.
 • A new look: dark, with rose and amber, frosted cards and a new typeface.
 • Each language has its own page, and your cards sit in topics.
 • Today's title says how many cards are waiting and about how long they take.
@@ -215,7 +215,7 @@ Version 3.0 gave every language a route through the levels A1, A2 and B1, showin
 
 ## Screenshots
 
-**Status:** the eight files in `screenshots/android/` were taken on November 29, 2026, after the rename to Polyglot Studio, in the app's dark look (the only one it offers for now). They are 1080 × 1920 px, 24-bit PNG without alpha. There are no iPhone screenshots yet.
+**Status:** the eight files in `screenshots/android/` were taken on November 29, 2026, after the rename to Polyglot Forge, in the app's dark look (the only one it offers for now). They are 1080 × 1920 px, 24-bit PNG without alpha. There are no iPhone screenshots yet.
 
 **How the Android ones are made:** run `python docs/store/make_demo_backup.py --today <the emulator's date> --utc-offset <the emulator's time zone>`, restore the `demo-backup.json` it writes under Settings > Backup on an emulator with a 1080 × 1920 screen (the "pixel" device profile), and turn on the emulator's demo mode for a tidy status bar. The data is made for one day: the streak ends the day before and the session is ready, so make it again on the day the screenshots are taken.
 
@@ -414,7 +414,7 @@ Already answered in the build: `ITSAppUsesNonExemptEncryption` is `false` in the
 | Notes | The text below (2136 of 4000 bytes) |
 
 ```text
-Polyglot Studio is a free flashcard app for learning languages. It has no account, no sign-in, no purchases, no subscription and no ads. The app has no server of its own: cards are stored on the iPhone.
+Polyglot Forge is a free flashcard app for learning languages. It has no account, no sign-in, no purchases, no subscription and no ads. The app has no server of its own: cards are stored on the iPhone.
 
 Translation and the AI features use an AI provider that the user picks, with the user's own API key. Here is a key for review:
 

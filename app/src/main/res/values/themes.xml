@@ -12,13 +12,15 @@
         app runs, so for the other themes MainActivity tells it (Android 12 and later) which of the two
         variants below to use from the next start on. Their names are stored by the system: don't rename them.
     -->
-    <style name="Theme.LanguageCoast.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.LanguageCoast.Starting" parent="Theme.SplashScreen.IconBackground">
         <item name="windowSplashScreenBackground">@color/aurora_ground</item>
+        <!-- The mark is fjord blue, so on the dark ground it sits on its Snow disc, as on the launcher icon. -->
+        <item name="windowSplashScreenIconBackgroundColor">@color/ocean_ground</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
         <item name="postSplashScreenTheme">@style/Theme.LanguageCoast</item>
     </style>
 
-    <!-- The splash for the light theme: daylight ground, with the mark on its dark disc as on the launcher icon. -->
+    <!-- The splash for the light theme: daylight ground, with the mark on its Snow disc as on the launcher icon. -->
     <style name="Theme.LanguageCoast.Starting.Light" parent="Theme.SplashScreen.IconBackground">
         <item name="windowSplashScreenBackground">@color/daylight_ground</item>
         <item name="windowSplashScreenIconBackgroundColor">@color/ocean_ground</item>
